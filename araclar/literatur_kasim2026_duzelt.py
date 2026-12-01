@@ -38,10 +38,10 @@ ERISIM = {
     48: f'Dapagliflozin ve empagliflozin ruhsatlı ({TL}). ' + SGLT2_SUT,
     56: f'Oktreotid ve lanreotid ruhsatlı ({TL}); polikistik karaciğer hastalığında kullanım endikasyon dışıdır.',
     58: f'Atrasentan ve sparsentan {NOT_LISTED}; çalışmadaki BQ123 yalnız araştırma amaçlı bir ajandır.',
-    62: f'Semaglutid ve tirzepatid ruhsatlı ({TL}); SUT\'ta bu iki etken madde için özel ödeme maddesi yok.',
-    68: f'Finerenon ruhsatlı ({TL}); SUT\'ta finerenon için özel ödeme maddesi yok. FSGS\'de kullanım endikasyon dışıdır.',
+    62: f'Semaglutid ve tirzepatid ruhsatlı ({TL}); SGK geri ödemesi yok, ücretini hasta öder.',
+    68: f'Finerenon ruhsatlı ({TL}); SGK bedelini ödemez. FSGS\'de kullanım endikasyon dışıdır.',
     72: f'Pegsetakoplan, iptakopan ve avakopan {NOT_LISTED}.',
-    74: (f'Obinutuzumab ruhsatlı ({TL}); SUT\'taki ödeme koşulları yalnız hematolojik endikasyonlar için tanımlı. '
+    74: (f'Obinutuzumab ruhsatlı ({TL}); SGK yatan hastada raporla öder. '
          'Membranöz nefropatide kullanım endikasyon dışıdır.'),
     77: None,    # mezagitamab: araştırma aşamasında
     78: f'Mikofenolat ruhsatlı ({TL}); IgA nefropatisinde kullanım endikasyon dışıdır.',
@@ -54,7 +54,7 @@ ERISIM = {
     109: (f'Dapagliflozin ruhsatlı ({TL}); SUT 4.2.74 ödeme koşulları kalp yetersizliği ve KBH için tanımlı, '
           'perioperatif AKI önleme bunlar arasında değil.'),
     116: SZC_SUT,
-    122: f'Finerenon ruhsatlı ({TL}); SUT\'ta finerenon için özel ödeme maddesi yok.',
+    122: f'Finerenon ruhsatlı ({TL}); SGK bedelini ödemez.',
 }
 
 SEC = re.compile(r'<section\b.*?</section>', re.S)
@@ -109,13 +109,13 @@ sec_rep(110, 'Girdi, Ann Intern Med&#x27;deki özet niteliğinde bir kayıttır;
 sec_rep(13, "Türkiye'de erişim doğrulanamadığından bugün klinik pratik değişmiyor",
         f"Pegsetakoplan Türkiye'de ruhsatlı olmadığından ({TL}) bugün klinik pratik değişmiyor")
 sec_rep(62, 'Asıl kısıt biyolojik değil ekonomik: semaglutid SGK tarafından ödenmiyor, maliyeti hasta karşılıyor.',
-        "Türkiye'de uygulamada belirleyici olan biyolojiden çok erişim ve maliyet olabilir.")
+        'Asıl kısıt biyolojik değil ekonomik: semaglutid SGK tarafından ödenmiyor, maliyeti hasta karşılıyor.')
 sec_rep(62, 'Türkiye&#x27;de asıl kısıt biyoloji değil geri ödeme: ilacı hasta kendi cebinden alıyor.',
-        'Türkiye&#x27;de uygulamada belirleyici olan biyolojiden çok erişim ve maliyet olabilir.')
+        'Türkiye&#x27;de asıl kısıt biyoloji değil geri ödeme: ilacı hasta kendi cebinden alıyor.')
 sec_rep(68, "Ancak finerenonun Türkiye'deki endikasyonu tip 2 diyabetle ilişkili KBH ve SGK ödemesi yok;",
-        "Ancak FSGS finerenonun onaylı endikasyonları arasında değil;")
+        "Ancak FSGS finerenonun onaylı endikasyonları arasında değil ve SGK bedelini ödemiyor;")
 sec_rep(68, 'Türkiye&#x27;de finerenonun endikasyonu tip iki diyabetle ilişkili böbrek hastalığı ve geri ödemesi yok;',
-        'Ancak fokal segmental glomerüloskleroz finerenonun onaylı endikasyonları arasında değil;')
+        'Ancak fokal segmental glomerüloskleroz finerenonun onaylı endikasyonları arasında değil ve bedelini SGK ödemiyor;')
 sec_rep(72, "bu ajanlara Türkiye'de erişim doğrulanamadı,", f"pegsetakoplan ve iptakopan Türkiye'de ruhsatlı değil ({TL}),")
 sec_rep(81, "avacopana Türkiye'de erişim doğrulanamadı;", f"avakopan Türkiye'de ruhsatlı değil ({TL});")
 sec_rep(84, "ve sparsentanın Türkiye'deki erişimi doğrulanamadı.", f"ve sparsentan Türkiye'de ruhsatlı değil ({TL}).")
