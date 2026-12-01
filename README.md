@@ -52,3 +52,13 @@ Ardından `sw.js` sürüm etiketi artırılır, `sitemap.xml` tarihi ve `surum-n
 
 
 **İndirme kuralına istisna (21.11.2026):** İstatistik dersindeki beş sentetik uygulama veri seti (.sav, .csv) sayfaya gömülüdür (`window.VERISET`) ve `.vsbtn` düğmeleriyle indirilir. Sitede başka indirme yoktur; `test_site.py` bunu denetler.
+
+## Aylık literatür (1 Aralık 2026)
+
+Yeni ay destesi önce içerik denetiminden geçer (iç süreç dili, ticari ad, doğrulanmamış ruhsat/SGK ifadesi, özetsiz kayıt), sonra site sayfasına çevrilir:
+
+```bash
+python3 -I araclar/literatur_site.py <deste.html> literatur/2026-10/index.html literatur/YYYY-AA/index.html "Ay YYYY" YYYY-AA
+```
+
+"Türkiye'de erişim" kutularında yalnız doğrulanmış bilgi: ruhsat durumu Dahiliye İlaç Atlası'ndaki TİTCK listesinden (tarihiyle), ödeme koşulu güncel SUT metninden (madde numarasıyla). Kasım 2026 düzeltmeleri `araclar/literatur_kasim2026_duzelt.py` içinde (örnek olarak).
