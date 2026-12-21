@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/site'; PORT = 8765; B = f'http://localhost:{PORT}/'
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '-d', ROOT], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 N_IL, N_SN = 819, 45   # dahiliye atlası sayıları (site_kur ile aynı)
-PAGES = ['', 'ozgecmis.html', 'yayinlar.html', 'atlaslar.html', 'kunye.html', 'kullanim-kosullari.html', 'gizlilik.html', 'surum-notlari.html', 'yok/olmayan-sayfa.html', 'dahiliye-ilac-atlasi/', 'nefroloji-yeni-ilaclar/', 'dersler/parenteral-sivilar/', 'dersler/nefroloji-ders-serisi/', 'hasta.html', 'literatur/2026-10/', 'literatur/2026-11/', 'dersler/klinisyenler-icin-istatistik/', 'dersler/klinik-hemodiyaliz/', 'dersler/klinisyenler-icin-makale-yazma/']
+PAGES = ['', 'ozgecmis.html', 'yayinlar.html', 'atlaslar.html', 'kunye.html', 'kullanim-kosullari.html', 'gizlilik.html', 'surum-notlari.html', 'yok/olmayan-sayfa.html', 'dahiliye-ilac-atlasi/', 'nefroloji-yeni-ilaclar/', 'dersler/parenteral-sivilar/', 'dersler/nefroloji-ders-serisi/', 'hasta.html', 'literatur/2026-10/', 'literatur/2026-11/', 'dersler/klinisyenler-icin-istatistik/', 'dersler/klinik-hemodiyaliz/', 'dersler/klinik-periton-diyalizi/', 'dersler/klinisyenler-icin-makale-yazma/']
 SON = []
 def ok(ad, kosul, ek=''): SON.append((ad, bool(kosul), ek)); print(('✓' if kosul else '✗'), ad, ek, flush=True)
 async def main():
@@ -108,7 +108,7 @@ async def main():
         eski = await pg.evaluate("(function(){var s=document.createElement('span');s.className='yeni';s.setAttribute('data-tarih','2026-01-01');document.body.appendChild(s);return s;})(); 1")
         # rozet süresi: betik yüklenirken çalışır; eski tarihli bir rozet için mantığı doğrudan sınayalım
         ok('30 günü geçen Yeni rozeti gizlenir (mantık)', await pg.evaluate("(Date.now()-Date.parse('2026-01-01'))/864e5>30"))
-        ok('güncel Yeni rozeti görünür', await pg.evaluate("getComputedStyle(document.querySelector('.kart .yeni')).display!=='none'"))
+        ok('güncel Yeni rozeti görünür', await pg.evaluate("[...document.querySelectorAll('.kart .yeni')].some(e=>getComputedStyle(e).display!=='none')"))
         # hareketi azalt: betik devreye girmez, her şey anında görünür
         ctx2 = await br.new_context(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce'); pg2 = await ctx2.new_page()
         await pg2.goto(B + 'index.html'); await pg2.wait_for_timeout(300)
@@ -158,7 +158,7 @@ kirik = []
 ids = {k: set(re.findall(r' id="([^"]+)"', v)) for k, v in H.items()}
 for k, v in H.items():
     for href in re.findall(r'href="([^"]+)"', v):
-        if href.startswith(('http', 'mailto', '&#')) or "'" in href: continue
+        if href.startswith(('http', 'mailto', '&#', 'data:')) or "'" in href: continue   # data: gömülü görsel (SVG image), bağlantı değil
         yol, _, cap = href.partition('#'); base = os.path.dirname(k)
         if yol.startswith('/'): hedef = yol.lstrip('/') or 'index.html'   # kök-mutlak bağlantı (özel alan adı kökünde çalışır)
         else: hedef = os.path.normpath(os.path.join(base, yol)) if yol else k

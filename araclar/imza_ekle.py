@@ -9,6 +9,7 @@ Ne yapar:
   1. Giriş kapısına üçüncü onay kutusu (dk3) ekler: sunumun Prof. Dr. Savaş Öztürk'e ait olduğu,
      kaynak gösterilmeden ve izin alınmadan kullanılamayacağı. Üç kutu da işaretlenmeden sunum açılmaz.
   2. Her slaytın (section.slide) üst kenarına "Prof. Dr. Savaş Öztürk tarafından hazırlanmıştır" ibaresi koyar.
+     Sayfanın <head> bölümünde <meta name="so-imza" content="…"> varsa o sayfada bu metin kullanılır.
      Metin CSS içeriğidir; sesli anlatım okumaz, slayt içi arama ve ölçekleme etkilenmez.
 """
 import re, sys
@@ -39,6 +40,7 @@ def atlas(h):
 
 
 IMZA = '<i class="soimza" aria-hidden="true"></i>'
+VARSAYILAN = 'Prof. Dr. Savaş Öztürk tarafından hazırlanmıştır'
 CSS = ('<style id="soimza-stil">.slide>.soimza{position:absolute;left:54px;top:10px;z-index:6;pointer-events:none;'
        'font:600 10.5px/1.5 "Source Sans 3","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-style:normal;letter-spacing:.02em;'
        'color:#4a5a66;background:rgba(255,255,255,.82);border-radius:999px;padding:1px 9px;white-space:nowrap;text-transform:none}'
@@ -66,6 +68,8 @@ def isle(h):
         css = css.replace('</style>', '@media screen{.slide>.soimza{left:auto;right:60px;top:12px}}'
                           '@media screen and (max-width:700px),screen and (max-height:500px){.slide>.soimza{right:10px;top:9px}'
                           '.slide>.soimza::after{content:"Prof. Dr. Savaş Öztürk tarafından hazırlanmıştır"}}</style>')
+    oz = re.search(r'<meta name="so-imza" content="([^"<>\\]+)">', h)   # sayfaya özel ibare (21.12.2026: Klinik Periton Diyalizi)
+    if oz: css = css.replace(VARSAYILAN, oz.group(1))
     h = re.sub(r'<style id="soimza-stil">.*?</style>', '', h, flags=re.S)
     i = h.index('</head>'); h = h[:i] + css + h[i:]
     if IMZA not in h:
