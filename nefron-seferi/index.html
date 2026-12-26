@@ -98,9 +98,9 @@ kbd{font:600 13px/1 Saira,sans-serif;display:inline-grid;place-items:center;min-
   <div id="bolge"><b></b><span></span><i><u></u></i></div>
   <div id="imza">Prof. Dr. Savaş Öztürk</div>
   <div id="gorev" class="gizli"></div>
-  <div id="menu"><div id="puan"></div><button data-m="harita"><kbd>M</kbd>Harita</button><button data-m="ilac"><kbd>I</kbd>İlaçlar</button><button data-m="vaka"><kbd>G</kbd>Vakalar</button><button data-m="defter"><kbd>J</kbd>Defter</button><button data-m="ses" id="sesdug" aria-pressed="true"><kbd>V</kbd><span>Ses açık</span></button><button data-m="yardim"><kbd>K</kbd>Tuşlar</button></div>
+  <div id="menu"><div id="puan"></div><button data-m="harita"><kbd>M</kbd>Harita</button><button data-m="ilac"><kbd>I</kbd>İlaçlar</button><button data-m="vaka"><kbd>G</kbd>Vakalar</button><button data-m="defter"><kbd>J</kbd>Defter</button><button data-m="hasta"><kbd>H</kbd>Hasta</button><button data-m="ses" id="sesdug" aria-pressed="true"><kbd>V</kbd><span>Ses açık</span></button><button data-m="yardim"><kbd>K</kbd>Tuşlar</button></div>
   <canvas id="mini" width="392" height="432" aria-label="Nefron haritası"></canvas>
-  <div id="sivi"><h3>Tübül sıvısı</h3><small>Süzülen yükün kalan yüzdesi, yaklaşık</small><div id="cubuk"></div><dl><div><dt>Na⁺</dt><dd id="d-na"></dd></div><div><dt>K⁺</dt><dd id="d-k"></dd></div><div><dt>pH</dt><dd id="d-ph"></dd></div><div><dt>mOsm</dt><dd id="d-osm"></dd></div></dl><div id="ilacbant"></div></div>
+  <div id="sivi"><h3>Tübül sıvısı</h3><small>Süzülen yükün kalan yüzdesi, yaklaşık</small><div id="cubuk"></div><dl><div><dt>Na⁺</dt><dd id="d-na"></dd></div><div><dt>K⁺</dt><dd id="d-k"></dd></div><div><dt>Üre</dt><dd id="d-ure"></dd></div><div><dt>pH</dt><dd id="d-ph"></dd></div><div><dt>mOsm</dt><dd id="d-osm"></dd></div></dl><div id="ilacbant"></div></div>
   <div id="ok" class="gizli"><svg viewBox="0 0 46 46"><path d="M23 4 40 38 23 30 6 38Z" fill="#ffd23f" stroke="#3a1022" stroke-width="2.5" stroke-linejoin="round"/></svg><span></span></div>
   <div id="altyazi"></div><button id="istem" class="gizli"></button><div id="haber" aria-live="polite"></div>
   <div id="dok"><div class="kol"><i></i></div><button class="yuk" aria-label="Yüksel">▲</button><button class="asa" aria-label="Alçal">▼</button><button class="hiz">Hız</button></div>
@@ -138,6 +138,10 @@ kbd{font:600 13px/1 Saira,sans-serif;display:inline-grid;place-items:center;min-
 #imza{position:fixed;left:18px;bottom:6px;font-size:11.5px;letter-spacing:.3px;color:#ffeede;opacity:.55;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none;z-index:3}
 @media(max-width:900px){#imza{font-size:10.5px;left:12px;bottom:4px}}
 @media(max-height:480px){#imza{font-size:10px;left:10px;bottom:2px}}
+#hastab{left:22px;top:92px;display:none;background:rgba(32,8,18,.74);border-left:4px solid var(--hk,#e0603a);border-radius:9px;padding:6px 12px;max-width:min(52vw,440px);backdrop-filter:blur(6px)}
+#hastab b{display:block;color:var(--hk,#e0603a);font-size:15px;line-height:1.2}#hastab span{font-size:13px;color:#ffe0d3}
+@media(pointer:coarse) and (max-width:560px){#hastab{top:188px;left:12px;max-width:80vw;padding:4px 10px}#hastab b{font-size:13.5px}#hastab span{font-size:12px}}
+@media(max-height:480px){#hastab{top:78px;left:10px;max-width:46vw;padding:3px 9px}#hastab b{font-size:12.5px}#hastab span{font-size:11px}}
 #kucult{display:none}
 body.kuc #panel>*{display:none}body.kuc #panel>h2,body.kuc #panel>#kapat,body.kuc #panel>#kucult{display:block}body.kuc #panel>#kucult{display:flex}
 @media(max-width:760px){#kucult{display:flex;position:absolute;right:58px;top:14px;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,243,236,.14);font-size:17px;line-height:1}body.kuc #panel{height:62px;overflow:hidden;padding-bottom:0}body.kuc #panel h2{font-size:19px}body.pan.kuc #dok,body.pan.kuc #istem,body.pan.kuc #altyazi{display:block}}
@@ -193,6 +197,9 @@ const SEG = [
 const PROFIL = {
   su:[100,60,45,34,17,17,17,14,5,0.5], na:[100,60,45,33,33,28,8,3.5,1.5,0.7], k:[100,70,50,35,40,35,10,10,14,12],
   hco3:[100,35,20,15,15,14,5,3,1,0], glu:[100,15,4,0,0,0,0,0,0,0],
+  ure:[100,70,52,48,112,108,100,96,92,45],              /* üre geri dönüşümü: medullada lümene girer, iç medüller toplayıcı kanalda UT-A1 ile geri alınır */
+  oa:[6,52,92,100,100,100,100,100,100,100],
+  alb:[0,0,0,0,0,0,0,0,0,0],                           /* normalde süzülen albümin çok az; nefrotik sendromda dolar */           /* organik anyonlar (indoksil sülfat, p-krezil sülfat, hippurat): proteine bağlı, az süzülür, proksimalde OAT ile salgılanır */
   ph:[7.4,7.0,6.8,6.7,7.3,7.2,6.9,6.7,6.3,5.6], osm:[290,290,290,290,1200,700,150,120,290,1000]
 };
 
@@ -200,7 +207,7 @@ const PROFIL = {
 const ILAC = {
   tolvaptan:{ad:'Tolvaptan', tur:'ilac', yer:'MTK', h:'esas', blok:['V2R','V2R_m'], ic:['AQP2','AQP2_m'], dol:['UTA1'],
     ozet:'V2 reseptörü bloke edildi. Akuaporin-2 dolaylı olarak hücre içine çekildi; bol, seyreltik idrar.',
-    d:{su:[0,0,0,0,0,0,0,0,7,8]}, osm:[290,290,290,290,900,560,150,115,90,60]},
+    d:{su:[0,0,0,0,0,0,0,0,7,8],ure:[0,0,0,0,-8,-6,-5,-4,-2,6]}, osm:[290,290,290,290,900,560,150,115,90,60]},
   amilorid:{ad:'Amilorid', tur:'ilac', yer:'KTK', h:'esas', blok:['ENaC'], dol:['ROMK_e','HATP'],
     ozet:'ENaC kapandı, lümenin eksi yükü azaldı. Potasyum ve hidrojen salgısı bu yüzden düşer.',
     d:{na:[0,0,0,0,0,0,0,0,2,1.8],su:[0,0,0,0,0,0,0,0,1,.9],k:[0,0,0,0,0,0,0,0,-9,-8],ph:[0,0,0,0,0,0,0,0,.4,.7]}, osm:[290,290,290,290,1200,700,150,120,290,800]},
@@ -698,6 +705,138 @@ const ilmek=(...p)=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),p.lengt
 
 </script>
 <script>
+/* Tübül duvarındaki taşıyıcılar ve görünür emilim/salgı
+   Kullanıcı isteği (27 Aralık 2026): "lümenden hiç emilim görünmüyor; duvarda pompalar da görünse."
+   - Her segmentin lümene bakan yüzünde o segmentin taşıyıcıları durur, ritmik olarak yanıp söner.
+   - İyon emildiğinde duvara gidip taşıyıcının içinde kaybolur, orada bir ışık çakar.
+   - Salgılanan iyon duvardan çıkıp lümene açılır (ters yön).
+   Ölçek: oyunun tübülü şematiktir; taşıyıcı sayısı ve boyu gerçeğiyle orantılı değildir. */
+
+/* Segment → lümen zarındaki (apikal) başlıca taşıyıcılar: [ad, renk, pay] */
+const POMPA = {
+  PKT:[['NHE3','#ffb13d',.34],['SGLT2','#ffffff',.22],['AQP1','#7fe0ff',.22],['NaPi-2a','#ff8a4a',.12],['URAT1','#ffd9a8',.10]],
+  PDT:[['SGLT1','#ffffff',.3],['NHE3','#ffb13d',.3],['AQP1','#7fe0ff',.22],['MRP4','#e88fff',.18]],
+  IIK:[['AQP1','#7fe0ff',1]],
+  ICK:[],                                   // su ve çözünen geçirgenliği düşük: apikal taşıyıcı gösterilmez
+  KCK:[['NKCC2','#5fd37a',.52],['ROMK','#b48cff',.26],['CaSR','#f0e2bd',.1],['Klaudin-16','#9be8c4',.12]],
+  DKT:[['NCC','#c8e06a',.56],['TRPM6','#ff9ad0',.24],['TRPV5','#f0e2bd',.2]],
+  KTK:[['ENaC','#ffb13d',.36],['AQP2','#7fe0ff',.26],['ROMK','#b48cff',.2],['H⁺-ATPaz','#ff5252',.1],['Pendrin','#4c9dff',.08]],
+  MTK:[['AQP2','#7fe0ff',.42],['UT-A1','#dcd45a',.3],['H⁺-ATPaz','#ff5252',.16],['ENaC','#ffb13d',.12]]
+};
+
+/* Taşıyıcı gövdesi: zara oturan namlu + üstte halka ağız */
+let pompaG_;
+const pompaGet = () => pompaG_ || (pompaG_ = (() => {
+  const p = [];
+  p.push([new THREE.CylinderGeometry(.42, .5, 1.5, 12, 1, true).translate(0, .75, 0), '#ffffff']);
+  p.push([new THREE.TorusGeometry(.46, .16, 7, 14).rotateX(Math.PI / 2).translate(0, 1.46, 0), '#f2f2f2']);
+  p.push([new THREE.SphereGeometry(.34, 12, 8).scale(1, .6, 1).translate(0, .26, 0), '#d8d8d8']);
+  return birlestir(p);
+})());
+
+const pompaMalz = (() => {
+  const m = new THREE.MeshStandardMaterial({ color: '#fff', roughness: .32, metalness: .06, vertexColors: true, emissive: '#ffffff', emissiveIntensity: 0 });
+  m.onBeforeCompile = s => {
+    s.uniforms.uT = ZAMAN;
+    s.vertexShader = 'uniform float uT;varying float vP;\n' + s.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n float fa=instanceMatrix[3].x*.63+instanceMatrix[3].y*.41+instanceMatrix[3].z*.52; vP=pow(max(0.,sin(uT*2.1+fa)),6.);');
+    s.fragmentShader = 'varying float vP;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>',
+      '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb*vP*1.25;');
+  };
+  return m;
+})();
+
+/* İlaç adı → duvardaki taşıyıcı adı (ILAC.blok / .art kimlikleri ile eşleşir) */
+const POMPA_AD = { V2R:'AQP2', V2R_m:'AQP2', AQP2_m:'AQP2', UTA1:'UT-A1', HATP:'H⁺-ATPaz', ROMK_e:'ROMK', NAPI:'NaPi-2a', NHE:'NHE3', PEND:'Pendrin', CLD:'Klaudin-16', CLCKB:'Klaudin-16' };
+const pompaAd = id => POMPA_AD[id] || id;
+const POMPA_IM = [];   /* {im, ad:[...], renk:[...]} — ilaç verilince renkleri değişir */
+
+/* tupParca içinden çağrılır: duvara taşıyıcıları ve adlarını koyar */
+function pompaEkle(G, serp, tip, uz, nokta, p0) {
+  const L = POMPA[tip]; if (!L || !L.length) return;
+  const top = L.reduce((a, b) => a + b[2], 0), say = Math.max(3, Math.round(uz * (KALITE ? 1.5 : .9)));
+  const ad = [], rk = [];
+  const im = serp(pompaGet(), pompaMalz, say, (p, n, sc, c, r) => {
+    p.addScaledVector(n, -.22);
+    let v = r() * top, k = L[0];
+    for (const t of L) { v -= t[2]; if (v <= 0) { k = t; break } }
+    const b = .82 + r() * .5; sc.set(b, b * (.9 + r() * .35), b); c.set(k[1]); ad.push(k[0]); rk.push(k[1]);
+  });
+  POMPA_IM.push({ im, ad, rk }); pompaBoya(POMPA_IM[POMPA_IM.length - 1]);
+  /* parçanın başlıca taşıyıcısının adı duvarda yazar */
+  const bas = L.slice().sort((a, b) => b[2] - a[2])[0];
+  if (typeof yazi === 'function' && nokta && p0) {
+    const e = yazi(bas[0], { b: .95, cer: bas[1] }); e.position.copy(p0); e.material.depthTest = false; e.renderOrder = 7; G.add(e);
+  }
+}
+
+/* ---------- Emilim / salgı çakması ---------- */
+const EM = { n: 26, l: [], i: 0 };
+function emilimKur() {
+  const t = isikDoku();
+  for (let i = 0; i < EM.n; i++) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+    s.scale.setScalar(2.4); s.visible = false; s.frustumCulled = false; sahne.add(s); EM.l.push({ s, t: 0 });
+  }
+}
+function emilimAt(p, c) {
+  if (!EM.l.length) return;
+  const a = EM.l[EM.i = (EM.i + 1) % EM.n];
+  a.s.position.copy(p); a.s.material.color.set(c); a.s.material.opacity = .9; a.s.visible = true; a.t = 1;
+}
+function emilimAdim(dt) {
+  for (const a of EM.l) {
+    if (a.t <= 0) continue;
+    a.t -= dt * 2.3;
+    if (a.t <= 0) { a.t = 0; a.s.visible = false; a.s.material.opacity = 0; continue }
+    a.s.material.opacity = a.t * .85; a.s.scale.setScalar(1.9 + (1 - a.t) * 3.1);
+  }
+}
+/* ---------- İlaç duvardaki taşıyıcıya da etki etsin ---------- */
+/* Kapatılan taşıyıcı koyulaşır ve yanıp sönmesi söner; uyarılan taşıyıcı parlar. */
+function pompaDurum() {
+  const kap = new Set(), art = new Set();
+  if (typeof HST !== 'undefined' && HST.id === 'atn') for (const t of (POMPA.PKT || []).concat(POMPA.PDT || [], POMPA.KCK || [], POMPA.DKT || [], POMPA.KTK || [], POMPA.MTK || [], POMPA.IIK || [])) kap.add(t[0]);
+  for (const i of DURUM.ilac) {
+    const x = ILAC[i]; if (!x) continue;
+    for (const q of x.blok || []) kap.add(pompaAd(q));
+    for (const q of x.ic || []) kap.add(pompaAd(q));
+    for (const q of x.dol || []) kap.add(pompaAd(q));
+    for (const q of x.art || []) art.add(pompaAd(q));
+  }
+  return { kap, art };
+}
+const _pc = new THREE.Color();
+function pompaBoya(P, d) {
+  d = d || pompaDurum(); if (!P.im.instanceColor) return;
+  for (let i = 0; i < P.ad.length; i++) {
+    const a = P.ad[i];
+    if (d.kap.has(a)) _pc.set(P.rk[i]).lerp(new THREE.Color('#2b0810'), .82);
+    else if (d.art.has(a)) _pc.set(P.rk[i]).lerp(new THREE.Color('#ffffff'), .45);
+    else _pc.set(P.rk[i]);
+    P.im.setColorAt(i, _pc);
+  }
+  P.im.instanceColor.needsUpdate = true;
+}
+/* ilacDegis'ten çağrılır */
+function pompaIlac(i) {
+  const d = pompaDurum(); for (const P of POMPA_IM) pompaBoya(P, d);
+  const x = ILAC[i]; if (!x || typeof haber !== 'function' || typeof O === 'undefined' || O.kip !== 'tup') return;
+  const hedef = [...(x.blok || []), ...(x.art || [])].map(pompaAd).filter(a => (POMPA[segBul(O.s).id] || []).some(t => t[0] === a));
+  if (hedef.length) haber(x.ad + (DURUM.ilac.has(i) ? ' verildi' : ' kesildi'),
+    'Duvardaki ' + hedef.join(', ') + ' taşıyıcıları ' + (DURUM.ilac.has(i) ? ((x.blok || []).length ? 'koyulaştı: kapandı.' : 'parladı.') : 'eski haline döndü.'), 3.4);
+}
+
+/* o noktada çözünen lümene mi veriliyor (salgı), yoksa alınıyor mu */
+function salgiMi(k, s) {
+  const s2 = Math.min(YOL.L, s + 5);
+  if (k === 'h') return (7.4 - yuk('ph', s2)) > (7.4 - yuk('ph', s)) + .01;   // H⁺ salgısı: pH düşüyor
+  if (!DURUM.P[k]) return false;
+  return yuk(k, s2) > yuk(k, s) + .25;
+}
+
+</script>
+<script>
 /* DÜNYA: nefronun üç boyutlu yapısı. Hazır model dosyası yoktur, her şey kodla üretilir. */
 const V3 = THREE.Vector3;
 const mix = (a,b,t)=>a+(b-a)*t, kis = (x,a=0,b=1)=>Math.min(b,Math.max(a,x)), yum = (a,b,x)=>{x=kis((x-a)/(b-a));return x*x*(3-2*x)};
@@ -760,8 +899,9 @@ const segS=(id,kon)=>{const g=SEG.find(x=>x.id===id);return mix(g.s0,g.s1,kon)};
 const DUGUM=[0,segS('PKT',.45),segS('PKT',1),segS('PDT',1),segS('IIK',1),segS('ICK',1),segS('KCK',1),segS('DKT',1),segS('KTK',1),segS('MTK',1)];
 const DURUM={ilac:new Set(), P:null};
 function profilHesapla(){ const P={}; for(const k in PROFIL)P[k]=PROFIL[k].slice(); let osm=PROFIL.osm.slice();
+  {const H=(typeof HST!=='undefined')&&HASTA[HST.id];if(H&&H.d){for(const k in H.d)H.d[k].forEach((v,j)=>P[k][j]+=v);if(H.osm)osm=H.osm.slice()}}
   for(const i of DURUM.ilac){const x=ILAC[i]; for(const k in x.d)x.d[k].forEach((v,j)=>P[k][j]+=v); if(x.osm)osm=osm.map((v,j)=>Math.abs(x.osm[j]-300)<Math.abs(v-300)||x.osm[j]<v?x.osm[j]:v)}
-  P.osm=osm; for(const k of ['su','na','k','hco3','glu'])P[k]=P[k].map(v=>Math.max(k==='su'?.4:0,v)); P.ph=P.ph.map(v=>kis(v,4.5,8)); P.osm=P.osm.map((v,i)=>Math.max(v,1.85*(140*P.na[i]+4*P.k[i])/P.su[i])); DURUM.P=P }
+  P.osm=osm; for(const k of ['su','na','k','hco3','glu','ure','oa','alb'])P[k]=P[k].map(v=>Math.max(k==='su'?.4:0,v)); P.ph=P.ph.map(v=>kis(v,4.5,8)); P.osm=P.osm.map((v,i)=>Math.max(v,1.85*(140*P.na[i]+4*P.k[i])/P.su[i])); DURUM.P=P }
 function yuk(k,s){ const D=DUGUM,P=DURUM.P[k]; if(s<=0)return P[0]; for(let i=1;i<D.length;i++)if(s<=D[i])return mix(P[i-1],P[i],(s-D[i-1])/(D[i]-D[i-1])); return P[P.length-1] }
 profilHesapla();
 
@@ -817,11 +957,21 @@ function tupParca(y,s0,s1,tip,Rf){ const d=hucreDoku(tip),nr=KALITE?80:48,ns=Mat
     serp(geo,canli(new THREE.MeshStandardMaterial({color:'#a4465c',roughness:.45}),{rim:'#ff9aa8',guc:.45}),Math.round(uz*.75),(p,n,sc,c,r)=>{const b=1.05+r()*.4;sc.set(b,.6*b,b);c.set(r()<.68?'#ffffff':'#9fb0ff')})}
   if(tip==='KCK'){serp(mikroGet(),mikroMalz,Math.round(uz*16*ka),(p,n,sc,c,r)=>{const h=.22+r()*.2;sc.set(1.1,h,1.1);c.set('#e9a0bc')})}
   if(tip==='AA'){const geo=new THREE.SphereGeometry(1,14,10);serp(geo,canli(new THREE.MeshStandardMaterial({color:'#a8404a',roughness:.4}),{rim:'#ffb09a',guc:.5}),Math.round(uz*.6),(p,n,sc,c,r)=>{sc.set(.8,.28,1.5);c.set('#fff')})}
+  if(typeof pompaEkle==='function'){const pl=new V3();nokta((s0+s1)/2,1.15*Math.PI,pl);y.al((s0+s1)/2,o);pl.lerp(o.P,.1);pompaEkle(G,serp,tip,uz,nokta,pl)}
   G.userData.s=[s0,s1];return G }
 
 /* Eritrosit */
 const eriGeo=(()=>{const p=[];for(let i=0;i<=24;i++){const x=i/24;p.push(new THREE.Vector2(x,.5*Math.sqrt(1-x*x)*(.21+2*x*x-1.12*x**4)))}for(let i=23;i>=0;i--){const x=i/24;p.push(new THREE.Vector2(x,-.5*Math.sqrt(1-x*x)*(.21+2*x*x-1.12*x**4)))}return new THREE.LatheGeometry(p,48)})();
 const eriMalz=canli(new THREE.MeshPhysicalMaterial({color:'#d3202c',roughness:.32,clearcoat:.5,side:THREE.DoubleSide}),{rim:'#ff7a5a',guc:.55});
+/* Trombosit: küçük, disk biçimli, soluk; yüzeyinde psödopod benzeri çıkıntılar */
+const troGeo=(()=>{const p=[[new THREE.SphereGeometry(.52,16,10).scale(1,.42,1),'#ffe3a8']];const r=rast(31);for(let i=0;i<5;i++){const a=r()*6.28;p.push([new THREE.SphereGeometry(.12,7,5).translate(Math.cos(a)*.5,.04,Math.sin(a)*.5),'#ffd896'])}return birlestir(p)})();
+const troMalz=canli(new THREE.MeshStandardMaterial({color:'#fff',roughness:.45,vertexColors:true}),{rim:'#ffe9bf',guc:.5});
+/* Lökosit: eritrositten büyük, loblu çekirdekli, duvara yakın yuvarlanır */
+const lokGeo=(()=>{const p=[[new THREE.IcosahedronGeometry(1.55,3),'#eef2ff']];const r=rast(53);
+  for(let i=0;i<4;i++){const a=i/4*6.28+r();p.push([new THREE.SphereGeometry(.52,12,9).translate(Math.cos(a)*.52,(r()-.5)*.5,Math.sin(a)*.52),'#9f7cc8'])}
+  for(let i=0;i<9;i++){const a=r()*6.28,b2=Math.acos(2*r()-1);p.push([new THREE.SphereGeometry(.2,7,5).translate(1.5*Math.sin(b2)*Math.cos(a),1.5*Math.cos(b2),1.5*Math.sin(b2)*Math.sin(a)),'#e4e9fb'])}
+  return birlestir(p)})();
+const lokMalz=canli(new THREE.MeshStandardMaterial({color:'#fff',roughness:.52,vertexColors:true,transparent:true,opacity:.96}),{rim:'#cfe0ff',guc:.6});
 
 /* ---------- Glomerül ---------- */
 const GLO={r:43,orn:[],halka:[]};
@@ -893,19 +1043,33 @@ function istasyonKur(tur,id,ad,poz,ice,ust){ const G=new THREE.Group();G.positio
   sahne.add(G); const I={tur,id,ad,G,poz:poz.clone().addScaledVector(ice,2.2),ice};DUNYA.istasyon.push(I);return I }
 
 /* ---------- İyonlar (tübül sıvısı) ---------- */
-const TUR=[['Su',95,'su'],['Na',70,'na'],['Cl',52,'na'],['HCO3',34,'hco3'],['Glu',26,'glu'],['K',30,'k'],['H',26,'h']];
+const TUR=[['Su',95,'su'],['Na',70,'na'],['Cl',52,'na'],['HCO3',34,'hco3'],['Glu',26,'glu'],['K',30,'k'],['H',26,'h'],['Ure',34,'ure'],['OA',20,'oa'],['Alb',24,'alb']];
 function iyonKur(){ for(const [i,m,k] of TUR){ const M=KALITE?m:Math.round(m*.55),g=new THREE.BufferGeometry(),p=new Float32Array(M*3).fill(1e6);g.setAttribute('position',new THREE.BufferAttribute(p,3)); const x=new THREE.Points(g,new THREE.PointsMaterial({map:iyonDoku(i),size:i==='Su'?.72:.95,alphaTest:.4,transparent:true,sizeAttenuation:true}));x.frustumCulled=false;sahne.add(x);
     const r=rast(m*31+i.length); DUNYA.iyon[i]={x,M,k,p,l:Array.from({length:M},()=>({s:-1e5,u:0,a:0,h:3+r()*5,e:0,f:r()*6.3}))} }
   const T=260,tz=new THREE.BufferGeometry(),tp=new Float32Array(T*3);tz.setAttribute('position',new THREE.BufferAttribute(tp,3));const tm=new THREE.Points(tz,new THREE.PointsMaterial({map:isikDoku(),size:.5,color:'#ffd9c4',transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));tm.frustumCulled=false;sahne.add(tm);DUNYA.toz={x:tm,p:tp,T};
-  const im=new THREE.InstancedMesh(eriGeo,eriMalz,70);im.frustumCulled=false;sahne.add(im);const r=rast(5);DUNYA.eri={im,l:Array.from({length:70},()=>({s:r()*YOL_AA.L,a:r()*6.3,u:Math.sqrt(r())*5.2,h:7+r()*4,q:new THREE.Euler(r()*6,r()*6,r()*6)}))} }
+  const im=new THREE.InstancedMesh(eriGeo,eriMalz,70);im.frustumCulled=false;sahne.add(im);const r=rast(5);DUNYA.eri={im,l:Array.from({length:70},()=>({s:r()*YOL_AA.L,a:r()*6.3,u:Math.sqrt(r())*5.2,h:7+r()*4,q:new THREE.Euler(r()*6,r()*6,r()*6)}))}
+  { const r2=rast(19);
+    const tim=new THREE.InstancedMesh(troGeo,troMalz,34);tim.frustumCulled=false;sahne.add(tim);
+    DUNYA.tro={im:tim,l:Array.from({length:34},()=>({s:r2()*YOL_AA.L,a:r2()*6.3,u:Math.sqrt(r2())*5.6,h:7.5+r2()*4,q:new THREE.Euler(r2()*6,r2()*6,r2()*6)}))};
+    const lim=new THREE.InstancedMesh(lokGeo,lokMalz,9);lim.frustumCulled=false;sahne.add(lim);
+    DUNYA.lok={im:lim,l:Array.from({length:9},()=>({s:r2()*YOL_AA.L,a:r2()*6.3,u:4.3+r2()*1.3,h:2.4+r2()*1.6,q:new THREE.Euler(r2()*6,r2()*6,r2()*6)}))};
+    DUNYA.kanAd=[]; for(const [ad,cer] of [['Lökosit','#dfe6ff'],['Trombosit','#ffe9b8'],['Eritrosit','#ff9a8a']]){const y=yazi(ad,{b:1.05,cer});y.material.depthTest=false;y.renderOrder=9;y.visible=false;sahne.add(y);DUNYA.kanAd.push(y)} }
+  if(typeof emilimKur==='function')emilimKur() }
 const _o={},_v=new V3(),_m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_s=new V3();
 function iyonGuncelle(dt,oy){ const tup=oy.kip==='tup', tasi=Math.max(0,oy.hs*oy.yon)*.92; // akım, denizaltının gerisinde kalmaz: ters akıyor gibi görünmesin
   for(const i in DUNYA.iyon){ const D=DUNYA.iyon[i]; D.l.forEach((a,j)=>{ if(tup){ if(a.s<oy.s-16||a.s>oy.s+92){a.s=oy.s+(a.s<-1e4?-10+Math.random()*98:a.s<oy.s?60+Math.random()*30:-14+Math.random()*6);a.a=Math.random()*6.3;a.u=Math.sqrt(Math.random())*.78;a.e=0;}
-        a.s+=(a.h+tasi)*dt; const y=D.k==='h'?kis((7.4-yuk('ph',a.s))/2.6)*100:yuk(D.k,a.s), gor=j/D.M<Math.pow(kis(y/100,0,1.1),.62)&&a.s>1&&a.s<YOL.L; if(!gor&&a.e<=0&&a.g)a.e=.01; a.g=gor; if(a.e>0)a.e+=dt*1.6;
-        if((gor||a.e>0)&&a.e<1&&a.s>0){YOL.al(a.s,_o);const R=yaricap(a.s)*(a.u*(1-a.e)+a.e*.98);a.f+=dt;_v.copy(_o.P).addScaledVector(_o.N,Math.cos(a.a+Math.sin(a.f*.3)*.2)*R).addScaledVector(_o.B,Math.sin(a.a+Math.sin(a.f*.3)*.2)*R);if(_v.distanceToSquared(kam.position)<14)_v.x=1e6;D.p[j*3]=_v.x;D.p[j*3+1]=_v.y;D.p[j*3+2]=_v.z}else{D.p[j*3]=1e6;if(a.e>=1)a.e=1} }
+        a.s+=(a.h+tasi)*dt; const y=D.k==='h'?kis((7.4-yuk('ph',a.s))/2.6)*100:yuk(D.k,a.s), gor=j/D.M<Math.pow(kis(y/100,0,1.1),.62)&&a.s>1&&a.s<YOL.L; if(!gor&&a.e<=0&&a.g){a.e=.01;a.em=1} if(gor&&!a.g&&a.e<=0&&typeof salgiMi==='function'&&salgiMi(D.k,a.s)){a.i=1;a.im=1} a.g=gor; if(a.e>0)a.e+=dt*1.15; if(a.i>0)a.i=Math.max(0,a.i-dt*1.5);
+        if((gor||a.e>0)&&a.e<1&&a.s>0){YOL.al(a.s,_o);const R=yaricap(a.s)*(a.i>0?mix(a.u,.99,a.i):(a.u*(1-a.e)+a.e*.98));a.f+=dt;_v.copy(_o.P).addScaledVector(_o.N,Math.cos(a.a+Math.sin(a.f*.3)*.2)*R).addScaledVector(_o.B,Math.sin(a.a+Math.sin(a.f*.3)*.2)*R);if((a.em&&a.e>.86)||a.im){a.em=0;a.im=0;if(typeof emilimAt==='function'&&_v.distanceToSquared(kam.position)<4200)emilimAt(_v,IYON[i].r)}if(_v.distanceToSquared(kam.position)<14)_v.x=1e6;D.p[j*3]=_v.x;D.p[j*3+1]=_v.y;D.p[j*3+2]=_v.z}else{D.p[j*3]=1e6;if(a.e>=1)a.e=1} }
       else if(oy.kip==='bow'){ if(a.b===undefined||a.t>9){a.t=Math.random()*2;const o=GLO.orn[Math.floor(Math.random()*GLO.orn.length)];a.b=o.clone();a.w=o.clone().sub(new V3(-5,0,0)).normalize().multiplyScalar(2.4).add(new V3(1.5+Math.random(),Math.random()-.5,Math.random()-.5))}
         a.t+=dt;_v.copy(a.b).addScaledVector(a.w,1.5+a.t);if(_v.length()>39)_v.setLength(39);if(D.k==='h'){D.p[j*3]=1e6}else{D.p[j*3]=_v.x;D.p[j*3+1]=_v.y;D.p[j*3+2]=_v.z} } else D.p[j*3]=1e6 }); D.x.geometry.attributes.position.needsUpdate=true }
-  const E=DUNYA.eri; E.im.visible=oy.kip==='aa'; if(E.im.visible){ E.l.forEach((a,j)=>{a.s+=(a.h*(1+.7*Math.max(0,Math.sin(ZAMAN.value*6.6)))+tasi)*dt;if(a.s>YOL_AA.L)a.s-=YOL_AA.L;YOL_AA.al(a.s,_o);a.q.x+=dt*.7;a.q.y+=dt*.4;_v.copy(_o.P).addScaledVector(_o.N,Math.cos(a.a)*a.u).addScaledVector(_o.B,Math.sin(a.a)*a.u);_m.compose(_v,_q.setFromEuler(a.q),_s.setScalar(1.25*yum(3.4,6.5,_v.distanceTo(kam.position))+1e-4));E.im.setMatrixAt(j,_m)});E.im.instanceMatrix.needsUpdate=true }
+  const kanAk=(E,bo,dn)=>{ if(!E)return; E.im.visible=oy.kip==='aa'; if(!E.im.visible)return;
+    E.l.forEach((a,j)=>{a.s+=(a.h*(1+.7*Math.max(0,Math.sin(ZAMAN.value*6.6)))+tasi)*dt;if(a.s>YOL_AA.L)a.s-=YOL_AA.L;YOL_AA.al(a.s,_o);a.q.x+=dt*.7*dn;a.q.y+=dt*.4*dn;
+      _v.copy(_o.P).addScaledVector(_o.N,Math.cos(a.a)*a.u).addScaledVector(_o.B,Math.sin(a.a)*a.u);
+      _m.compose(_v,_q.setFromEuler(a.q),_s.setScalar(bo*yum(3.4,6.5,_v.distanceTo(kam.position))+1e-4));E.im.setMatrixAt(j,_m);if(j===0)E.ilk=_v.clone()});
+    E.im.instanceMatrix.needsUpdate=true };
+  kanAk(DUNYA.eri,1.25,1); kanAk(DUNYA.tro,1.15,1.6); kanAk(DUNYA.lok,1,.45);
+  if(DUNYA.kanAd){ const gor=oy.kip==='aa'; const kay=[DUNYA.lok,DUNYA.tro,DUNYA.eri];
+    DUNYA.kanAd.forEach((y,j)=>{ const E=kay[j]; y.visible=gor&&!!(E&&E.ilk); if(y.visible){y.position.copy(E.ilk).add(new V3(0,1.9+j*.1,0));y.material.opacity=kis(1-(E.ilk.distanceTo(kam.position)-7)/26,0,1)} }) }
   const Z=DUNYA.toz,k=kam.position; for(let j=0;j<Z.T;j++){let x=Z.p[j*3]-k.x,y=Z.p[j*3+1]-k.y,z=Z.p[j*3+2]-k.z;if(x*x+y*y+z*z>900||!x){x=(Math.random()-.5)*44;y=(Math.random()-.5)*44;z=(Math.random()-.5)*44}Z.p[j*3]=x+k.x+Math.sin(ZAMAN.value*.5+j)*.004;Z.p[j*3+1]=y+k.y+.004;Z.p[j*3+2]=z+k.z}Z.x.geometry.attributes.position.needsUpdate=true }
 
 /* ---------- Kurulum (ilerleme bildirerek) ---------- */
@@ -1785,6 +1949,197 @@ function hemoKlik(ad){ const o=HMAP[ad];if(!o)return false;if(o.d)hemoKur({d:o.d
 
 </script>
 <script>
+/* Hasta modu: bulunduğunuz yer neresiyse o sahne hastalığa dönüşür
+   Kullanıcı isteği (27 Aralık 2026): "tübül lümenindeyken bastığında etrafında akut tübüler nekroz gibi olsa,
+   ne oldu da orada azıcık yazsa; sonra nefrotik sendroma bassa orada ne olduğu anlaşılsa; bulunduğu alana göre şekli değişsin."
+   Tek bir hasta seçilir; dünya, hücre, bariyer ve yumak sahneleri ona göre değişir.
+   Model öğretim amaçlı basitleştirilmiştir. */
+
+const HASTA = {
+  normal: { ad: 'Sağlıklı', k: '#39e6d0', ozet: 'Normal nefron.', bul: {} },
+
+  atn: {
+    ad: 'Akut tübüler nekroz', k: '#e0603a',
+    ozet: 'İskemik ya da toksik tübül hasarı. Proksimal tübül ve kalın çıkan kol en duyarlı yerlerdir; fırçamsı kenar dökülür, hücreler lümene soyulur, granüler silendirler tübülü tıkar.',
+    /* idrar: izostenüri, FENa yüksek, üre atılımı artar */
+    /* süzme hızı düşer; tübülden kaçan oran artar */
+    gfh: .2,
+    d: { na: [0, 20, 27, 33, 29, 30, 30, 26.5, 12.5, 2.8], su: [0, 18, 25, 30, 28, 27, 25, 24, 17, 5.5],
+         k: [0, 10, 12, 12, 10, 10, 8, 8, 10, 10], hco3: [0, 20, 22, 21, 19, 16, 13, 9, 5, 3],
+         glu: [0, 30, 26, 22, 20, 18, 16, 14, 12, 10], ure: [0, 12, 16, 16, -14, -12, -10, -8, 2, 15] },
+    osm: [290, 290, 290, 290, 400, 350, 300, 300, 300, 310],
+    lab: { 'Kreatinin': 'günler içinde yükselir (GFH ~25 mL/dk)', 'İdrar sodyumu': '> 40 mmol/L', 'FENa': '> %2',
+           'İdrar ozmolalitesi': '300 mOsm/kg dolayında (izostenüri)', 'İdrar hacmi': 'oligürik ya da nonoligürik',
+           'İdrar sedimenti': 'granüler (çamur rengi) silendirler, tübül epitel hücreleri', 'Protein': 'eser – 1 g/gün (tübüler)' },
+    bul: {
+      tup:  ['Fırçamsı kenar döküldü', 'Lümende soyulmuş epitel hücreleri ve granüler silendirler var; duvardaki taşıyıcılar çalışmıyor, sodyum ve su geri alınamıyor.'],
+      PKT:  ['Proksimal tübül: en çok hasarlanan yer', 'S3 bölümü iskemiye en duyarlı yerdir: fırçamsı kenar kaybı, hücre şişmesi, lümene dökülme.'],
+      PDT:  ['S3 bölümü', 'Dış medullanın dış şeridi: oksijen sunumu sınırda olduğu için iskemide ilk burası ölür.'],
+      KCK:  ['Kalın çıkan kol', 'Aktif taşıma yoğundur, oksijen tüketimi yüksektir; iskemide proksimal tübülden sonra en çok burası etkilenir. Tamm-Horsfall proteini silendirlerin çatısını kurar.'],
+      hucre:['Hücre içinde', 'ATP düşer, Na⁺/K⁺-ATPaz bazolateralden ayrılır, hücre iskeleti çözülür, apikal taşıma durur. Ağır hasarda hücre bazal membrandan kopar.'],
+      bar:  ['Filtrasyon bariyeri', 'Akut tübüler nekrozda bariyer yapısal olarak normaldir; proteinüri tübüler tiptedir ve azdır.'],
+      glo:  ['Glomerül', 'Glomerül normaldir. Kreatinin yükselmesi tübül hasarının sonucudur: geri sızma, tıkanma ve tübüloglomerüler geri bildirim.']
+    },
+    ghas: 'normal', bhas: 'normal'
+  },
+
+  nefrotik: {
+    ad: 'Nefrotik sendrom', k: '#d8a32e',
+    ozet: 'Günde 3,5 gramın üzerinde proteinüri, hipoalbüminemi, ödem, hiperlipidemi. Süzme bariyeri albümini tutamaz; proksimal tübül megalin ve kubilinle geri almaya çalışır, yetişemez.',
+    gfh: 1,
+    d: { na: [0, -6, -8, -9, -9, -9, -4, -1.6, -.9, -.62], su: [0, -3, -4, -4, -3, -3, -3, -2, -1.4, -.05], alb: [100, 88, 80, 78, 78, 76, 74, 72, 70, 68] },
+    lab: { 'İdrar proteini': '> 3,5 g/gün', 'Albümin': '< 3 g/dL', 'İdrar sedimenti': 'oval yağ cisimcikleri, yağlı silendirler, polarize ışıkta Malta haçı',
+           'İdrar sodyumu': '< 20 mmol/L (avid tutulum)', 'Lipid': 'kolesterol ve trigliserit yüksek' },
+    bul: {
+      tup:  ['Lümende albümin', 'Süzülen albümin lümende akıyor; proksimal tübül megalin–kubilin ile içeri alıyor, kapasite dolunca idrara geçiyor. Yanında lipid damlacıkları ve yağlı silendirler var.'],
+      PKT:  ['Proksimal tübül yükleniyor', 'Albümin endositozla alınır, lizozomda yıkılır. Aşırı yükte hücre protein damlacıklarıyla dolar; bu yük tübülointerstisyel hasarı başlatır.'],
+      hucre:['Hücre içinde', 'Apikal çukurcuklarda megalin–kubilin ile albümin endositozu artmış, endozom ve lizozomlar protein damlacıklarıyla dolu.'],
+      bar:  ['Filtrasyon bariyeri', 'Olay burada: podosit ayaksı çıkıntıları silinmiş, yarık diyaframı dağılmış. Elektron mikroskobunda yaygın ayaksı çıkıntı silinmesi görülür.'],
+      glo:  ['Glomerül', 'Işık mikroskopisi minimal değişiklikte normaldir; fokal segmental glomerülosklerozda segmental skleroz ve kapsüler yapışıklık görülür.']
+    },
+    ghas: 'fsgs', bhas: 'mdh'
+  },
+
+  rpgn: {
+    ad: 'Hızlı ilerleyen glomerülonefrit', k: '#c8365a',
+    ozet: 'Haftalar içinde kreatinin ikiye katlanır. Bazal membran yırtılır, fibrin ve plazma Bowman boşluğuna kaçar, paryetal epitel ve makrofajlar çoğalarak kresent yapar; kresent yumağı sıkıştırır.',
+    gfh: .15,
+    d: { na: [0, 2, 3, 3, 3, 3, 2, 1.5, 1, .6], su: [0, 4, 5, 5, 4, 4, 4, 3, 2, 1.2],
+         alb: [100, 70, 56, 52, 52, 50, 48, 46, 44, 42], ure: [0, 4, 6, 6, -4, -4, -4, -3, 0, 8] },
+    osm: [290, 290, 290, 290, 700, 520, 240, 220, 320, 420],
+    lab: { 'Kreatinin': 'haftalar içinde ikiye katlanır', 'İdrar sedimenti': 'dismorfik eritrositler, eritrosit silendirleri (nefritik)',
+           'Protein': '1–3,5 g/gün', 'Serolojı': 'ANCA, anti-GBM ya da immün kompleks göstergeleri', 'Biyopsi': 'glomerüllerin yarısından çoğunda kresent' },
+    bul: {
+      glo:  ['Bowman boşluğunda kresent', 'Paryetal epitel ve makrofajlar boşluğu doldurdu; kresent yumağı duvara doğru sıkıştırıyor, kapiller lümenler daralıyor. Fibrin ipçikleri boşlukta görülüyor.'],
+      bar:  ['Bazal membranda yırtık', 'Fibrinoid nekroz ve bazal membran kopuklukları var; plazma proteinleri ve hücreler doğrudan Bowman boşluğuna geçiyor.'],
+      tup:  ['Tübülde eritrosit silendirleri', 'Glomerülden geçen eritrositler tübülde Tamm-Horsfall proteinine gömülüp silendir yapıyor. Tübül yapısı başlangıçta korunur.'],
+      hucre:['Hücre içinde', 'Tübül hücresi başlangıçta normaldir; ilerleyen hastalıkta proteinüri ve interstisyel yangı ikincil hasarı başlatır.']
+    },
+    ghas: 'anca'
+  },
+
+  diyabet: {
+    ad: 'Diyabetik nefropati', k: '#c08a2e',
+    ozet: 'Hiperglisemi ve glomerüler hipertansiyon yıllar içinde bazal membranı kalınlaştırır, mezangiyumu genişletir, podositleri kaybettirir. Önce hiperfiltrasyon ve albüminüri, sonra GFH düşüşü.',
+    gfh: 1.1,
+    d: { glu: [0, 55, 56, 55, 54, 53, 52, 51, 50, 50], alb: [100, 72, 60, 56, 56, 54, 52, 50, 48, 46],
+         na: [0, 3, 4, 4, 4, 4, 2, 1, .6, .3], su: [0, 6, 8, 8, 6, 6, 5, 4, 3, 1.4] },
+    lab: { 'İdrar glukozu': 'pozitif (eşik aşıldı)', 'Albüminüri': 'orta – ağır artmış', 'GFH': 'önce yüksek, sonra düşer',
+           'Göz': 'çoğu hastada retinopati eşlik eder', 'Biyopsi': 'bazal membran kalınlaşması, mezangiyal genişleme, Kimmelstiel-Wilson nodülü' },
+    bul: {
+      tup:  ['Lümende glukoz', 'Süzülen glukoz SGLT2 kapasitesini aştı: lümende glukoz akıyor, ozmotik diürez yapıyor. Yanında albümin de var.'],
+      PKT:  ['Proksimal tübül', 'SGLT2 ile sodyum–glukoz geri alımı artmış; makula densaya ulaşan sodyum azalır, tübüloglomerüler geri bildirim afferenti açar ve hiperfiltrasyon sürer.'],
+      glo:  ['Glomerül', 'Mezangiyal matriks genişlemiş, Kimmelstiel-Wilson nodülleri oluşmuş, kapiller lümenler daralmıştır.'],
+      bar:  ['Filtrasyon bariyeri', 'Bazal membran kalınlaşmış, podosit sayısı azalmış, ayaksı çıkıntılar yer yer silinmiştir.'],
+      hucre:['Hücre içinde', 'Glukoz yükü ve ileri glikasyon ürünleri proksimal tübül hücresini zorlar; SGLT2 inhibitörü bu yükü ve glomerül içi basıncı düşürür.']
+    },
+    ghas: 'diyabet', bhas: 'dm'
+  }
+};
+
+/* ---------- Durum ---------- */
+const HST = { id: 'normal', obj: null, ilk: 1 };
+
+/* Lümendeki artıklar: silendirler, soyulmuş hücreler, lipid damlacıkları */
+let artikG_, artikM_;
+function artikKur() {
+  if (HST.obj) return;
+  artikG_ = (() => {
+    const p = [[new THREE.IcosahedronGeometry(1, 2), '#ffffff']];
+    const r = rast(23);
+    for (let i = 0; i < 14; i++) { const a = r() * 6.28, b = Math.acos(2 * r() - 1), R = .72 + r() * .3; p.push([new THREE.SphereGeometry(.26 + r() * .18, 7, 5).translate(R * Math.sin(b) * Math.cos(a), R * Math.cos(b), R * Math.sin(b) * Math.sin(a)), '#e9e9e9']) }
+    const g = birlestir(p); yumusat && 0; return g;
+  })();
+  artikM_ = canli(new THREE.MeshStandardMaterial({ color: '#fff', roughness: .62, vertexColors: true }), { rim: '#ffd9a8', guc: .35 });
+  const im = new THREE.InstancedMesh(artikG_, artikM_, 26); im.frustumCulled = false; im.visible = false; sahne.add(im);
+  const r = rast(41);
+  HST.obj = { im, l: Array.from({ length: 26 }, () => ({ s: -1e5, a: r() * 6.3, u: r() * .5, h: 2 + r() * 3, b: .7 + r() * .9, q: new THREE.Euler(r() * 6, r() * 6, r() * 6), t: r() })) };
+}
+
+const _hv = new V3(), _hm = new THREE.Matrix4(), _hq = new THREE.Quaternion(), _hs = new V3(), _ho = {}, _hc = new THREE.Color();
+function artikAdim(dt) {
+  const A = HST.obj; if (!A) return;
+  const ac = (HST.id === 'atn' || HST.id === 'nefrotik') && O.kip === 'tup';
+  A.im.visible = ac; if (!ac) return;
+  const nef = HST.id === 'nefrotik';
+  A.l.forEach((a, j) => {
+    if (a.s < O.s - 20 || a.s > O.s + 95 || a.s < -1e4) { a.s = O.s + (a.s < -1e4 ? Math.random() * 95 : 62 + Math.random() * 32); a.a = Math.random() * 6.3; a.u = Math.random() * .55 }
+    a.s += (a.h + Math.max(0, O.hs * O.yon) * .9) * dt; a.q.x += dt * .5; a.q.z += dt * .3;
+    YOL.al(a.s, _ho); const R = yaricap(a.s) * a.u;
+    _hv.copy(_ho.P).addScaledVector(_ho.N, Math.cos(a.a) * R).addScaledVector(_ho.B, Math.sin(a.a) * R);
+    const kucuk = nef && j % 2 === 0, b = a.b * (kucuk ? .42 : 1.15);
+    _hm.compose(_hv, _hq.setFromEuler(a.q), _hs.set(b * (nef && !kucuk ? 1.5 : 1), b, b));
+    A.im.setMatrixAt(j, _hm);
+    _hc.set(nef ? (kucuk ? '#ffe9a8' : '#e8d6a0') : (j % 3 ? '#8a6a3a' : '#c9b48a'));
+    A.im.setColorAt(j, _hc);
+  });
+  A.im.instanceMatrix.needsUpdate = true; if (A.im.instanceColor) A.im.instanceColor.needsUpdate = true;
+}
+
+/* ---------- Hasta seçimi ---------- */
+function hastaSec(id, sessiz) {
+  if (!HASTA[id]) return;
+  HST.id = id; artikKur();
+  profilHesapla();                                   /* idrar ve gösterge değerleri hastaya göre */
+  if (typeof pompaIlac === 'function') { const d = pompaDurum(); for (const P of POMPA_IM) pompaBoya(P, d) }
+  try { if (typeof ghas === 'function' && HASTA[id].ghas) ghas(HASTA[id].ghas) } catch (e) { }
+  try { if (typeof bhas === 'function' && HASTA[id].bhas && typeof BHAS === 'object' && BHAS[HASTA[id].bhas]) bhas(HASTA[id].bhas) } catch (e) { }
+  if (EK === 'hucre' && typeof ilacEtki === 'function') ilacEtki();
+  hastaRozet();
+  if (!sessiz) { const b = hastaBulgu(); haber(HASTA[id].ad, b ? b[1] : HASTA[id].ozet, 6); oku(HASTA[id].ad + '. ' + (b ? b[1] : HASTA[id].ozet)) }
+  if (typeof panelYaz === 'function' && document.querySelector('#panel')?.dataset.a === 'hasta') panelYaz('hasta', hastaPanel());
+}
+
+/* bulunduğunuz yere göre bulgu: [başlık, açıklama] */
+function hastaBulgu() {
+  const H = HASTA[HST.id]; if (!H || HST.id === 'normal') return null;
+  const b = H.bul;
+  if (EK === 'hucre') return b[HS.id] || b.hucre || b.tup;
+  if (O.kip === 'tup') { const s = segBul(O.s).id; return b[s] || b.tup }
+  if (O.kip === 'bow') return b.glo || b.tup;
+  return b.glo || b.tup;
+}
+
+function hastaRozet() {
+  let e = document.getElementById('hastab');
+  if (!e) { e = document.createElement('div'); e.id = 'hastab'; document.getElementById('hud').appendChild(e) }
+  const H = HASTA[HST.id], g = HST.id !== 'normal';
+  e.style.display = g ? 'block' : 'none'; if (!g) { e.innerHTML = ''; return }
+  const b = hastaBulgu();
+  e.style.setProperty('--hk', H.k);
+  e.innerHTML = '<b>' + kac(H.ad) + '</b>' + (b ? '<span>' + kac(b[0]) + '</span>' : '');
+}
+
+function hastaPanel() {
+  const H = HASTA[HST.id], b = hastaBulgu();
+  let t = '<h2>Hasta</h2><p class="sol">Bir hasta seçin: bulunduğunuz yer neresiyse o sahne hastalığa dönüşür. Göstergeler ve idrar da hastaya göre değişir.</p><div class="sec">'
+    + Object.keys(HASTA).map(k => `<button class="dug${HST.id === k ? ' ac' : ''}" data-hasta="${k}">${kac(HASTA[k].ad)}</button>`).join('') + '</div>';
+  if (HST.id !== 'normal') {
+    t += `<p>${kac(H.ozet)}</p>`;
+    if (b) t += `<div class="kart"><h3>${kac(b[0])}</h3><p>${kac(b[1])}</p></div>`;
+    if (H.lab) t += '<h3>Beklenen bulgular</h3><table class="lab pat">' + Object.entries(H.lab).map(([a, c]) => `<tr><td>${kac(a)}</td><td>${kac(c)}</td></tr>`).join('') + '</table>';
+    t += '<p class="not">Öğretim amaçlı basitleştirilmiş modeldir; gerçek hastada bulgular değişir.</p>';
+  }
+  return t;
+}
+
+/* her karede: rozet yazısı bulunduğunuz yere göre yenilensin */
+let _hyer = '';
+function hastaAdim(dt) {
+  artikAdim(dt);
+  if (HST.id === 'normal') return;
+  const yer = EK === 'hucre' ? 'h' + HS.id : O.kip === 'tup' ? segBul(O.s).id : O.kip;
+  if (yer !== _hyer) {
+    _hyer = yer; hastaRozet();
+    const b = hastaBulgu();
+    if (b && !HST.ilk) { haber(HASTA[HST.id].ad + ': ' + b[0], b[1], 5); oku(b[0] + '. ' + b[1]) }
+    HST.ilk = 0;
+    if (document.querySelector('#panel')?.dataset.a === 'hasta') panelYaz('hasta', hastaPanel());
+  }
+}
+
+</script>
+<script>
 /* OYUN: sürüş, istasyonlar, sorular, ilaçlar, vakalar, harita, ekran */
 const $=s=>document.querySelector(s), gorun=(e,b)=>e.classList.toggle('gizli',!b);
 const cv=$('#sahne'), panel=$('#panel');
@@ -1868,7 +2223,7 @@ const dmet=t=>DOKUN&&t?DMET.reduce((s,[x,y])=>s.replace(x,y),t):t;
 let bakDok=0,dokIleri=0,dokYan=0,dokBas=null;
 const PAN={KeyI:'ilac',KeyG:'vaka',KeyJ:'defter',KeyK:'yardim'};
 function bas(c,e){ if(EK==='giris'){if(c==='Enter'&&DUNYA.hazir&&document.activeElement?.tagName!=='BUTTON')basla();return}
-  if(c==='KeyB'&&EK==='hucre'&&HS.id==='bar'){bgor(BGOR.mod==='em'?'atlas':'em');hucrePanel();return} if(c==='KeyV'){konusDegis();return} if(c==='KeyN'){sesAcik=!sesAcik;if(ug)ug.gain.value=sesAcik?.5:0;haber(sesAcik?'Ses açık':'Ses kapalı','',2);return}
+  if(c==='KeyB'&&EK==='hucre'&&HS.id==='bar'){bgor(BGOR.mod==='em'?'atlas':'em');hucrePanel();return} if(c==='KeyH'){menuAc('hasta');return} if(c==='KeyV'){konusDegis();return} if(c==='KeyN'){sesAcik=!sesAcik;if(ug)ug.gain.value=sesAcik?.5:0;haber(sesAcik?'Ses açık':'Ses kapalı','',2);return}
   if(EK==='harita'){if(c==='KeyM'||c==='Escape')haritaKapat();return}
   if(EK==='hucre'){ if(c==='Escape'||c==='KeyE')return sahneKapat(); const n=HS.p.length; if(['ArrowRight','ArrowDown','KeyD','KeyS'].includes(c)){nota([660],.05,'sine',.05);secim((HS.sec+1)%n)}else if(['ArrowLeft','ArrowUp','KeyA','KeyW'].includes(c)){nota([600],.05,'sine',.05);secim((HS.sec+n-1)%n)}
     else if(c==='Enter'&&document.activeElement?.tagName!=='BUTTON'){if(sen)senaryoIleri();else if(hs)hucreYanit();else if(aktif)teshis()} else if(c==='KeyX'&&hs)hucreGec(); else if(c==='KeyQ'&&!hs&&!sen)hucreSoru(); else if(c==='KeyT'&&aktif)teshis(); return }
@@ -1907,7 +2262,7 @@ function bowmanDon(){ O.kip='bow';O.p.set(33,0,0);O.y=Math.PI/2;O.e=0;O.yon=1;O.
 /* ---------- Her karede dünya ---------- */
 const ISIK={PKT:58,PDT:58,IIK:12,ICK:15,KCK:46,DKT:30,KTK:24,MTK:48};
 let bolgeId='',mz=0;const SR={aa:'#8e2323',GLO:'#8d5a3c'}; const sc=renk('#7a2a30');
-function dunyaGuncelle(dt){ surus(dt); if(typeof gadim==='function')gadim(dt); const k=O.kip; for(const G of DUNYA.parca){const y=G.userData.yer,[a,b]=G.userData.s;G.visible=(k==='aa'||k==='gec')?y==='aa'&&b>O.s-30&&a<O.s+110:y==='tup'&&(k==='tup'?b>O.s-(O.yon>0?26:110)&&a<O.s+(O.yon>0?110:26):b<62);const mk=G.userData.mikro;if(mk&&G.visible){const u=Math.abs((a+b)/2-O.s);mk.visible=u<84;mk.count=Math.round((mk.userData.N||(mk.userData.N=mk.count))*SIK*(u<20?1:u<42?.55:.26))}}
+function dunyaGuncelle(dt){ surus(dt); if(typeof gadim==='function')gadim(dt); if(typeof emilimAdim==='function')emilimAdim(dt); if(typeof hastaAdim==='function')hastaAdim(dt); const k=O.kip; for(const G of DUNYA.parca){const y=G.userData.yer,[a,b]=G.userData.s;G.visible=(k==='aa'||k==='gec')?y==='aa'&&b>O.s-30&&a<O.s+110:y==='tup'&&(k==='tup'?b>O.s-(O.yon>0?26:110)&&a<O.s+(O.yon>0?110:26):b<62);const mk=G.userData.mikro;if(mk&&typeof HST!=='undefined'&&HST.id==='atn'){mk.visible=false}else if(mk&&G.visible){const u=Math.abs((a+b)/2-O.s);mk.visible=u<84;mk.count=Math.round((mk.userData.N||(mk.userData.N=mk.count))*SIK*(u<20?1:u<42?.55:.26))}}
   DUNYA.pelvis.visible=k==='tup'&&O.s>YOL.L-125;DUNYA.glo.visible=k==='bow'||k==='tup'&&O.s<90; const seg=k==='tup'?segBul(O.s):null; sc.set(k==='tup'?seg.sis:k==='bow'?SR.GLO:SR.aa); sahne.fog.color.lerp(sc,1-Math.exp(-dt*1.6));sahne.background.copy(sahne.fog.color);sahne.fog.density=mix(sahne.fog.density,k==='tup'?.0185:k==='bow'?.0062:.019,.05);
   const t=ZAMAN.value; let yk=null,ym=1e9; for(const I of DUNYA.istasyon){ const d=I.G.position.distanceTo(O.p);I.G.visible=d<130&&(k==='tup'?I.s!==undefined:k==='bow'&&(I.s===undefined));if(!I.G.visible)continue;I.G.userData.hl?.forEach((h,i)=>{h.rotation.z=t*(i?-1:1);h.scale.setScalar((i?.8:1)*(1+.05*Math.sin(t*3+i)))});if(I.G.userData.kub)I.G.userData.kub.scale.y=.62+.03*Math.sin(t*2);I.G.userData.y.material.opacity=(1-yum(24,44,d))*yum(6,11,I.G.userData.y.getWorldPosition(_v).distanceTo(kam.position));const m=I.s!==undefined?Math.abs(I.s-O.s):d;if(m<(I.s!==undefined?((I.s-O.s)*O.yon>0?12:6):13)&&m<ym){ym=m;yk=I} }
   if(yk!==yakin){yakin=yk;const b=$('#istem');gorun(b,!!yk);if(yk){b.innerHTML='<kbd>E</kbd><span></span>';b.lastChild.textContent=(yk.tur==='hucre'?'Hücreye gir: ':yk.tur==='kesit'?'':'Gir: ')+yk.ad}}
@@ -1919,10 +2274,10 @@ function dunyaGuncelle(dt){ surus(dt); if(typeof gadim==='function')gadim(dt); c
 function okCiz(){ const o=$('#ok');if(O.kip!=='bow'||EK!=='dunya'){gorun(o,false);return}_v.set(43,0,0).project(kam);const on=_v.z<1,ic=on&&Math.abs(_v.x)<.72&&Math.abs(_v.y)<.72;gorun(o,true);const a=ic?180:Math.atan2((on?1:-1)*_v.x,(on?1:-1)*_v.y)*57.3;o.firstElementChild.style.transform='rotate('+a+'deg)';o.lastElementChild.textContent=ic?'Çıkış: idrar kutbu':'İdrar kutbu bu yönde';if(ic){o.style.left=(_v.x+1)/2*W+'px';o.style.top=Math.max(60,(1-_v.y)/2*H-120)+'px'}else{o.style.left='50%';o.style.top='18%'} }
 
 /* ---------- Ekran göstergeleri ---------- */
-const CB=[['Su','su','#7fe0ff'],['Na⁺','na','#ffb13d'],['K⁺','k','#b48cff'],['HCO₃⁻','hco3','#4c9dff'],['Glukoz','glu','#ffffff']];
+const CB=[['Su','su','#7fe0ff'],['Na⁺','na','#ffb13d'],['K⁺','k','#b48cff'],['Üre','ure','#dcd45a'],['HCO₃⁻','hco3','#4c9dff'],['Glukoz','glu','#ffffff']];
 $('#cubuk').innerHTML=CB.map(([a,k,r])=>`<div class="cb"><span>${a}</span><div><i id="c-${k}" style="background:${r}"></i></div><b id="y-${k}"></b></div>`).join('');
 const say=(x)=>x>=10?Math.round(x):x>=1?x.toFixed(1).replace('.',',').replace(',0',''):x<=.04?'0':x.toFixed(1).replace('.',',');
-function hudYaz(seg){ const k=O.kip,s=k==='tup'?O.s:0,su=yuk('su',s); for(const [,q] of CB){const v=k==='aa'?100:yuk(q,s);$('#c-'+q).style.width=kis(v,0,100)+'%';$('#y-'+q).textContent='%'+say(v)} const na=140*yuk('na',s)/su;$('#d-na').textContent=Math.round(na);$('#d-k').textContent=say(4*yuk('k',s)/su);$('#d-ph').textContent=yuk('ph',s).toFixed(1).replace('.',',');$('#d-osm').textContent=Math.round(yuk('osm',s)/10)*10;
+function hudYaz(seg){ const k=O.kip,s=k==='tup'?O.s:0,su=yuk('su',s); for(const [,q] of CB){const v=k==='aa'?100:yuk(q,s);$('#c-'+q).style.width=kis(v,0,100)+'%';$('#y-'+q).textContent='%'+say(v)} const na=140*yuk('na',s)/su;$('#d-na').textContent=Math.round(na);$('#d-k').textContent=say(4*yuk('k',s)/su);$('#d-ph').textContent=yuk('ph',s).toFixed(1).replace('.',',');{const u=$('#d-ure');if(u)u.textContent=Math.round(5*yuk('ure',s)/su*100)/10}$('#d-osm').textContent=Math.round(yuk('osm',s)/10)*10;
   $('#sivi h3').textContent=k==='aa'?'Kan: henüz süzülmedi':k==='bow'?'Süzüntü: Bowman boşluğu':'Tübül sıvısı';
   const id=k==='tup'?seg.id:k; const b=$('#bolge'); if(id!==bolgeId){bolgeId=id;b.children[0].textContent=k==='tup'?seg.ad:k==='bow'?'Bowman boşluğu':'Afferent arteriyol';b.children[1].textContent=k==='tup'?seg.alt:k==='bow'?'Glomerül · süzüntünün toplandığı yer':'Glomerüle giden kan';if(k==='tup')alt(seg.ozet,7)}
   b.querySelector('u').style.width=(k==='tup'?(O.s-seg.s0)/(seg.s1-seg.s0):k==='aa'?O.s/YOL_AA.L:.5)*100+'%'; miniCiz() }
@@ -1947,12 +2302,12 @@ function panelKapat(){ gorun(panel,false);document.body.classList.remove('pan');
 /* İlaçların hücredeki karşılığı: doğrudan tutulan, dolaylı azalan, hücre içine çekilen */
 function ilacEtki(){ const e={},ek={}; const v=[...DURUM.ilac];for(const i of v){const x=ILAC[i];for(const p of x.art||[])e[p]={f:1.8,not:'aktivite arttı'}}for(const i of v){const x=ILAC[i];for(const p of x.dol||[])if(!e[p]?.hap)e[p]={f:.28,not:i==='suYuku'?'stimülasyon yok':'indirekt azalma'};for(const p of x.ic||[])e[p]={f:.02,ic:1,not:'membrandan internalize'}}for(const i of v)for(const p of ILAC[i].blok||[])e[p]={f:0,hap:ILAC[i].ad,not:'inhibe edildi'};
   if(DURUM.ilac.has('tolvaptan')||DURUM.ilac.has('suYuku')){ek.camp=0;ek.avp=0}else{ek.camp=.4;ek.avp=1} ek.eksi=DURUM.ilac.has('amilorid')?.15:DURUM.ilac.has('spironolakton')?.35:DURUM.ilac.has('aldosteron')?1:.8; if(e.AQP2)e.AQP3={f:.25,not:''}; hucreEtki(e,ek) }
-function ilacDegis(i){ DURUM.ilac.has(i)?DURUM.ilac.delete(i):DURUM.ilac.add(i);profilHesapla();ilacBant();nota(DURUM.ilac.has(i)?[440,330]:[330,440],.07,'triangle',.08) }
+function ilacDegis(i){ DURUM.ilac.has(i)?DURUM.ilac.delete(i):DURUM.ilac.add(i);profilHesapla();ilacBant();if(typeof pompaIlac==='function')pompaIlac(i);nota(DURUM.ilac.has(i)?[440,330]:[330,440],.07,'triangle',.08) }
 
 /* ---------- Hücre paneli ---------- */
 /* Bozukluğu ya da ilacı modelde gösterir; aynı hücrede ikincil etkilenenleri de */
 function bozGoster(p,y,ad,ne){ geciciSil(); const az=y==='az',e={},ters=p==='CASR'; for(const b of ters?['NKCC2','ROMK']:BAG[p]||[])e[b]=(az!==ters)?{f:.28,ic:b.startsWith('AQP2')?1:0,not:b.startsWith('AQP2')?'membrandan internalize':'sekonder azalma'}:{f:1.7,not:'sekonder artış'}; e[p]={f:az?.04:1.9,not:az?'defektif':'aşırı aktif',ic:az&&p.startsWith('AQP2')?1:0}; HS.boz={ad,ne,p}; oku(ad+'. '+ne); if(HS.id==='jga')hemoKlik(ad); const ek={eksi:.8,avp:p.startsWith('V2R')&&!az?0:1,camp:p.startsWith('V2R')?(az?0:.9):.4}; if(p==='ENaC'||p==='MR')ek.eksi=az?.12:1; if(HS.id==='bar')HS.sizinti=az?.8:0; hucreEtki(e,ek);nota(az?[330,262]:[392,523],.09,'triangle',.07) }
-function ilacGoster(p,q){ geciciSil(); const ad=q[0].split(',')[0],n=q[1],e={},dol=/dolaylı/.test(n),art=/artır|uyar|aktive|stimüle|sağlar|translokasyon|yükselt|düzelt|korur|vazokonstriksiyon/.test(n),kap=/inhib|bloke|nötralize|toksik|por oluştur|bağlanır|durdur|kompetisyon|antagoniz|hasar/.test(n)&&!art&&!dol; e[p]=art?{f:1.8,not:dol?'indirekt artış':'aktivite arttı'}:kap?{f:/kısmi|kompetisyon/.test(n)?.3:0,hap:ad,not:/kompetisyon/.test(n)?'kompetitif inhibisyon':/kısmi/.test(n)?'kısmi inhibisyon':'inhibe edildi'}:/buradan/.test(n)?{f:1.3,not:'giriş yolu'}:{f:.28,not:dol?'indirekt azalma':'aktivite azaldı',ic:p.startsWith('AQP2')?1:0}; if(kap)for(const b of BAG[p]||[])e[b]={f:.28,not:'sekonder azalma',ic:b.startsWith('AQP2')?1:0}; HS.boz={ad:q[0],ne:n,p}; oku(q[0]+'. '+n); if(HS.id==='jga')hemoKlik(q[0]); const ek={eksi:p==='ENaC'||p==='MR'?(kap?.12:art?1:.8):.8,avp:kap&&p.startsWith('V2R')?0:1,camp:kap&&p.startsWith('V2R')?0:.4}; hucreEtki(e,ek);nota([440,349],.08,'triangle',.07) }
+function ilacGoster(p,q){ geciciSil(); const ad=q[0].split(',')[0],n=q[1],e={},dol=/dolaylı/.test(n),art=/artır|uyar|aktive|stimüle|sağlar|translokasyon|yükselt|düzelt|korur|vazokonstriksiyon/.test(n),kap=/inhib|bloke|nötralize|toksik|por oluştur|bağlanır|durdur|kompetisyon|antagoniz|hasar/.test(n)&&!art&&!dol; e[p]=art?{f:1.8,hap:ad,not:dol?'indirekt artış':'aktivite arttı'}:kap?{f:/kısmi|kompetisyon/.test(n)?.3:0,hap:ad,not:/kompetisyon/.test(n)?'kompetitif inhibisyon':/kısmi/.test(n)?'kısmi inhibisyon':'inhibe edildi'}:/buradan/.test(n)?{f:1.3,hap:ad,not:'giriş yolu'}:{f:.28,hap:ad,not:dol?'indirekt azalma':'aktivite azaldı',ic:p.startsWith('AQP2')?1:0}; if(kap)for(const b of BAG[p]||[])e[b]={f:.28,not:'sekonder azalma',ic:b.startsWith('AQP2')?1:0}; HS.boz={ad:q[0],ne:n,p}; oku(q[0]+'. '+n); if(HS.id==='jga')hemoKlik(q[0]); const ek={eksi:p==='ENaC'||p==='MR'?(kap?.12:art?1:.8):.8,avp:kap&&p.startsWith('V2R')?0:1,camp:kap&&p.startsWith('V2R')?0:.4}; hucreEtki(e,ek);nota([440,349],.08,'triangle',.07) }
 function bozSil(){ if(!HS.boz)return;HS.boz=null;HS.sizinti=0;ilacEtki() }
 const secim=i=>{bozSil();hucreSec(i);hucrePanel();const q=HUCRE[HS.id].p[i];if(q)okuGec(q.ad+'. '+q.is)};
 function kapiKart(p){ const x=HAST[HS.id]?.[p.id]||{},sat=(l,y)=>l.map((q,i)=>`<button class="hs" aria-pressed="${HS.boz?.ad===q[0]}" ${y==='ilac'?`data-ilg="${i}"`:`data-boz="${y}|${i}"`}><b>${kac(q[0])}</b><span>${kac(q[1])}</span></button>`).join(''); return `<div class="kart"><h3>${kac(p.ad)} <small>${PAD[p.tip]}</small></h3><p>${kac(p.is)}</p>${p.duz?`<p class="sol">${kac(p.duz)}</p>`:''}</div>${x.az?.length?`<div class="blok az"><h4>${kac(x.azB||(HS.id==='bar'?'Hasarlandığında':'Fonksiyon kaybında'))}</h4>${sat(x.az,'az')}</div>`:''}${x.cok?.length?`<div class="blok cok"><h4>${kac(x.cokB||'Fonksiyon artışında')}</h4>${sat(x.cok,'cok')}</div>`:''}${x.ilac?.length?`<div class="blok ilc"><h4>Bu hedefe etki eden ilaçlar</h4>${sat(x.ilac,'ilac')}</div>`:''}${p.inci?`<div class="kart inci2">${kac(p.inci)}</div>`:''}` }
@@ -1992,12 +2347,20 @@ function bilmece(){ const L=Object.keys(BIYOPSI).filter(x=>x!=='normal'&&x!==LS.
 function menuAc(a){ O.oto=null;TUS.clear(); if(a==='ses')return konusDegis(); if(a==='harita')return haritaAc(); if(a==='ilac'){const g=t=>Object.keys(ILAC).filter(i=>ILAC[i].tur===t).map(i=>`<button class="dug ${DURUM.ilac.has(i)?'ac':''}" data-ilac="${i}">${ILAC[i].ad}${DURUM.ilac.has(i)?' (verildi)':''}<small>${kac(DURUM.ilac.has(i)?ILAC[i].ozet:'Etki yeri: '+SEG.find(s=>s.id===ILAC[i].yer).ad)}</small></button>`).join('');panelYaz('ilac',`<h2>İlaç çantası</h2><p class="sol">Verin, sonra tübülde ilerleyip göstergeye bakın. Değerler doruk etkiye göre yaklaşıktır.</p><div class="liste">${g('ilac')}</div><h3>Hormon durumu</h3><div class="liste">${g('hormon')}</div>${DURUM.ilac.size?'<div class="sec"><button class="dug" data-y="ilacsil">Hepsini kes</button></div>':''}`)}
   if(a==='vaka')panelYaz('vaka',`<h2>Vakalar</h2><p class="sol">Tabloyu okuyun, etkilenen hücreyi bulun, içeri girip sorumlu taşıyıcıyı gösterin.</p><div class="liste">${VAKA.map((v,i)=>`<button class="dug ${KY.vaka.includes(i)?'bit':''} ${aktif?.i===i?'ac':''}" data-vaka="${i}">${kac(v.ad)}<small>${kac(v.kim)}</small></button>`).join('')}</div>`);
   if(a==='defter')panelYaz('defter',`<h2>Defter</h2><p class="sol">${KY.kart.length}/${KART.length} bilgi kristali, ${Object.keys(KY.soru).length}/${SORU.length} soru, ${KY.vaka.length}/${VAKA.length} vaka.</p>${KY.kart.length?KY.kart.map(i=>`<div class="kart"><h3>${kac(KART[i][1])}</h3><p>${kac(KART[i][2])}</p></div>`).join(''):'<p style="margin-top:14px">Tübüldeki sarı kristalleri topladıkça bilgiler burada birikir.</p>'}<div class="sec"><button class="dug" data-y="sifirla">İlerlemeyi sıfırla</button></div>`);
-  if(a==='yardim')panelYaz('yardim',`<h2>Tuşlar</h2><div class="sat2" style="grid-template-columns:128px minmax(0,1fr);gap:10px 14px">${[['W A S D / oklar','İleri, geri, yana'],['Boşluk, C','Yukarı, aşağı'],['Shift','Hızlan'],['R','Tübülde geri dön'],['O','Otopilot: sonraki istasyona git'],['E','Hücreye gir, çık'],['M','Harita ve hızlı gidiş'],['I','İlaç çantası'],['G','Vakalar'],['J','Defter'],['1, 2, 3','Soruyu yanıtla'],['X','Soruyu geç'],['N','Ses efektleri'],['V','Sesli anlatım'],['B','Bariyerde elektron mikroskobu'],['Oklar (glomerülde)','Yukarı aşağı bak'],['Fare','Sürükleyerek etrafa bak']].map(([a,b])=>`<span><kbd>${a}</kbd></span><div>${b}</div>`).join('')}</div><h3>Sesli anlatım</h3><div class="sec"><button class="dug" aria-pressed="${!!KON.ac}" data-y="konus"><kbd>V</kbd> ${KON.ac?'Açık':'Kapalı'}</button><button class="dug" data-y="sesdene">Sesi dinle</button></div>${KON.l.length>0?`<p class="sol">Ses: bilgisayarınızda kurulu Türkçe sesler. “Natural” ya da “Google” yazanlar belirgin daha iyidir.</p><div class="sec">${KON.l.map((v,i)=>`<button class="dug" aria-pressed="${KON.ses===v}" data-sesi="${i}">${kac(v.name.replace(/^(Microsoft|Google) /,''))}</button>`).join('')}</div><div class="sec">${[['Yavaş',.9],['Normal',1.05],['Hızlı',1.25]].map(([a,h])=>`<button class="dug" aria-pressed="${Math.abs(KON.hiz-h)<.01}" data-seshiz="${h}">${a}</button>`).join('')}</div>`:`<p class="sol">${konusVar()?'Bu bilgisayarda Türkçe konuşma sesi kurulu değil. Windows’ta Ayarlar, Saat ve Dil, Konuşma bölümünden Türkçe ses eklenebilir; eklendikten sonra tarayıcıyı yeniden başlatın.':'Bu tarayıcıda konuşma motoru yok.'}</p>`}<h3>Şekil yazıları</h3><div class="sec">${[['1','Normal'],['1.3','Büyük'],['1.6','Daha büyük'],['1.9','En büyük']].map(([v,ad])=>`<button class="dug" aria-pressed="${Math.abs(ETB-(+v))<.01}" data-etb="${v}">${ad}</button>`).join('')}</div><p class="sol">Modeldeki etiketlerin boyutu. Telefonda büyük seçilir.</p><h3>Görüntü kalitesi</h3><div class="sec">${['oto',0,1,2,3].map(m=>`<button class="dug" aria-pressed="${KAL.mod===m}" data-kal="${m}">${m==='oto'?'Otomatik':SEV[m].ad}</button>`).join('')}</div><p class="sol" id="kalbil">Şu an: ${SEV[KAL.s].ad}, ${Math.round(W*PR)} × ${Math.round(H*PR)} nokta${KAL.f?', saniyede '+Math.round(KAL.f)+' kare':''}.</p><p class="not">Eğitim amaçlı, basitleştirilmiş bir modeldir. Klinik karar için kullanılmaz.</p>`) }
-function idrarPanel(){ const L=YOL.L,su=yuk('su',L),v=125*su/100,na=140*yuk('na',L)/su,k=4*yuk('k',L)/su,o=yuk('osm',L);puan(30);panelYaz('idrar',`<h2>Papillaya ulaştınız: idrar oldunuz</h2><table class="lab"><tr><td>İdrar akımı</td><td>${say(v)} mL/dk</td></tr><tr><td>Ozmolalite</td><td>${Math.round(o/10)*10} mOsm/kg</td></tr><tr><td>Sodyum</td><td>${Math.round(na)} mmol/L</td></tr><tr><td>Potasyum</td><td>${Math.round(k)} mmol/L</td></tr><tr><td>Süzülen sodyumun atılan bölümü</td><td>%${say(yuk('na',L))}</td></tr><tr><td>pH</td><td>${yuk('ph',L).toFixed(1).replace('.',',')}</td></tr></table><p>${DURUM.ilac.size?kac([...DURUM.ilac].map(i=>ILAC[i].ad+': '+ILAC[i].ozet).join(' ')):'Vazopressin etkin, su geri alındı, idrar yoğun. Şimdi tolvaptan ya da furosemid verip aynı yolu yeniden gidin; sonucu karşılaştırın.'}</p><div class="sec"><button class="dug ana" data-m="ilac">İlaç çantası</button><button class="dug" data-git="GLO">Glomerüle dön</button></div><p class="not">Doruk etkiye göre yaklaşık öğretim değerleri.</p>`) }
+  if(a==='hasta')return panelYaz('hasta',hastaPanel());
+  if(a==='yardim')panelYaz('yardim',`<h2>Tuşlar</h2><div class="sat2" style="grid-template-columns:128px minmax(0,1fr);gap:10px 14px">${[['W A S D / oklar','İleri, geri, yana'],['Boşluk, C','Yukarı, aşağı'],['Shift','Hızlan'],['R','Tübülde geri dön'],['O','Otopilot: sonraki istasyona git'],['E','Hücreye gir, çık'],['M','Harita ve hızlı gidiş'],['I','İlaç çantası'],['G','Vakalar'],['J','Defter'],['1, 2, 3','Soruyu yanıtla'],['X','Soruyu geç'],['N','Ses efektleri'],['V','Sesli anlatım'],['H','Hasta seç (ATN, nefrotik)'],['B','Bariyerde elektron mikroskobu'],['Oklar (glomerülde)','Yukarı aşağı bak'],['Fare','Sürükleyerek etrafa bak']].map(([a,b])=>`<span><kbd>${a}</kbd></span><div>${b}</div>`).join('')}</div><h3>Sesli anlatım</h3><div class="sec"><button class="dug" aria-pressed="${!!KON.ac}" data-y="konus"><kbd>V</kbd> ${KON.ac?'Açık':'Kapalı'}</button><button class="dug" data-y="sesdene">Sesi dinle</button></div>${KON.l.length>0?`<p class="sol">Ses: bilgisayarınızda kurulu Türkçe sesler. “Natural” ya da “Google” yazanlar belirgin daha iyidir.</p><div class="sec">${KON.l.map((v,i)=>`<button class="dug" aria-pressed="${KON.ses===v}" data-sesi="${i}">${kac(v.name.replace(/^(Microsoft|Google) /,''))}</button>`).join('')}</div><div class="sec">${[['Yavaş',.9],['Normal',1.05],['Hızlı',1.25]].map(([a,h])=>`<button class="dug" aria-pressed="${Math.abs(KON.hiz-h)<.01}" data-seshiz="${h}">${a}</button>`).join('')}</div>`:`<p class="sol">${konusVar()?'Bu bilgisayarda Türkçe konuşma sesi kurulu değil. Windows’ta Ayarlar, Saat ve Dil, Konuşma bölümünden Türkçe ses eklenebilir; eklendikten sonra tarayıcıyı yeniden başlatın.':'Bu tarayıcıda konuşma motoru yok.'}</p>`}<h3>Şekil yazıları</h3><div class="sec">${[['1','Normal'],['1.3','Büyük'],['1.6','Daha büyük'],['1.9','En büyük']].map(([v,ad])=>`<button class="dug" aria-pressed="${Math.abs(ETB-(+v))<.01}" data-etb="${v}">${ad}</button>`).join('')}</div><p class="sol">Modeldeki etiketlerin boyutu. Telefonda büyük seçilir.</p><h3>Görüntü kalitesi</h3><div class="sec">${['oto',0,1,2,3].map(m=>`<button class="dug" aria-pressed="${KAL.mod===m}" data-kal="${m}">${m==='oto'?'Otomatik':SEV[m].ad}</button>`).join('')}</div><p class="sol" id="kalbil">Şu an: ${SEV[KAL.s].ad}, ${Math.round(W*PR)} × ${Math.round(H*PR)} nokta${KAL.f?', saniyede '+Math.round(KAL.f)+' kare':''}.</p><p class="not">Eğitim amaçlı, basitleştirilmiş bir modeldir. Klinik karar için kullanılmaz.</p>`) }
+function idrarPanel(){ const L=YOL.L,su=yuk('su',L),gf=(typeof HST!=='undefined'&&HASTA[HST.id].gfh)||1,v=125*gf*su/100,na=140*yuk('na',L)/su,k=4*yuk('k',L)/su,o=yuk('osm',L);puan(30);panelYaz('idrar',`<h2>Papillaya ulaştınız: idrar oldunuz</h2><table class="lab"><tr><td>İdrar akımı</td><td>${say(v)} mL/dk</td></tr><tr><td>Ozmolalite</td><td>${Math.round(o/10)*10} mOsm/kg</td></tr><tr><td>Sodyum</td><td>${Math.round(na)} mmol/L</td></tr><tr><td>Potasyum</td><td>${Math.round(k)} mmol/L</td></tr><tr><td>Süzülen sodyumun atılan bölümü</td><td>%${say(yuk('na',L))}</td></tr>${yuk('alb',L)>1?`<tr><td>İdrar proteini</td><td>${say(12*yuk('alb',L)/100)} g/gün (nefrotik düzey)</td></tr>`:''}${gf<1?`<tr><td>Süzme hızı</td><td>${Math.round(125*gf)} mL/dk (düşmüş)</td></tr>`:''}<tr><td>Üre</td><td>${Math.round(5*yuk('ure',L)/su/10)*10} mmol/L · günde ${Math.round(9*gf*yuk('ure',L)/10)*10} mmol (${say(9*gf*yuk('ure',L)*.06)} g)</td></tr><tr><td>Süzülen ürenin atılan bölümü</td><td>%${say(yuk('ure',L))}</td></tr><tr><td>Üremik toksinler (indoksil sülfat, p-krezil sülfat, hippurat)</td><td>proksimalde OAT1/OAT3 ile salgılandı; atılan miktar süzülenin birkaç katı</td></tr><tr><td>pH</td><td>${yuk('ph',L).toFixed(1).replace('.',',')}</td></tr></table><p class="sol">Üre süzüntünün yaklaşık yarısı proksimalde geri alınır, medullada lümene geri döner (üre geri dönüşümü) ve iç medüller toplayıcı kanalda UT-A1 ile yeniden alınır; bu döngü medulla gradyanını besler. Proteine bağlı üremik toksinler ise süzülmekten çok proksimal tübülde salgılanır, bu yüzden diyalizle de güç temizlenir.</p><p>${DURUM.ilac.size?kac([...DURUM.ilac].map(i=>ILAC[i].ad+': '+ILAC[i].ozet).join(' ')):'Vazopressin etkin, su geri alındı, idrar yoğun. Şimdi tolvaptan ya da furosemid verip aynı yolu yeniden gidin; sonucu karşılaştırın.'}</p><div class="sec"><button class="dug ana" data-m="ilac">İlaç çantası</button><button class="dug" data-git="GLO">Glomerüle dön</button></div><p class="not">Doruk etkiye göre yaklaşık öğretim değerleri.</p>`) }
 
 /* ---------- Vakalar ---------- */
 const labT=l=>`<table class="lab">${Object.entries(l).map(([a,b])=>`<tr><td>${kac(a)}</td><td>${kac(b)}</td></tr>`).join('')}</table>`;
-function vakaAc(i){ aktif={i,ip:0};nota([784,784,784],.16,'square',.03);vakaKart();const v=VAKA[i];panelYaz('vakaD',`<h2>${kac(v.ad)}</h2><p>${kac(v.kim)}</p>${labT(v.lab)}<div class="kart"><h3>Göreviniz</h3><p>Hangi hücre etkilenmiş? O hücreye gidin, içeri girin, sorumlu taşıyıcıyı seçip “Defekt bu taşıyıcıda” deyin.</p></div><div class="sec"><button class="dug ana" data-y="yola">Yola çık</button><button class="dug" data-y="ipucu">İpucu</button></div>`) }
+function vakaGit(i){ const v=VAKA[i],I=DUNYA.istasyon.find(x=>x.id===(v.h&&v.h[0]));
+  if(!I)return panelKapat();
+  sesKur();parla(()=>{ haritaKapat();panelKapat();O.oto=null;O.hs=0;O.u=O.v=0;O.yon=1;O.aci=0;O.son=0;
+    if(I.s!==undefined&&I.seg!=='GLO'){O.kip='tup';O.s=Math.max(2,I.s-9)}
+    else{O.kip='bow';O.p.copy(I.poz).addScaledVector(I.ice,-9).add(new V3(0,4,0));const d=I.poz.clone().sub(O.p);O.y=Math.atan2(-d.x,-d.z);O.e=Math.asin(kis(d.y/Math.max(.001,d.length()),-1,1));kam.position.copy(O.p)}
+    bolgeId='';sahne.fog.color.set(O.kip==='tup'?segBul(O.s).sis:SR[O.kip==='bow'?'GLO':'aa']);
+    haber('Vaka: '+VAKA[i].ad, I.ad+' önündesiniz. '+(DOKUN?'Turkuaz düğmeyle':'E tuşuyla')+' içeri girin.',5) }) }
+function vakaAc(i){ aktif={i,ip:0};nota([784,784,784],.16,'square',.03);vakaKart();const v=VAKA[i];panelYaz('vakaD',`<h2>${kac(v.ad)}</h2><p>${kac(v.kim)}</p>${labT(v.lab)}<div class="kart"><h3>Göreviniz</h3><p>Hangi hücre ya da yapı etkilenmiş? “Yola çık” sizi oraya götürür; içeri girip sorumlu yapıyı seçin ve “Defekt bu taşıyıcıda” deyin.</p></div><div class="sec"><button class="dug ana" data-y="yola">Yola çık</button><button class="dug" data-y="ipucu">İpucu</button></div>`) }
 function vakaKart(){ const e=$('#gorev');gorun(e,!!aktif);if(!aktif)return;const v=VAKA[aktif.i];e.innerHTML=`<b>${kac(v.ad)}</b>${aktif.ip?kac(v.ip):kac(v.kim)}<div class="sat"><button class="dug" data-g="ac">Tablo</button>${aktif.ip?'':'<button class="dug" data-g="ip">İpucu</button>'}<button class="dug" data-g="birak">Bırak</button></div>` }
 $('#gorev').addEventListener('click',e=>{const g=e.target.closest('[data-g]')?.dataset.g;if(g==='ac'){const q=aktif.ip;vakaAc(aktif.i);aktif.ip=q;vakaKart()}if(g==='ip'){aktif.ip=1;vakaKart()}if(g==='birak'){aktif=null;vakaKart()}});
 function teshis(){ const v=VAKA[aktif.i],p=HUCRE[HS.id].p[HS.sec]; if(HS.id===v.h[0]&&v.h[1].includes(p.id)){nota([523,659,784],.1,'triangle');const o=v.o.map((x,i)=>i).sort(()=>Math.random()-.5);aktif.o=o;panelYaz('teshis',`<h2>Defekti buldunuz: ${kac(p.ad)}</h2><p>${kac(v.kim)}</p><div class="soru"><h3>${kac(v.s)}</h3><ol>${o.map(i=>`<li><button class="dug" data-ted="${i}">${kac(v.o[i])}</button></li>`).join('')}</ol></div>${labT(v.lab)}`)}
@@ -2022,7 +2385,7 @@ panel.addEventListener('click',e=>{ const b=e.target.closest('button');if(!b)ret
   if(d.sesi!==undefined){const v=KON.l[+d.sesi];if(v){KON.ad=v.name;KON.ses=v;sesKaydet();KON.ac=1;oku(SESDENE)}return menuAc('yardim')}
   if(d.seshiz!==undefined){KON.hiz=+d.seshiz;sesKaydet();KON.ac=1;oku(SESDENE);return menuAc('yardim')}
   if(d.kal!==undefined){kaliteSec(d.kal==='oto'?'oto':+d.kal);return menuAc('yardim')} if(d.etb!==undefined){etiketBoy(+d.etb);return menuAc('yardim')}
-  if(d.bhas){bhas(d.bhas);oku(bsoz(d.bhas));return hucrePanel()} if(d.ghas){ghas(d.ghas);oku(gsoz(d.ghas));return panelYaz('glohas',glohasPanel())}
+  if(d.bhas){bhas(d.bhas);oku(bsoz(d.bhas));return hucrePanel()} if(d.hasta){hastaSec(d.hasta);return panelYaz('hasta',hastaPanel())} if(d.ghas){ghas(d.ghas);oku(gsoz(d.ghas));return panelYaz('glohas',glohasPanel())}
   if(d.bgor){bgor(d.bgor);return hucrePanel()}
   if(d.hd){hemoKur({d:d.hd});oku(HDUR[d.hd].ad+'. '+HDUR[d.hd].not);return hucrePanel()}
   if(d.hi){HK.ilac.has(d.hi)?HK.ilac.delete(d.hi):HK.ilac.add(d.hi);HK.sen=null;HK.son=HK.ilac.has(d.hi)?d.hi:null;if(HK.son)oku(HIL[d.hi].ad+'. '+HIL[d.hi].not);return hucrePanel()}
@@ -2032,7 +2395,7 @@ panel.addEventListener('click',e=>{ const b=e.target.closest('button');if(!b)ret
   if(d.ilg!==undefined){const pr=HUCRE[HS.id].p[HS.sec],q=HAST[HS.id][pr.id].ilac[+d.ilg];HS.boz&&HS.boz.ad===q[0]?bozSil():ilacGoster(pr.id,q);return hucrePanel()}
   if(d.tur)return hucreSoru(d.tur);
   if(d.sen)senaryoAc(d.sen); if(d.kes){const [a,c]=d.kes.split('|');kesitPanel(a,c)} if(d.mod){lobulMod(d.mod);lobulPanel()} if(d.biy){LS.bil=null;lobulKur(d.biy);lobulPanel()} if(d.tani){LS.bil.bit=1;LS.bil.s=d.tani;const o=d.tani===LS.id;puan(o?60:15);nota(o?[659,880]:[300,250],.1,'triangle');lobulPanel()} if(d.vaka)vakaAc(+d.vaka); if(d.ted)tedavi(+d.ted,b); if(d.m)menuAc(d.m); if(d.git)git(d.git);
-  const n=HS.p.length; ({yanit:hucreYanit,gec:hucreGec,devam(){hs.bit&&hucreSoru()},once(){secim((HS.sec+n-1)%n)},sonra(){secim((HS.sec+1)%n)},teshis,soru:hucreSoru,sileri:senaryoIleri,sgeri(){if(sen.a){sen.a--;senAdim()}},bilmece,bgec(){LS.bil=null;lobulPanel()},ilacsil(){DURUM.ilac.clear();profilHesapla();ilacBant();menuAc('ilac')},yola:panelKapat,ipucu(){aktif.ip=1;vakaKart();haberPanel(VAKA[aktif.i].ip)},vbit(){aktif=null;vakaKart();EK==='hucre'?hucrePanel():panelKapat()},sifirla(){KY=JSON.parse(JSON.stringify(K0));sakla();puanYaz();menuAc('defter')},bozsil(){bozSil();hucrePanel()},konus(){konusDegis();menuAc('yardim')},sesdene(){KON.ac=1;sesKaydet();oku(SESDENE);menuAc('yardim')}}[d.y]||(()=>{}))() });
+  const n=HS.p.length; ({yanit:hucreYanit,gec:hucreGec,devam(){hs.bit&&hucreSoru()},once(){secim((HS.sec+n-1)%n)},sonra(){secim((HS.sec+1)%n)},teshis,soru:hucreSoru,sileri:senaryoIleri,sgeri(){if(sen.a){sen.a--;senAdim()}},bilmece,bgec(){LS.bil=null;lobulPanel()},ilacsil(){DURUM.ilac.clear();profilHesapla();ilacBant();menuAc('ilac')},yola(){aktif?vakaGit(aktif.i):panelKapat()},ipucu(){aktif.ip=1;vakaKart();haberPanel(VAKA[aktif.i].ip)},vbit(){aktif=null;vakaKart();EK==='hucre'?hucrePanel():panelKapat()},sifirla(){KY=JSON.parse(JSON.stringify(K0));sakla();puanYaz();menuAc('defter')},bozsil(){bozSil();hucrePanel()},konus(){konusDegis();menuAc('yardim')},sesdene(){KON.ac=1;sesKaydet();oku(SESDENE);menuAc('yardim')}}[d.y]||(()=>{}))() });
 function basla(){ sesDug(); sesKur();gorun($('#giris'),false);gorun($('#hud'),true);EK='dunya';cv.focus({preventScroll:true});alt('Afferent arteriyoldesiniz. W ile ilerleyin; kan akımı sizi glomerüle taşıyor.',8) }
 $('#b-basla').addEventListener('click',basla);$('#b-harita').addEventListener('click',()=>{sesKur();haritaAc()});
 
