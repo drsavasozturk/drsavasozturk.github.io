@@ -14,6 +14,18 @@ python3 -I araclar/video_sayfalari.py .
 
 Komut; YouTube kimliği ve `araclar/metin/NN.md` metni olan her bölüm için `bobrek-sagligi/<adres>/` sayfasını üretir, `hasta.html` kartlarına bağlantı, `index.html`'e kişi işaretlemesi ekler, `sitemap.xml`, `robots.txt` ve `sw.js` sürüm etiketini günceller. Yeni bölüm metni PDF'ten eklemek için: `python3 -I araclar/pdf_metin.py "NN. Başlık.pdf"`. `araclar/sluglar.json` kalıcı adresleri tutar; elle değiştirilmez.
 
+## Yayın notu (Nefron Seferi oyunu, 26 Aralık 2026)
+
+`nefron-seferi/` klasörü de site kurulum betiğinin çıktısında **yoktur**; yayın sırasında silinmemelidir. Sayfa gizlidir: menüde, ana sayfada ve `sitemap.xml` içinde bağlantısı yoktur, sayfada `noindex, nofollow` vardır; `robots.txt` içine de yazılmaz (yazılsaydı adres herkese görünürdü). Kullanıcı onayı: 26 Aralık 2026, "tıbbi metinler okunana kadar gizli deneme adresi".
+
+Oyunun yeni sürümü hazırlandığında sayfa tek komutla yenilenir (tekrar çalıştırmak güvenlidir):
+
+```bash
+python3 -I araclar/nefron_seferi_sayfa.py "Nefron Seferi.html"
+```
+
+Betik; Google Fonts bağlantısını kaldırıp `nefron-seferi/yazi/` içindeki Saira dosyalarını koyar (sayfada dış istek yoktur), `noindex` etiketini ekler ve sitenin giriş kapısını (dk1 sağlık meslek mensubu, dk2 YZ uyarısı, dk3 izinsiz kullanılamaz) yerleştirir.
+
 ## Yayın notu (sunumlarda sahiplik ibaresi, 19 Kasım 2026)
 
 `dersler/*/index.html` ve `literatur/*/index.html` sunumlarında giriş kapısının üçüncü onay kutusu (`dk3`: izinsiz kullanılamaz) ve her slayttaki "Prof. Dr. Savaş Öztürk tarafından hazırlanmıştır" ibaresi (`i.soimza`; yalnız bu cümle, kullanıcı isteği) `araclar/imza_ekle.py` ile eklenir. Atlaslarda (`dahiliye-ilac-atlasi/`, `nefroloji-yeni-ilaclar/`) aynı araç yalnız giriş kapısına üçüncü kutuyu (`yzc3`) ekler; sayfa içine ibare koymaz. Yeni ya da yeniden üretilmiş bir sunum ya da atlas depoya kopyalandıktan sonra, commit'ten önce (tekrar çalıştırmak güvenlidir):
