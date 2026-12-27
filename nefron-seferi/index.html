@@ -337,20 +337,20 @@ const KDURUM = {
 
 /* BİYOPSİLER: lez = 3B lezyon anahtarları */
 const BIYOPSI = {
- normal:{ad:'Normal lobül', lez:{}, isik:'Açık kapillerler, ince duvar; mezangiyal alan başına en çok üç hücre.', if:'Negatif.', em:'Ayaksı çıkıntılar düzenli, birikim yok.', klin:'Karşılaştırma için taban.'},
- mdh:{ad:'Minimal değişiklik hastalığı', lez:{silinme:1}, isik:'Normal görünür.', if:'Negatif.', em:'Yaygın ayaksı çıkıntı silinmesi, mikrovillöz değişim.', klin:'Ani nefrotik sendrom. Erişkinde NSAİİ ve Hodgkin lenfomayı sorgulayın. Steroide yanıt iyidir; erişkinde remisyon 12–16 haftaya uzayabilir.'},
- fsgs:{ad:'Fokal segmental glomerüloskleroz', lez:{silinme:1,skleroz:1}, isik:'Bazı glomerüllerin bir bölümünde kapiller kapanması, matriks artışı, hiyalinoz, sineşi.', if:'Negatif ya da skarda IgM ve C3.', em:'Primerde yaygın, sekonderde segmental silinme; podosit ayrılması ve çıplak bazal membran.', klin:'Nefrotik proteinüri. Obezite, tek böbrek ve reflüde sekonder form: albümin çoğu kez normaldir.'},
- mem:{ad:'Membranöz nefropati', lez:{subepi:1,diken:1,silinme:.7}, isik:'Kalın kapiller duvar; gümüşlemede dikenler. Hücre artışı yok.', if:'Kapiller duvarda granüler IgG (primerde IgG4 baskın) ve C3.', em:'Subepitelyal elektron yoğun birikimler, aralarında GBM dikenleri.', klin:'Erişkin nefrotik sendromu. Anti-PLA2R primer olguların yaklaşık %70’inde pozitiftir. Venöz tromboz riski yüksektir.'},
- iga:{ad:'IgA nefropatisi', lez:{mez:1,mezhucre:1}, isik:'Mezangiyal hücre ve matriks artışı. Oxford MEST-C ile puanlanır.', if:'Mezangiyumda baskın IgA, sıklıkla C3.', em:'Mezangiyal ve paramezangiyal birikimler.', klin:'Enfeksiyonla eş zamanlı makroskopik hematüri. Kompleman normaldir.'},
- eigan:{ad:'Enfeksiyonla ilişkili GN', lez:{hump:1,lokosit:1,mezhucre:1,subendo:.4}, isik:'Yaygın endokapiller hücre artışı, nötrofiller.', if:'Kaba granüler C3, ± IgG (“yıldızlı gökyüzü”).', em:'Kambur biçimli büyük subepitelyal birikimler.', klin:'Enfeksiyondan 1–3 hafta sonra nefritik sendrom. C3 düşer, 8–12 haftada düzelir; düzelmezse C3 glomerülopatisi düşünün. Erişkinde, özellikle yaşlı ve diyabetlide, aktif stafilokok enfeksiyonu sırasında gelişen IgA baskın enfeksiyonla ilişkili GN sıktır.'},
- mpgn:{ad:'MPGN paterni (immün kompleks)', lez:{subendo:1,cift:1,mezhucre:1,lokosit:.5}, isik:'Lobüler görünüm, kalın duvar, gümüşlemede çift kontur.', if:'Kapiller duvar ve mezangiyumda IgG/IgM ve C3.', em:'Subendotelyal birikim, mezangiyal araya girme, yeni bazal membran.', klin:'Bir tanı değil, patern. Hepatit C ve kriyoglobulin, otoimmünite, monoklonal gammopati arayın.'},
- c3g:{ad:'C3 glomerülopatisi (DDD)', lez:{intra:1,mezhucre:1,mez:.5}, isik:'Değişken; MPGN paterni sıktır.', if:'C3 baskın; şiddeti immünglobulinlerden en az iki derece yüksek.', em:'GBM içinde kurdele gibi, çok yoğun birikim. C3GN’de birikimler daha soluk ve dağınıktır.', klin:'Alternatif yol bozukluğu: C3 düşük, C4 normal; olguların yaklaşık dörtte birinde C3 normaldir, normal C3 tanıyı dışlamaz. C3 nefritik faktör, faktör H; 50 yaş üstünde monoklonal protein.'},
- anca:{ad:'Pauci-immün kresentik glomerülonefrit (ANCA)', lez:{kirik:1,kresent:1}, isik:'Segmental fibrinoid nekroz ve hücresel kresent; glomerülün geri kalanı görece sağlam, immün birikim izlenimi yok. Arka planda tübülit ve interstisyel iltihap sık.', if:'Boyanma yok ya da çok az (pauci-immün). Fibrinojen nekroz alanında pozitif olabilir.', em:'Elektron yoğun birikim yok; bazal membranda yırtıklar.', klin:'Hızlı ilerleyen glomerülonefritin erişkinde en sık nedeni. MPO ya da PR3 ANCA pozitifliği; akciğer, üst solunum yolu ve sinir tutulumu eşlik edebilir. Tedavi gecikmemelidir.'},
- agbm:{ad:'Anti-GBM hastalığı', lez:{lineer:1,kirik:1,kresent:1}, isik:'Fibrinoid nekroz, GBM kırılması, aynı evrede hücresel kresentler.', if:'GBM boyunca düz, çizgisel IgG.', em:'Elektron yoğun birikim yok; GBM’de kopma.', klin:'Hızlı ilerleyen GN, alveoler kanama. Gecikmeden plazma değişimi, siklofosfamid, steroid. Başvuruda diyaliz bağımlı, biyopsisinde glomerüllerin tamamına yakını kresentli ve akciğer kanaması olmayan hastada böbrek iyileşme şansı çok düşüktür; bu olguda agresif immünosüpresyon önerilmez. Olguların üçte birine yakınında ANCA da pozitiftir.'},
- lupus:{ad:'Lupus nefriti sınıf IV', lez:{subendo:1.4,mez:1,subepi:.4,lokosit:1,mezhucre:1,telhalka:1}, isik:'Glomerüllerin yarısından fazlasında endokapiller proliferasyon; tel halka lezyonu, hiyalin trombüs.', if:'“Full house”: IgG, IgA, IgM, C3, C1q.', em:'Büyük subendotelyal birikimler, tübüloretiküler cisimcikler.', klin:'Nefritik sediment, düşük C3 ve C4, anti-dsDNA.'},
- dm:{ad:'Diyabetik nodüler skleroz', lez:{nodul:1,kalin:1}, isik:'Hücreden fakir, PAS ve gümüş pozitif Kimmelstiel–Wilson nodülleri; afferent ve efferentte hiyalinoz.', if:'GBM’de özgül olmayan çizgisel IgG ve albümin olabilir.', em:'Yaygın GBM kalınlaşması, mezangiyal matriks artışı; birikim yok.', klin:'Uzun süreli diyabet, retinopati. Retinopati yoksa ya da tablo aniyse başka hastalık arayın; bu kural tip 1 diyabette güçlüdür, tip 2 diyabette biyopsiyle kanıtlı olguların yaklaşık üçte birinde retinopati yoktur.'},
- amil:{ad:'Amiloidoz', lez:{amiloid:1}, isik:'Mezangiyumda şekilsiz, PAS soluk madde. Kongo kırmızısı pozitif, polarize ışıkta elma yeşili.', if:'AL’de tek hafif zincir; AA’da serum amiloid A.', em:'8–12 nm, dallanmayan, rastgele dizili fibriller.', klin:'Nefrotik sendrom, büyük ya da normal boy böbrek. Ülkemizde AA için ailesel Akdeniz ateşini sorgulayın.'},
- alport:{ad:'Alport sendromu', lez:{lamel:1}, isik:'Erken dönemde normal; sonra FSGS ve köpük hücreleri.', if:'Rutin negatif. α5(IV) boyaması kaybolur.', em:'GBM yer yer ince, yer yer kalın; katmanlaşmış, sepet örgüsü.', klin:'Hematüri, sensörinöral işitme kaybı, ön lentikonus. RAS blokajı erken başlanır.'}
+ normal:{ad:'Normal lobül', deg:'Taban görünüm: üç açık kapiller, ince bazal membran, dar mezangiyum.', lez:{}, isik:'Açık kapillerler, ince duvar; mezangiyal alan başına en çok üç hücre.', if:'Negatif.', em:'Ayaksı çıkıntılar düzenli, birikim yok.', klin:'Karşılaştırma için taban.'},
+ mdh:{ad:'Minimal değişiklik hastalığı', deg:'Işık mikroskobunda hiçbir şey değişmedi; değişiklik yalnız elektron mikroskobunda: ayaksı çıkıntılar yaygın olarak silindi.', lez:{silinme:1}, isik:'Normal görünür.', if:'Negatif.', em:'Yaygın ayaksı çıkıntı silinmesi, mikrovillöz değişim.', klin:'Ani nefrotik sendrom. Erişkinde NSAİİ ve Hodgkin lenfomayı sorgulayın. Steroide yanıt iyidir; erişkinde remisyon 12–16 haftaya uzayabilir.'},
+ fsgs:{ad:'Fokal segmental glomerüloskleroz', deg:'Bir kapiller segmenti matriksle doldu ve kapandı, hiyalinoz ve kapsüle yapışıklık (sineşi) oluştu; podosit çıkıntıları silindi.', lez:{silinme:1,skleroz:1}, isik:'Bazı glomerüllerin bir bölümünde kapiller kapanması, matriks artışı, hiyalinoz, sineşi.', if:'Negatif ya da skarda IgM ve C3.', em:'Primerde yaygın, sekonderde segmental silinme; podosit ayrılması ve çıplak bazal membran.', klin:'Nefrotik proteinüri. Obezite, tek böbrek ve reflüde sekonder form: albümin çoğu kez normaldir.'},
+ mem:{ad:'Membranöz nefropati', deg:'Bazal membran kalınlaştı; dış yüzüne granüler subepitelyal birikimler dizildi, aralarında gümüşlemede görünen dikenler oluştu. Hücre artışı yok.', lez:{subepi:1,diken:1,silinme:.7}, isik:'Kalın kapiller duvar; gümüşlemede dikenler. Hücre artışı yok.', if:'Kapiller duvarda granüler IgG (primerde IgG4 baskın) ve C3.', em:'Subepitelyal elektron yoğun birikimler, aralarında GBM dikenleri.', klin:'Erişkin nefrotik sendromu. Anti-PLA2R primer olguların yaklaşık %70’inde pozitiftir. Venöz tromboz riski yüksektir.'},
+ iga:{ad:'IgA nefropatisi', deg:'Mezangiyal matriks genişledi, mezangiyal hücreler çoğaldı; mezangiyuma elektron yoğun birikimler yerleşti.', lez:{mez:1,mezhucre:1}, isik:'Mezangiyal hücre ve matriks artışı. Oxford MEST-C ile puanlanır.', if:'Mezangiyumda baskın IgA, sıklıkla C3.', em:'Mezangiyal ve paramezangiyal birikimler.', klin:'Enfeksiyonla eş zamanlı makroskopik hematüri. Kompleman normaldir.'},
+ eigan:{ad:'Enfeksiyonla ilişkili GN', deg:'Kapiller lümenler endokapiller hücre artışı ve nötrofillerle doldu; bazal membranın dış yüzünde iri subepitelyal hörgüçler belirdi.', lez:{hump:1,lokosit:1,mezhucre:1,subendo:.4}, isik:'Yaygın endokapiller hücre artışı, nötrofiller.', if:'Kaba granüler C3, ± IgG (“yıldızlı gökyüzü”).', em:'Kambur biçimli büyük subepitelyal birikimler.', klin:'Enfeksiyondan 1–3 hafta sonra nefritik sendrom. C3 düşer, 8–12 haftada düzelir; düzelmezse C3 glomerülopatisi düşünün. Erişkinde, özellikle yaşlı ve diyabetlide, aktif stafilokok enfeksiyonu sırasında gelişen IgA baskın enfeksiyonla ilişkili GN sıktır.'},
+ mpgn:{ad:'MPGN paterni (immün kompleks)', deg:'Subendotelyal birikimler ve araya giren mezangiyal uzantılar bazal membranı ikiye ayırdı: çift kontur ve tel halka görünümü.', lez:{subendo:1,cift:1,mezhucre:1,lokosit:.5}, isik:'Lobüler görünüm, kalın duvar, gümüşlemede çift kontur.', if:'Kapiller duvar ve mezangiyumda IgG/IgM ve C3.', em:'Subendotelyal birikim, mezangiyal araya girme, yeni bazal membran.', klin:'Bir tanı değil, patern. Hepatit C ve kriyoglobulin, otoimmünite, monoklonal gammopati arayın.'},
+ c3g:{ad:'C3 glomerülopatisi (DDD)', deg:'Bazal membranın içi şerit gibi yoğun birikimle doldu; immünfloresanda immünglobulin yok, yalnız C3 parlar.', lez:{intra:1,mezhucre:1,mez:.5}, isik:'Değişken; MPGN paterni sıktır.', if:'C3 baskın; şiddeti immünglobulinlerden en az iki derece yüksek.', em:'GBM içinde kurdele gibi, çok yoğun birikim. C3GN’de birikimler daha soluk ve dağınıktır.', klin:'Alternatif yol bozukluğu: C3 düşük, C4 normal; olguların yaklaşık dörtte birinde C3 normaldir, normal C3 tanıyı dışlamaz. C3 nefritik faktör, faktör H; 50 yaş üstünde monoklonal protein.'},
+ anca:{ad:'Pauci-immün kresentik glomerülonefrit (ANCA)', deg:'Bazal membranda yırtıklar ve fibrinoid nekroz var; Bowman boşluğunu hücresel kresent doldurdu ve yumağı sıkıştırdı. İmmün birikim yok (pauci-immün).', lez:{kirik:1,kresent:1}, isik:'Segmental fibrinoid nekroz ve hücresel kresent; glomerülün geri kalanı görece sağlam, immün birikim izlenimi yok. Arka planda tübülit ve interstisyel iltihap sık.', if:'Boyanma yok ya da çok az (pauci-immün). Fibrinojen nekroz alanında pozitif olabilir.', em:'Elektron yoğun birikim yok; bazal membranda yırtıklar.', klin:'Hızlı ilerleyen glomerülonefritin erişkinde en sık nedeni. MPO ya da PR3 ANCA pozitifliği; akciğer, üst solunum yolu ve sinir tutulumu eşlik edebilir. Tedavi gecikmemelidir.'},
+ agbm:{ad:'Anti-GBM hastalığı', deg:'Bazal membran boyunca kesintisiz lineer antikor çizgisi oluştu; yanında yırtıklar, fibrinoid nekroz ve kresent var. Fark burada: ANCAda bu çizgi yoktur.', lez:{lineer:1,kirik:1,kresent:1}, isik:'Fibrinoid nekroz, GBM kırılması, aynı evrede hücresel kresentler.', if:'GBM boyunca düz, çizgisel IgG.', em:'Elektron yoğun birikim yok; GBM’de kopma.', klin:'Hızlı ilerleyen GN, alveoler kanama. Gecikmeden plazma değişimi, siklofosfamid, steroid. Başvuruda diyaliz bağımlı, biyopsisinde glomerüllerin tamamına yakını kresentli ve akciğer kanaması olmayan hastada böbrek iyileşme şansı çok düşüktür; bu olguda agresif immünosüpresyon önerilmez. Olguların üçte birine yakınında ANCA da pozitiftir.'},
+ lupus:{ad:'Lupus nefriti sınıf IV', deg:'Bol subendotelyal birikim duvarı kalınlaştırıp tel halka hâline getirdi; mezangiyal birikim, endokapiller hücre artışı ve lökositler eklendi.', lez:{subendo:1.4,mez:1,subepi:.4,lokosit:1,mezhucre:1,telhalka:1}, isik:'Glomerüllerin yarısından fazlasında endokapiller proliferasyon; tel halka lezyonu, hiyalin trombüs.', if:'“Full house”: IgG, IgA, IgM, C3, C1q.', em:'Büyük subendotelyal birikimler, tübüloretiküler cisimcikler.', klin:'Nefritik sediment, düşük C3 ve C4, anti-dsDNA.'},
+ dm:{ad:'Diyabetik nodüler skleroz', deg:'Mezangiyal matriks nodüller hâlinde toplandı (Kimmelstiel-Wilson), bazal membran belirgin kalınlaştı, kapiller lümenler daraldı.', lez:{nodul:1,kalin:1}, isik:'Hücreden fakir, PAS ve gümüş pozitif Kimmelstiel–Wilson nodülleri; afferent ve efferentte hiyalinoz.', if:'GBM’de özgül olmayan çizgisel IgG ve albümin olabilir.', em:'Yaygın GBM kalınlaşması, mezangiyal matriks artışı; birikim yok.', klin:'Uzun süreli diyabet, retinopati. Retinopati yoksa ya da tablo aniyse başka hastalık arayın; bu kural tip 1 diyabette güçlüdür, tip 2 diyabette biyopsiyle kanıtlı olguların yaklaşık üçte birinde retinopati yoktur.'},
+ amil:{ad:'Amiloidoz', deg:'Mezangiyum ve kapiller duvarlar rastgele dizilmiş fibrillerle doldu; boyanma homojen, hücre artışı yok.', lez:{amiloid:1}, isik:'Mezangiyumda şekilsiz, PAS soluk madde. Kongo kırmızısı pozitif, polarize ışıkta elma yeşili.', if:'AL’de tek hafif zincir; AA’da serum amiloid A.', em:'8–12 nm, dallanmayan, rastgele dizili fibriller.', klin:'Nefrotik sendrom, büyük ya da normal boy böbrek. Ülkemizde AA için ailesel Akdeniz ateşini sorgulayın.'},
+ alport:{ad:'Alport sendromu', deg:'Bazal membran yer yer incelmiş, yer yer kalınlaşıp lameller hâlinde ayrışmış: sepet örgüsü görünümü.', lez:{lamel:1}, isik:'Erken dönemde normal; sonra FSGS ve köpük hücreleri.', if:'Rutin negatif. α5(IV) boyaması kaybolur.', em:'GBM yer yer ince, yer yer kalın; katmanlaşmış, sepet örgüsü.', klin:'Hematüri, sensörinöral işitme kaybı, ön lentikonus. RAS blokajı erken başlanır.'}
 };
 
 /* VAKALAR: hedef hücre + taşıyıcı(lar). Kan gazı değerleri Henderson–Hasselbalch ile uyumludur. */
@@ -931,6 +931,7 @@ const kam=new THREE.PerspectiveCamera(68,1,.1,1500);
 const hemi=new THREE.HemisphereLight('#fff0e4','#8a3c58',1.15); sahne.add(hemi);
 const far=new THREE.PointLight('#fff1dc',105,80,1.45), arka=new THREE.PointLight('#8fe6ff',55,30,1.8); sahne.add(far,arka);
 const DUNYA={parca:[],istasyon:[],kart:[],kure:[],iyon:{},hazir:false};
+const _o0={P:new V3(),T:new V3(),N:new V3(),B:new V3()};
 
 /* Tübül parçası */
 let SIK=1; // ayrıntı sıklığı: ekran kartı zorlanırsa azalır
@@ -988,24 +989,37 @@ function yumakKur(){ const G=new THREE.Group(),r=rast(41),hub=new V3(-31,0,0),me
   // Mezangiyum
   const mz=canli(new THREE.MeshStandardMaterial({color:'#7cc48a',roughness:.5}),{rim:'#d5ffd2',guc:.45}); const mg=new THREE.IcosahedronGeometry(1,8);{const q=mg.attributes.position;for(let i=0;i<q.count;i++){const v=new V3().fromBufferAttribute(q,i);v.multiplyScalar(1+.16*Math.sin(v.x*5)*Math.cos(v.y*6+v.z*4));q.setXYZ(i,v.x,v.y,v.z)}yumusat(mg)}
   GLO.mez=[];GLO.mezM=mz;for(const [x,yy,z,b] of [[-26,0,0,6],[-17,2,1,7],[-7,-1,-1,8.5],[2,5,4,5.4],[0,-7,-5,5.4],[-10,8,-6,5],[-9,-8,7,5]]){const m=new THREE.Mesh(mg,mz);m.position.set(x,yy,z);m.scale.set(b,b*.85,b);G.add(m);GLO.mez.push([m,b])}
+  /* Mezangiyal hücreler görünür olsun (hoca: "mezangiyal hücreler hiç görünmüyor") */
+  { const ck=canli(new THREE.MeshStandardMaterial({color:'#2f7a46',roughness:.55}),{rim:'#bdf5c8',guc:.4});
+    for(const [m,b] of GLO.mez){ const q=new THREE.Mesh(new THREE.SphereGeometry(.3,12,9),ck);
+      q.position.copy(m.position).add(new V3(b*.42,b*.3,b*.42));q.scale.setScalar(b*.5);G.add(q) }
+    if(typeof yazi==='function'){ const [m0]=GLO.mez[3]||GLO.mez[0];
+      const e=yazi('Mezangiyal hücre',{b:1.5,cer:'#7cc48a'});e.position.copy(m0.position).add(new V3(0,7,0));e.material.depthTest=false;e.renderOrder=8;G.add(e) } }
+
   // Podositler: gövde kapillere yaslanır, birincil uzantılar çevresini sarar, ayaksı çıkıntılar yüzeyi kavrar
   const pmv=canli(new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.4,clearcoat:.45,envMapIntensity:.7}),{rim:'#c9d0ff',guc:.3});
   const gov0=new THREE.IcosahedronGeometry(1,KALITE?5:3);{const q=gov0.attributes.position;for(let i=0;i<q.count;i++){const v=new V3().fromBufferAttribute(q,i);v.multiplyScalar(1+.15*Math.sin(v.x*4+1)*Math.sin(v.y*5));q.setXYZ(i,v.x,v.y,v.z)}yumusat(gov0)}
-  const par=[],RK=3.15,say=KALITE?34:18,nf=KALITE?7:4;
+  const par=[],RK=3.15,say=KALITE?52:26,nf=KALITE?8:5;   /* hoca: podositler kapillerin çoğunu sarsın, sayıları artsın */
   const incelt=(tg,cv,b1,b2)=>{const q=tg.attributes.position,uv=tg.attributes.uv;for(let z=0;z<q.count;z++){const tt=uv.getX(z),m0=cv.getPoint(tt),kk=mix(b1,b2,tt);q.setXYZ(z,m0.x+(q.getX(z)-m0.x)*kk,m0.y+(q.getY(z)-m0.y)*kk,m0.z+(q.getZ(z)-m0.z)*kk)}tg.computeVertexNormals();return tg};
-  for(let i=0;i<say;i++){ const e=GLO.egri[i%n],t=.24+.52*((i*.618)%1),p=e.getPoint(t),T=e.getTangent(t).normalize();
+  for(let i=0;i<say;i++){ const e=GLO.egri[i%n],t=.1+.8*((i*.618)%1),p=e.getPoint(t),T=e.getTangent(t).normalize();
     let N=p.clone().sub(mer);N.addScaledVector(T,-N.dot(T)); if(N.lengthSq()<1e-4)N.set(0,1,0); N.normalize();
     const S=new V3().crossVectors(T,N).normalize();
     const yuz=(ds,fi,h)=>e.getPoint(kis(t+ds,.002,.998)).addScaledVector(N,(RK+h)*Math.cos(fi)).addScaledVector(S,(RK+h)*Math.sin(fi));
     const c=yuz(0,0,1.85); GLO.orn.push(c.clone());
     const g0=gov0.clone(),M=new THREE.Matrix4().makeBasis(T,N,S);M.scale(new V3(2.6+r()*.6,1.15,2.3+r()*.5));M.setPosition(c);g0.applyMatrix4(M);par.push([g0,'#6b7ad4']);
-    for(let a=0;a<4;a++){ const yon=a<2?1:-1,uz=(a%2?1:.7),ds0=(a%2?.014:-.011)*yon;
-      const pts=[];for(let j2=0;j2<=10;j2++){const u=j2/10;pts.push(yuz(ds0*u,yon*2.85*uz*u,mix(1.5,.34,u)))}
+    for(let a=0;a<4;a++){ const yon=a<2?1:-1,uz=(a%2?1:.82),ds0=(a%2?.03:-.024)*yon;
+      const pts=[];for(let j2=0;j2<=10;j2++){const u=j2/10;pts.push(yuz(ds0*u,yon*3.05*uz*u,mix(1.5,.3,u)))}
       const cv=new THREE.CatmullRomCurve3(pts);par.push([incelt(new THREE.TubeGeometry(cv,KALITE?22:11,.72,KALITE?9:6),cv,1,.32),'#7c89dd']);
-      for(let f=1;f<=nf;f++){ const u=f/(nf+.3),fi=yon*2.85*uz*u,ds=ds0*u;
+      for(let f=1;f<=nf;f++){ const u=f/(nf+.3),fi=yon*3.05*uz*u,ds=ds0*u;
         for(const sg of[1,-1]){ const A=yuz(ds,fi,.78),B=yuz(ds+sg*.0075,fi+sg*.1,.36),C=yuz(ds+sg*.017,fi+sg*.17,.24);
-          const c2=new THREE.CatmullRomCurve3([A,B,C]);par.push([incelt(new THREE.TubeGeometry(c2,KALITE?10:5,.26,KALITE?7:5),c2,1,.4),'#95a0ec']) } } } }
+          const c2=new THREE.CatmullRomCurve3([A,B,C]);par.push([incelt(new THREE.TubeGeometry(c2,KALITE?8:5,.26,KALITE?6:5),c2,1,.4),'#95a0ec']) } } } }
   const podM=new THREE.Mesh(birlestir(par),pmv);G.add(podM);GLO.pod=podM;GLO.podM=pmv;GLO.kapM=mk;
+  /* Süzüntü Bowman boşluğundan idrar kutbuna akar (hoca: "idrar kutbuna doğru bir şeyler gitmeli") */
+  { const kut=new V3();YOL.al(1.5,_o0);kut.copy(_o0.P);
+    const sg=new THREE.SphereGeometry(.42,8,6),sm=canli(new THREE.MeshStandardMaterial({color:'#bfe9ff',roughness:.25,transparent:true,opacity:.72}),{rim:'#eaf8ff',guc:.8});
+    const im=new THREE.InstancedMesh(sg,sm,KALITE?90:46);im.frustumCulled=false;G.add(im);
+    const rr=rast(77),L=[];for(let i=0;i<im.count;i++)L.push({u:rr(),a:rr()*6.28,d:6+rr()*16,h:.5+rr()*.7,y:(rr()-.5)*20});
+    GLO.suz={im,l:L,kut,mer:mer.clone()} }
   // Eritrositler kapiller boyunca (duvardan dışarı taşmaz, saydam pencerede görünür)
   const piv=new THREE.Group();piv.position.copy(mer);const ic=new THREE.Group();ic.position.set(-mer.x,-mer.y,-mer.z);
   while(G.children.length)ic.add(G.children[0]); piv.add(ic);G.add(piv);GLO.piv=piv;GLO.mer=mer.clone();
@@ -1068,6 +1082,11 @@ function iyonGuncelle(dt,oy){ const tup=oy.kip==='tup', tasi=Math.max(0,oy.hs*oy
       _m.compose(_v,_q.setFromEuler(a.q),_s.setScalar(bo*yum(3.4,6.5,_v.distanceTo(kam.position))+1e-4));E.im.setMatrixAt(j,_m);if(j===0)E.ilk=_v.clone()});
     E.im.instanceMatrix.needsUpdate=true };
   kanAk(DUNYA.eri,1.25,1); kanAk(DUNYA.tro,1.15,1.6); kanAk(DUNYA.lok,1,.45);
+  if(GLO&&GLO.suz){ const S=GLO.suz; S.im.visible=oy.kip==='bow';
+    if(S.im.visible){ S.l.forEach((a,j)=>{ a.u+=dt*a.h*.1; if(a.u>1){a.u=0;a.a=Math.random()*6.28;a.d=6+Math.random()*16;a.y=(Math.random()-.5)*20}
+      _v.set(S.mer.x+Math.cos(a.a)*a.d, S.mer.y+a.y, S.mer.z+Math.sin(a.a)*a.d).lerp(S.kut,a.u*a.u);
+      const b2=(1-a.u*.55)*(1+.12*Math.sin(ZAMAN.value*3+j));
+      _m.compose(_v,_q.identity(),_s.setScalar(b2));S.im.setMatrixAt(j,_m) }); S.im.instanceMatrix.needsUpdate=true } }
   if(DUNYA.kanAd){ const gor=oy.kip==='aa'; const kay=[DUNYA.lok,DUNYA.tro,DUNYA.eri];
     DUNYA.kanAd.forEach((y,j)=>{ const E=kay[j]; y.visible=gor&&!!(E&&E.ilk); if(y.visible){y.position.copy(E.ilk).add(new V3(0,1.9+j*.1,0));y.material.opacity=kis(1-(E.ilk.distanceTo(kam.position)-7)/26,0,1)} }) }
   const Z=DUNYA.toz,k=kam.position; for(let j=0;j<Z.T;j++){let x=Z.p[j*3]-k.x,y=Z.p[j*3+1]-k.y,z=Z.p[j*3+2]-k.z;if(x*x+y*y+z*z>900||!x){x=(Math.random()-.5)*44;y=(Math.random()-.5)*44;z=(Math.random()-.5)*44}Z.p[j*3]=x+k.x+Math.sin(ZAMAN.value*.5+j)*.004;Z.p[j*3+1]=y+k.y+.004;Z.p[j*3+2]=z+k.z}Z.x.geometry.attributes.position.needsUpdate=true }
@@ -1405,6 +1424,9 @@ function lobulKur(id){ const L=BIYOPSI[id].lez; if(LS.G){LS.s.remove(LS.G);bosal
   const dal=i=>L.lamel?.28*Math.sin(i*.21)*Math.sin(i*.057+1):0, dis=i=>out[(Math.round(i)%N+N)%N], P=(i,k=0)=>{const a=i/N*6.28318,d=dis(i)+k;return new THREE.Vector2(Math.cos(a)*d,Math.sin(a)*d)};
   const bandG=(i0,i1,a,b,dep=D)=>{const p=[],n=Math.max(3,Math.round((i1-i0)/1.5)),fa=typeof a==='function'?a:()=>a,fb=typeof b==='function'?b:()=>b;for(let k=0;k<=n;k++){const i=mix(i0,i1,k/n);p.push(P(i,fa(i)))}for(let k=n;k>=0;k--){const i=mix(i0,i1,k/n);p.push(P(i,fb(i)))}const g=new THREE.ExtrudeGeometry(new THREE.Shape(p),{depth:dep,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:2});g.translate(0,0,-dep/2);return g};
   const ek=(g,m)=>{const q=new THREE.Mesh(g,m);G.add(q);return q};
+  /* Lezyon etiketleri (hoca: "olan değişikliğin ne olduğu yazılmalı", "immün kompleks belli olmuyor") */
+  LS.et=[]; const etk=(txt,x,y,z,cer)=>{ if(typeof yazi!=='function')return; const e=yazi(txt,{b:1.5,cer:cer||'#ffd23f'});
+    e.position.set(x,y,z);e.material.depthTest=false;e.renderOrder=12;G.add(e);LS.et.push(e) };
   const kapAci=i=>{let m=9;for(const c of mrk){let d=Math.abs(i/N*6.28318-(Math.atan2(c.y,c.x)+6.28318)%6.28318);d=Math.min(d,6.28318-d);m=Math.min(m,d)}return m};const loop=i=>kapAci(i)<(nod?.34:.52);
   // GBM
   const gbm=mal('#8d4fc4','#b03a8e',L.lineer?1:nod?.22:L.lineer||0,'#8a8a8a'); if(L.kirik){let b=0;for(const [a,c] of[[8,96],[104,232],[241,362]])ek(bandG(a,c,0,-gk),gbm);const fib=mal('#d2325a','#d94a6a',0,'#4a4a4a');for(const i of[100,236,4])for(let k=0;k<9;k++){const q=ek(yumru(.55+r()*.5,.22,k,4),fib),p=P(i+(r()-.5)*9,.4+r()*2.4);q.position.set(p.x,p.y,-2+r()*4.6)}}
@@ -1437,8 +1459,28 @@ function lobulKur(id){ const L=BIYOPSI[id].lez; if(LS.G){LS.s.remove(LS.G);bosal
   if(L.mez){const say=Math.round(26*L.mez);for(let i=0;i<say;i++){const a=r()*6.28,d=.8+Math.sqrt(r())*(bel-1.8),q=ek(yumru(.34+r()*.32,.14,i,4),bir);q.position.set(Math.cos(a)*d,Math.sin(a)*d,2.6+r()*.5);q.scale.set(1.25,.85,.8)}}
   if(L.cift){const c2=mal('#8d4fc4','#8a2470',0,'#8a8a8a'),ara=mal('#a6dcb0','#e6a4c8',0,'#bcbcbc');mrk.forEach(c=>{const a=Math.atan2(c.y,c.x);for(const [ri,ro,m,z] of[[cR-1.15,cR-.92,c2,.06],[cR-.9,cR-.3,ara,0]]){const s=new THREE.Shape();s.absarc(0,0,ro,a-1.75,a+1.75,false);s.absarc(0,0,ri,a+1.75,a-1.75,true);const g=new THREE.ExtrudeGeometry(s,{depth:D-.2+z,bevelEnabled:false,curveSegments:30});g.translate(c.x,c.y,-(D-.2)/2);ek(g,m)}})}
   if(L.kresent){const kpM=mal('#ead3ae','#c2489a',0,'#8c8c8c'),pp=[];for(let g=102;g<=234;g+=4){const p=P(g,11.2);pp.push(new V3(p.x,p.y,0))}const kpE=ek(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pp),60,.4,10),kpM);kpE.scale.z=5;const kh=mal('#e6c58f','#dba0c0',0,'#c4c4c4');for(let i=0;i<44;i++){const k=i/44,g=mix(112,222,(i*.618)%1),d=2.6+((i*7)%4)*1.75+(r()-.5)*.6,p=P(g,d);const m=ek(yumru(1.05,.16,i,4),kh);m.position.set(p.x,p.y,-1.6+r()*3.4);m.scale.set(.8,1.3,.8);m.rotation.z=g/N*6.28318;const n=ek(yumru(.5,.08,i,4),ck);n.position.set(p.x,p.y,m.position.z+.75)}}
-  LS.y.H.set(0,0,0);LS.y.mn=9;LS.y.mx=110;lobulMod(LS.mod,true) }
-function lobulMod(mod,sessiz){ LS.mod=mod; const ark={model:'#4a2038',isik:'#fbf3f6',if:'#020604',em:'#e9e9e9'}[mod];LS.s.background=renk(ark); LS.hemi.intensity={model:.5,isik:3.1,if:.05,em:3}[mod];LS.d.intensity={model:1.35,isik:.9,if:.0,em:.7}[mod];LS.d2.intensity=mod==='model'?.7:0;LS.s.environment=mod==='model'?ortam():null;
+  LS.y.H.set(0,0,0);LS.y.mn=9;LS.y.mx=110;lobulMod(LS.mod,true) 
+  { const PP=(i,k)=>{const p=P(i,k);return [p.x,p.y]};
+    if(L.subepi){const [x,y]=PP(32,1.5);etk('Subepitelyal birikim',x,y,4.2)}
+    if(L.diken){const [x,y]=PP(52,1.5);etk('Bazal membran dikenleri',x,y,-4.2,'#c9a2ff')}
+    if(L.subendo){const [x,y]=PP(205,-2.6);etk('Subendotelyal birikim',x,y,4.2)}
+    if(L.cift||L.telhalka){const [x,y]=PP(248,-3.2);etk(L.telhalka?'Tel halka':'Çift kontur',x,y,-4.2,'#ffb3cf')}
+    if(L.hump){const [x,y]=PP(74,2.2);etk('Hörgüç (hump)',x,y,4.2)}
+    if(L.intra){const [x,y]=PP(140,-.6);etk('Bazal membran içi yoğun şerit',x,y,4.2)}
+    if(L.mez)etk('Mezangiyal birikim',0,0,6.4);
+    if(L.mezhucre)etk('Mezangiyal hücre artışı',-2,-bel*.55,6.4,'#8ee6a0');
+    if(L.lineer){const [x,y]=PP(300,1.8);etk('Lineer IgG: bazal membran boyunca kesintisiz',x,y,4.4,'#7fe0ff')}
+    if(L.kirik){const [x,y]=PP(102,2.4);etk('Bazal membranda yırtık, fibrinoid nekroz',x,y,-4.4,'#ff8a8a')}
+    if(L.kresent)etk('Hücresel kresent: Bowman boşluğunu doldurdu',0,bel+3.4,2.4,'#ff8ec4');
+    if(L.nodul)etk('Kimmelstiel-Wilson nodülü',mrk[0].x,mrk[0].y,6.2,'#8ee6a0');
+    if(L.kalin){const [x,y]=PP(170,.4);etk('Kalın bazal membran',x,y,-4.4,'#c9a2ff')}
+    if(L.amiloid)etk('Amiloid fibrilleri',0,-bel*.5,6.2,'#ffd9c2');
+    if(L.lamel){const [x,y]=PP(150,.6);etk('Lamellenme: sepet örgüsü',x,y,4.4,'#c9a2ff')}
+    if(L.skleroz)etk('Segmental skleroz, hiyalinoz ve sineşi',mrk[0].x,mrk[0].y+4,4.2,'#e2a0ff');
+    if(L.silinme>=1)etk('Yaygın ayaksı çıkıntı silinmesi',0,bel*.72,5.4,'#b8c2ff');
+    if(L.lokosit){const c=mrk[1];etk('Nötrofiller, endokapiller hücre artışı',c.x,c.y,-5.4,'#ffe27a')} }
+}
+function lobulMod(mod,sessiz){ LS.mod=mod; if(LS.et)LS.et.forEach(e=>e.visible=mod==='model'); const ark={model:'#4a2038',isik:'#fbf3f6',if:'#020604',em:'#e9e9e9'}[mod];LS.s.background=renk(ark); LS.hemi.intensity={model:.5,isik:3.1,if:.05,em:3}[mod];LS.d.intensity={model:1.35,isik:.9,if:.0,em:.7}[mod];LS.d2.intensity=mod==='model'?.7:0;LS.s.environment=mod==='model'?ortam():null;
   for(const m of LS.malz){const u=m.userData;u.rk={model:1,isik:.6,if:.16,em:.35}[mod];if(u.rz)u.rz[0].uniforms.uRim.value.set(u.rz[1]).multiplyScalar(u.rz[2]*u.rk); m.transparent=u.o<1;m.opacity=u.o;m.depthWrite=true;m.emissive.set('#000');m.emissiveIntensity=1;m.clearcoat=mod==='model'?.35:0;m.roughness=mod==='model'?.42:.9;m.visible=true;m.toneMapped=true;
     if(mod==='model')m.color.set(u.m); else if(mod==='isik'){if(!u.i)m.visible=false;else m.color.set(u.i)} else if(mod==='em')m.color.set(u.e); else {m.color.set('#050d08');if(u.f>0){m.emissive.set('#35ff7a');m.emissiveIntensity=u.f*1.15}else{m.emissive.set('#0c2a17');m.emissiveIntensity=.35}} m.needsUpdate=true}
   if(!sessiz||1){ const Y=LS.y;Y.D={model:42,isik:46,if:42,em:17}[mod]*(typeof enBoy==='function'?Math.max(1,1.05/enBoy()):1);Y.A=mod==='model'?.42:mod==='em'?.04:0;Y.E=mod==='model'?.24:0; if(mod==='em')Y.H.set(0,{dm:11,fsgs:-1}[LS.id]??(LS.id==='iga'?2.4:9),0);else Y.H.set(0,0,0); if(mod==='em'&&LS.id==='fsgs')Y.H.set(8.6,-5.6,0); if(mod==='em'&&(LS.id==='iga'||LS.id==='amil'))Y.H.set(0,1,0) } }
@@ -2358,7 +2400,8 @@ function kesitPanel(id,d){ const k=KESIT[id];panelYaz('kesit',`<h2>${k.ad}</h2><
 const MOD={model:'Renkli model',isik:'Işık (PAS)',if:'İmmünfloresan',em:'Elektron'};
 function lobulPanel(){ const b=BIYOPSI[LS.id],q=LS.bil; let t=`<h2>${q&&!q.bit?'Biyopsi bilmecesi':kac(b.ad)}</h2><div class="sec">${Object.keys(MOD).map((m,i)=>`<button class="dug" aria-pressed="${LS.mod===m}" data-mod="${m}"><kbd>${i+1}</kbd> ${MOD[m]}</button>`).join('')}</div>`;
   if(q){ t+=`<div class="soru"><h3>Üç mikroskopla bakın. Tanı nedir?</h3><ol>${q.o.map(o=>`<li><button class="dug ${q.bit&&o===LS.id?'dogru':q.bit&&o===q.s?'yanlis':''}" data-tani="${o}" ${q.bit?'disabled':''}>${kac(BIYOPSI[o].ad)}</button></li>`).join('')}</ol>${q.bit?'':'<div class="sat3"><button class="dug" data-y="bgec">Geç</button></div>'}</div>` }
-  if(!q||q.bit){ t+=`<div class="kart"><div class="sat2">${alan('Işık',b.isik)}${alan('İF',b.if)}${alan('Elektron',b.em)}<div class="inci">${kac(b.klin)}</div></div></div>`;t+=`<div class="sec"><button class="dug ana" data-y="bilmece">${q?'Yeni bilmece':'Biyopsi bilmecesi'}</button></div><h3>Tanı seç</h3><div class="sec">${Object.keys(BIYOPSI).map(i=>`<button class="dug" aria-pressed="${i===LS.id}" data-biy="${i}">${kac(BIYOPSI[i].ad)}</button>`).join('')}</div>` }
+  if(!q||q.bit){ if(b.deg)t+=`<div class="kart" style="border-left:4px solid #ffd23f"><h3>Ne değişti?</h3><p>${kac(b.deg)}</p></div>`;
+  t+=`<div class="kart"><div class="sat2">${alan('Işık',b.isik)}${alan('İF',b.if)}${alan('Elektron',b.em)}<div class="inci">${kac(b.klin)}</div></div></div>`;t+=`<div class="sec"><button class="dug ana" data-y="bilmece">${q?'Yeni bilmece':'Biyopsi bilmecesi'}</button></div><h3>Tanı seç</h3><div class="sec">${Object.keys(BIYOPSI).map(i=>`<button class="dug" aria-pressed="${i===LS.id}" data-biy="${i}">${kac(BIYOPSI[i].ad)}</button>`).join('')}</div>` }
   t+=`<p class="not">Renk kodu: podosit lavanta, bazal membran mor, endotel pembe, mezangiyum yeşil, birikim koyu gri. Üretilmiş şematik modeldir.</p>`;const y=panel.dataset.a==='lobul'?panel.scrollTop:0;panelYaz('lobul',t);panel.scrollTop=q?0:y }
 function bilmece(){ const L=Object.keys(BIYOPSI).filter(x=>x!=='normal'&&x!==LS.id),k=L.sort(()=>Math.random()-.5);LS.mod='isik';lobulKur(k[0]);LS.bil={o:k.slice(0,4).sort(()=>Math.random()-.5)};lobulPanel() }
 
