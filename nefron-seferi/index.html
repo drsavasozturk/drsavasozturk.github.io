@@ -1107,7 +1107,7 @@ async function dunyaKur(ilerle){ const bek=()=>new Promise(r=>setTimeout(r,0)); 
   const kesik=[...Object.keys(DOKU)]; for(let i=0;i<kesik.length;i++){hucreDoku(kesik[i]);ilerle(.32*(i+1)/kesik.length,'Hücreler diziliyor');await bek()}
   let t=performance.now(); for(let i=0;i<is.length;i++){const [y,a,b,tip,R,yer]=is[i],G=tupParca(y,a,b,tip,R);G.userData.yer=yer;G.visible=false;sahne.add(G);DUNYA.parca.push(G);if(performance.now()-t>40){ilerle(.32+.42*i/is.length,'Tübül örülüyor');await bek();t=performance.now()}}
   ilerle(.76,'Glomerül kuruluyor');await bek(); const gl=new THREE.Group();DUNYA.yumak=yumakKur();DUNYA.kapsul=kapsulKur();gl.add(DUNYA.yumak,DUNYA.kapsul);sahne.add(gl);DUNYA.glo=gl;
-  { const hl=new THREE.Mesh(new THREE.TorusGeometry(8.6,.16,10,64),new THREE.MeshBasicMaterial({color:'#ffd23f'}));hl.rotation.y=Math.PI/2;hl.position.set(41,0,0);gl.add(hl);GLO.kapi=hl;const p=parilti('#ffd98a',30,.4);p.position.set(42,0,0);gl.add(p);const y=yazi('İdrar kutbu: proksimal tübüle giriş',{b:1.7,cer:'#ffd23f'});y.position.set(37,11,0);y.material.depthTest=false;y.renderOrder=8;gl.add(y);
+  { const hl=new THREE.Mesh(new THREE.TorusGeometry(8.6,.16,10,64),new THREE.MeshBasicMaterial({color:'#ffd23f'}));hl.rotation.y=Math.PI/2;hl.position.set(41,0,0);gl.add(hl);GLO.kapi=hl;const p=parilti('#ffd98a',30,.4);p.position.set(42,0,0);gl.add(p);const y=yazi('İdrar kutbu: süzüntü proksimal tübüle geçer (idrar henüz oluşmadı)',{b:1.6,cer:'#ffd23f'});y.position.set(37,11,0);y.material.depthTest=false;y.renderOrder=8;gl.add(y);
     /* İdrar kutbu boynu. Comprehensive Clinical Nephrology: "Bowman kapsülünün iki yaprağı arasındaki
        üriner boşluk, idrar kutbunda tübül lümeni olarak devam eder" ve "idrar kutbunda paryetal epitel
        proksimal tübüle dönüşür". Tübül boşluğun içinden değil, kapsül duvarından çıkar. */
@@ -1980,7 +1980,7 @@ function jgaKur(G){ const r=rast(57); HS.eri=null;HS.kx=0;HS.sv=null;HS.oklar=[]
   { const mz=canli(new THREE.MeshStandardMaterial({color:'#7cc48a',roughness:.5}),{rim:'#d5ffd2',guc:.4});
     for(const [x,y,z,b] of[[2,0,0,3.4],[7.5,2.6,2,2.6],[6.5,-2.6,-2,2.6]]){const m=new THREE.Mesh(yumru(1,.16,x+y,6),mz);m.position.set(x,y,z);m.scale.setScalar(b);G.add(m)} }
 
-  // Bowman kapsülü ve idrar kutbu
+  // Bowman kapsülü ve idrar kutbu. Buradan geçen sıvı SÜZÜNTÜDÜR (ultrafiltrat); idrar değildir.
   const kap=new THREE.Mesh(new THREE.SphereGeometry(19.5,40,28),zar('#ffd9a8',.085,.8,true));kap.position.set(7,0,0);kap.scale.set(1,.92,.92);kap.renderOrder=3;G.add(kap);
   { const p=[new V3(24.5,-1,0),new V3(30,-3,0),new V3(35,-7,-1)],t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),30,3.4,20,false),canli(new THREE.MeshPhysicalMaterial({color:'#f08a7a',roughness:.45,clearcoat:.3}),{rim:'#ffd0b8',guc:.4}));G.add(t) }
 
@@ -2003,7 +2003,7 @@ function jgaKur(G){ const r=rast(57); HS.eri=null;HS.kx=0;HS.sv=null;HS.oklar=[]
   // Eritrositler
   { JG.eri=new THREE.InstancedMesh(eriGeo,eriMalz,KALITE?48:28);JG.eri.frustumCulled=false;G.add(JG.eri);
     JG.el=Array.from({length:JG.eri.count},(_,i)=>({y:JG.yol[i%5],u:r(),q:new THREE.Euler(r()*6,r()*6,r()*6),s:.9+r()*.3})) }
-  // Süzüntü damlaları: ilmekten Bowman boşluğuna, oradan idrar kutbuna
+  // Süzüntü damlaları: ilmekten Bowman boşluğuna, oradan proksimal tübüle. İdrar değil, ultrafiltrat.
   { JG.suz=Array.from({length:22},(_,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:iyonDoku(i%4?'Su':'Na'),transparent:true,depthWrite:false}));s.scale.setScalar(1.5);s.renderOrder=6;G.add(s);
       const a=r()*6.28,R=8.4,x=2+r()*12,A=new V3(x,Math.cos(a)*R,Math.sin(a)*R),B=new V3(x*.8+6,Math.cos(a)*17,Math.sin(a)*17),C=new V3(25,-1,0);
       return{s,e:new THREE.QuadraticBezierCurve3(A,B.lerp(C,.25),C),u:r()}}) }
@@ -2026,7 +2026,8 @@ function jgaKur(G){ const r=rast(57); HS.eri=null;HS.kx=0;HS.sv=null;HS.oklar=[]
   JG.okP=okEk(JG.gP); JG.okF=okEk(JG.gF);
 
   const yz=(t,x,y,c)=>{const q=yazi(t,{z:'rgba(48,14,30,.8)',b:1.45,r:c,k:'700'});q.position.set(x,y,2);q.material.depthTest=false;q.renderOrder=10;G.add(q)};
-  yz('Kalın çıkan kol',-25,19,'#ffb6d4');yz('Bowman boşluğu',17,15,'#ffd9a8');yz('İdrar kutbu',31,-10,'#ffd23f');
+  yz('Kalın çıkan kol',-25,19,'#ffb6d4');yz('Bowman boşluğu: süzüntü burada toplanır',15,16,'#ffd9a8');
+  yz('İdrar kutbu: süzüntü proksimal tübüle geçer',33,-11,'#ffd23f');yz('Proksimal tübül',36,-17,'#ffc9a0');
   HS.y.H.set(-1,-1.5,0);HS.y.A=.1;HS.y.E=.18;HS.y.D=80;HS.y.d=120;HS.y.mn=22;HS.y.mx=150;
   JG.v=hemoDeger();JG.g={aff:1,eff:1,akim:1,suz:1,md:1,ren:0,P:0,F:0};
   HS.jga=jgaAdim }
