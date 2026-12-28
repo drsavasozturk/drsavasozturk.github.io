@@ -1458,13 +1458,17 @@ function lobulKur(id){ const L=BIYOPSI[id].lez; if(LS.G){LS.s.remove(LS.G);bosal
   const kapAci=i=>{let m=9;for(const c of mrk){let d=Math.abs(i/N*6.28318-(Math.atan2(c.y,c.x)+6.28318)%6.28318);d=Math.min(d,6.28318-d);m=Math.min(m,d)}return m};const loop=i=>kapAci(i)<(nod?.34:.52);
   // GBM
   const gbm=mal('#8d4fc4','#b03a8e',L.lineer?1:nod?.22:L.lineer||0,'#8a8a8a'); if(L.kirik){let b=0;for(const [a,c] of[[8,96],[104,232],[241,362]])ek(bandG(a,c,0,-gk),gbm);const fib=mal('#d2325a','#d94a6a',0,'#4a4a4a');for(const i of[100,236,4])for(let k=0;k<9;k++){const q=ek(yumru(.55+r()*.5,.22,k,4),fib),p=P(i+(r()-.5)*9,.4+r()*2.4);q.position.set(p.x,p.y,-2+r()*4.6)}}
+  if(L.lineer){ /* Lineer IgG: bazal membran boyunca kesintisiz, düzgün bir şerit. Model görünümünde de
+       görünmeli, yoksa ANCA vaskülitiyle aynı çıkıyor (ANCA pauci-immündür, birikim yoktur). */
+    const lm=mal('#6fd4f0','#bff0ff',1,'#9a9a9a');
+    for(const [a0,b0] of[[8,96],[104,232],[241,362]])ek(bandG(a0,b0,i=>.1,i=>-.06),lm) }
   else if(L.lamel){for(let k=0;k<4;k++)ek(bandG(0,360,i=>.34*Math.sin(i*.09+k)*.5-k*.2+dal(i),i=>.34*Math.sin(i*.09+k)*.5-k*.2-.12+dal(i)),gbm)} else ek(bandG(0,360,0,-gk),gbm);
   // Mezangiyum
   const icK=out.map(d=>d-gk),ms=new THREE.Shape(icK.map((d,i)=>new THREE.Vector2(Math.cos(i/N*6.28318)*d,Math.sin(i/N*6.28318)*d)));for(const c of mrk){const h=new THREE.Path();h.absarc(c.x,c.y,c.r,0,Math.PI*2,true);ms.holes.push(h)}
   const mg=new THREE.ExtrudeGeometry(ms,{depth:D-.3,bevelEnabled:false,curveSegments:40});mg.translate(0,0,-(D-.3)/2);const mzm=am?mal('#f0b9a0','#f3c6cf',.75,'#b9b9b9'):mal('#a6dcb0',nod?'#c2489a':'#d87fb4',L.mez&&id==='c3g'?.25:0,nod?'#a3a3a3':'#bcbcbc');ek(mg,mzm);
   /* Kimmelstiel-Wilson nodülü: lobül merkezinde yuvarlak, hücreden fakir, lamelli matriks kütlesi;
      kapiller lümenler kenara itilir, çekirdekler nodülün çevresinde kalır (Howie, Fogo). */
-  if(nod){const nm=mal('#efc6a4','#c2489a',.1,'#9d9d9d'),nl=mal('#d79a74','#a83a7a',0,'#8a8a8a'),nc=mal('#4aa865','#e9a7c8',0,'#a0a0a0');
+  if(nod){const nm=mal('#f3d8cd','#c2489a',.08,'#a9a9a9'),nl=mal('#e3bfae','#a83a7a',0,'#9a9a9a'),nc=mal('#4aa865','#e9a7c8',0,'#a0a0a0');
     for(let k=0;k<3;k++){const ar=(30+k*120+(r()-.5)*10)*Math.PI/180,dd=cD*(.55+r()*.08),rn=3.3+r()*1.1,nx=Math.cos(ar)*dd,ny=Math.sin(ar)*dd;
       const q=ek(new THREE.CylinderGeometry(rn,rn*.96,D+.5,48),nm);q.rotation.x=Math.PI/2;q.position.set(nx,ny,0);q.scale.set(1,.93+r()*.14,1);
       for(let j=1;j<=3;j++){const t=ek(new THREE.TorusGeometry(rn*(j/3.7),.1,8,48),nl);t.position.set(nx,ny,(D+.5)/2+.06);t.scale.set(1,.93,1)}
@@ -1493,24 +1497,53 @@ function lobulKur(id){ const L=BIYOPSI[id].lez; if(LS.G){LS.s.remove(LS.G);bosal
   const pa=mal('#8f9be6',null,0,'#c2c2c2'),pb=mal('#a49de8',null,0,'#b6b6b6'),sil=L.silinme||0,yar=mal('#ffe27a',null,0,'#777');let kum=0,on=0;const fg=new THREE.CapsuleGeometry(.33,D-.7,6,12);fg.rotateX(Math.PI/2);
   for(let i=0;i<360;i+=.5){const a=P(i),b=P(i+.5);kum+=a.distanceTo(b);if(kum>.86){kum=0;on++;if(L.kirik&&(Math.abs(i-100)<6||Math.abs(i-236)<6||i<5||i>357))continue;if(L.globskl)continue;if(L.skleroz&&Math.abs(i-90)<20)continue;const s=sil>=1||id==='mem';if(s)continue;const p=P(i,.42+(L.hump?.62:0)+(L.subepi?.5:0)),m=ek(fg,on%2?pa:pb);m.position.set(p.x,p.y,0);const q=P(i+1.4,.18),y=ek(new THREE.BoxGeometry(.05,.4,D-1),yar);y.position.set(q.x,q.y,0);y.rotation.z=(i+1.4)/N*6.28318+Math.PI/2}}
   if(sil>0){const seg=sil>=1?[[0,L.skleroz?70:360],...(L.skleroz?[[110,360]]:[])]:id==='mem'?[[0,360]]:[[20,80],[100,190],[215,290],[318,352]];for(const [a,b] of seg)ek(bandG(a,b,i=>(L.subepi?.56:.14),i=>(L.subepi?1.18:.78)+.12*Math.sin(i*.7)),pa);if(id==='mdh')for(let i=0;i<70;i++){const k=r()*360,p=P(k,1.05),m=ek(new THREE.CapsuleGeometry(.055,.5,3,6),pb);m.position.set(p.x,p.y,-2.4+r()*5);m.rotation.z=k/N*6.28318-Math.PI/2}}
-  const pgv=mal('#8f9be6','#e6a9c6',0,'#cacaca');[30,150,270].forEach((g,k)=>{const i0=g,p=P(i0,4.4),m=ek(yumru(2.1,.1,k,7),pgv);m.position.set(p.x,p.y,.2);m.scale.set(1,.92,.8);const n=ek(yumru(1.1,.06,k,5),ck);n.position.set(p.x,p.y,1.35);for(const d of[-26,-13,0,13,26]){const q=P(i0+d,.7),a=new V3(p.x,p.y,.2),b=new V3(q.x,q.y,(d%2)*.8),c=a.clone().lerp(b,.55);c.x*=1.06;c.y*=1.06;ek(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a,c,b),14,.42,9),pgv)}});
+  /* Podosit: gövde üriner boşlukta ama bazal membrana yakın oturur; ondan çıkan BİRİNCİL uzantılar
+     kapiller yüzeyi boyunca uzanır, ikincil uzantılara, onlar da ayaksı çıkıntılara ayrılır (ahtapot gibi).
+     Önceki çizimde gövde sopa ucunda top gibi duruyordu; hocanın "taban askısı" dediği buydu. */
+  const pgv=mal('#8f9be6','#e6a9c6',0,'#cacaca');
+  [42,162,282].forEach((g,k)=>{ const i0=g, p=P(i0,2.5), m=ek(yumru(1.75,.12,k,7),pgv);
+    m.position.set(p.x,p.y,.2); m.scale.set(1.25,.78,.72); m.rotation.z=i0/N*6.28318;
+    const n=ek(yumru(.95,.06,k,5),ck); n.position.set(p.x,p.y,1.15); n.scale.set(1.1,.8,.6);
+    for(const d of[-30,-16,-5,5,16,30]){                      // birincil uzantılar
+      const ort=P(i0+d*.55,1.5), uc=P(i0+d,.62),
+        A=new V3(p.x,p.y,.2), C=new V3(ort.x*1.02,ort.y*1.02,(d%2)*.5), B=new V3(uc.x,uc.y,(d%3-1)*.7);
+      ek(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(A,C,B),16,.2,8),pgv);
+      for(const e of[-5,5]){                                   // ikincil uzantılar
+        const u2=P(i0+d+e,.5), B2=new V3(u2.x,u2.y,B.z+e*.06);
+        ek(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(B,B.clone().lerp(B2,.5),B2),10,.11,6),pgv) } } });
+  /* Bowman kapsülü, üriner boşluk ve damar kutbu. Hoca: "arter ven değil, afferent arteriyol demek
+     istiyorsun, doğru dürüst olsun". Kapsül damar kutbunda açıktır; paryetal epitel tek katlı yassıdır. */
+  let RKAP=0;
+  { for(let i=0;i<360;i+=3){const q=P(i,0);RKAP=Math.max(RKAP,Math.hypot(q.x,q.y))} RKAP+=5.0;
+    const bos=Math.PI*2*.16, bas=-Math.PI/2+bos/2;
+    const pe=mal('#efdcc6','#d8b48f',0,'#bdbdbd'), pc=mal('#6d5a86',null,0,'#8d8d8d');
+    const kg=ek(new THREE.TorusGeometry(RKAP,.38,10,150,Math.PI*2-bos),pe); kg.rotation.z=bas; kg.scale.z=.55;
+    for(let k=0;k<24;k++){ const t=bas+(k+.5)/24*(Math.PI*2-bos), n=ek(yumru(.5,.07,k,5),pc);
+      n.position.set(Math.cos(t)*(RKAP-.3),Math.sin(t)*(RKAP-.3),.25); n.scale.set(1.35,.3,.3); n.rotation.z=t+Math.PI/2 }
+    const af=mal('#e0584e','#ffb6a0',0,'#9a9a9a'), ef=mal('#ab4d61','#ffb6a0',0,'#9a9a9a');
+    /* Arteriyoller kapsülün açıklığından girip yumağın hilusuna ulaşır; afferent daha geniştir. */
+    const dmr=(dx,r0,r1,m,eg)=>{ const q=ek(new THREE.CylinderGeometry(r1,r0,13,24,1,false),m);
+      q.position.set(dx,-(RKAP+1.2),0); q.rotation.z=eg; return q };
+    dmr(-3.0,1.75,1.35,af,.2); dmr(3.0,1.2,.9,ef,-.2);
+    for(let k=0;k<5;k++){ const yy=-(RKAP+6.2)+k*2.0, h=ek(new THREE.TorusGeometry(1.6,.13,7,22),af);
+      h.position.set(-3.0-(yy+RKAP+1.2)*.2,yy,0); h.rotation.x=Math.PI/2; h.rotation.y=.2 } }
   // İmmün birikimler
-  const bir=mal('#2b2730',null,1,'#141414',{roughness:.6}),birS=mal('#2b2730',null,.75,'#3a3a3a',{roughness:.6}),kume=(k,i,rx,ry,m=bir)=>{for(const z of[-2.2,-.9,.5,1.8,2.95]){const p=P(i,k),q=ek(yumru(1,.08,i,4),m);q.position.set(p.x,p.y,z);q.scale.set(rx,ry,.62);q.rotation.z=i/N*6.28318}};
+  const bir=mal('#2b2730',null,1,'#141414',{roughness:.6}),telM=mal('#cf6a80',null,1,'#6a4a52',{roughness:.55}),birS=mal('#2b2730',null,.75,'#3a3a3a',{roughness:.6}),kume=(k,i,rx,ry,m=bir)=>{for(const z of[-2.2,-.9,.5,1.8,2.95]){const p=P(i,k),q=ek(yumru(1,.08,i,4),m);q.position.set(p.x,p.y,z);q.scale.set(rx,ry,.62);q.rotation.z=i/N*6.28318}};
   /* Birikim dağılımı patern gerçeğine göre: difüz global (membranöz, lupus sınıf IV, MPGN) bütün
      kapiller duvarı boyunca; fokal/segmental ya da hörgüç paternleri serpiştirilmiş kalır. */
   { const difEpi=L.subepi>=1, difEndo=L.subendo>=1;
     for(let i=0;i<360;i+=1){ const kap=loop(i);
       if(L.subepi&&(difEpi||kap)&&i%(difEpi?4:9)===0&&(difEpi||r()<L.subepi))kume(.26,i,difEpi?.2:.24,difEpi?.3:.36);
-      if(L.subendo&&(difEndo||kap)&&i%(L.telhalka?4:difEndo?5:9)===0&&(difEndo||r()<L.subendo))kume(-gk-.25,i,L.telhalka?.42:.25,L.telhalka?.68:.5) } }
+      if(L.subendo&&(difEndo||kap)&&i%(L.telhalka?4:difEndo?5:9)===0&&(difEndo||r()<L.subendo))kume(-gk-.25,i,L.telhalka?.42:.25,L.telhalka?.68:.5,L.telhalka?telM:bir) } }
   if(L.diken){const dk=mal('#8d4fc4','#8a2470',0,'#8a8a8a');for(let i=2;i<360;i+=4){const p=P(i,.25),m=ek(new THREE.BoxGeometry(.62,.2,D+.3),dk);m.position.set(p.x,p.y,0);m.rotation.z=i/N*6.28318}}
   if(L.hump)for(const i of[74,98,196,222,318,344]){kume(.4,i,.8,.58)}  /* hörgüç bazal membranın dış yüzünde, ayaksı çıkıntının altında */
   if(L.intra)ek(bandG(0,360,i=>-.02+.1*Math.sin(i*.13),i=>-gk+.02-.12*Math.sin(i*.17+1)),mal('#1f1b26',null,.95,'#0b0b0b'));
   if(L.mez){const say=Math.round(26*L.mez);for(let i=0;i<say;i++){const a=r()*6.28,d=.8+Math.sqrt(r())*(bel-1.8),q=ek(yumru(.34+r()*.32,.14,i,4),bir);q.position.set(Math.cos(a)*d,Math.sin(a)*d,2.6+r()*.5);q.scale.set(1.25,.85,.8)}}
   /* Fibriler glomerülonefrit: 16-24 nm, rastgele dizilmiş fibriller; immünotaktoid: 30-50 nm,
      paralel demetler hâlinde mikrotübüller (CCN Tablo 28.1). */
-  if(L.fibril||L.mikrotubul){const fm=mal(L.mikrotubul?'#cfe0ff':'#ffd9b0',L.mikrotubul?'#9fc2ff':'#f0b060',.25,'#6a6a6a');
-    const kal=L.mikrotubul?.13:.09,uz=L.mikrotubul?1.7:1.15;
-    for(let i=0;i<190;i++){const a=r()*6.28,d=Math.sqrt(r())*(bel-.7),q=ek(new THREE.CapsuleGeometry(kal,uz+r()*.5,3,5),fm);
+  if(L.fibril||L.mikrotubul){const fm=mal(L.mikrotubul?'#8fb4e8':'#ffd9b0',L.mikrotubul?'#6f9ad8':'#f0b060',.25,'#6a6a6a');
+    const kal=L.mikrotubul?.085:.09,uz=L.mikrotubul?1.5:1.15;
+    for(let i=0;i<(L.mikrotubul?110:190);i++){const a=r()*6.28,d=Math.sqrt(r())*(bel-.7),q=ek(new THREE.CapsuleGeometry(kal,uz+r()*.5,3,5),fm);
       q.position.set(Math.cos(a)*d,Math.sin(a)*d,(D-.3)/2+.12);q.rotation.z=L.mikrotubul?Math.round(a/1.57)*1.57:r()*6.28}
     for(let i=0;i<90;i++){const k=r()*360,p=P(k,-gk*.45),q=ek(new THREE.CapsuleGeometry(kal,uz*.8,3,5),fm);
       q.position.set(p.x,p.y,-2.4+r()*5);q.rotation.z=k/N*6.28318+(L.mikrotubul?1.5708:r()*3)}}
@@ -1527,6 +1560,11 @@ function lobulKur(id){ const L=BIYOPSI[id].lez; if(LS.G){LS.s.remove(LS.G);bosal
     if(L.cift||L.telhalka){const [x,y]=PP(248,-3.2);etk(L.telhalka?'Tel halka':'Çift kontur',x,y,-4.2,'#ffb3cf')}
     if(L.hump){const [x,y]=PP(74,2.2);etk('Hörgüç (hump)',x,y,4.2)}
     if(L.intra){const [x,y]=PP(140,-.6);etk('Bazal membran içi yoğun şerit',x,y,4.2)}
+    etk('Afferent arteriyol (daha geniş)',-11,-(RKAP+4.5),2.2,'#ff9d8a');
+    etk('Efferent arteriyol',11,-(RKAP+7.5),2.2,'#e0a0ae');
+    etk('Damar kutbu',0,-(RKAP+2.2),-2.2,'#ffd9a8');
+    etk('Bowman kapsülü: tek katlı yassı paryetal epitel',0,RKAP+3.4,2.2,'#efdcc6');
+    etk('Üriner (Bowman) boşluğu',RKAP*.6,RKAP*.6,-2.2,'#dfe8f5');
     if(L.mez)etk('Mezangiyal birikim',0,0,6.4);
     if(L.mezhucre)etk('Mezangiyal hücre artışı: alanda 4 ve üzeri hücre',-2,-bel*.55,6.4,'#8ee6a0');
     if(L.lineer){const [x,y]=PP(300,1.8);etk('Lineer IgG: bazal membran boyunca kesintisiz',x,y,4.4,'#7fe0ff')}
@@ -1551,7 +1589,6 @@ function lobulKur(id){ const L=BIYOPSI[id].lez; if(LS.G){LS.s.remove(LS.G);bosal
       { const [x,y]=PP(196,-cR*.45); etk('Fenestralı endotel',x,y,-5.0,nk) }
       { const [x,y]=PP(30,4.4); etk('Podosit gövdesi',x,y,5.6,nk) }
       { const [x,y]=PP(344,.5); etk(L.silinme>=1?'Silinmiş ayaksı çıkıntılar':'Ayaksı çıkıntılar',x,y,-5.6,nk) }
-      { const [x,y]=PP(260,7.2); etk('Bowman boşluğu',x,y,3.0,nk) }
       etk('Mezangiyal matriks',-bel*.3,bel*.22,-6.2,nk) } }
 }
 function lobulMod(mod,sessiz){ LS.mod=mod; if(LS.et)LS.et.forEach(e=>e.visible=mod==='model'); const ark={model:'#4a2038',isik:'#fbf3f6',if:'#020604',em:'#e9e9e9'}[mod];LS.s.background=renk(ark); LS.hemi.intensity={model:.5,isik:3.1,if:.05,em:3}[mod];LS.d.intensity={model:1.35,isik:.9,if:.0,em:.7}[mod];LS.d2.intensity=mod==='model'?.7:0;LS.s.environment=mod==='model'?ortam():null;
