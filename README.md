@@ -26,6 +26,14 @@ python3 -I araclar/nefron_seferi_sayfa.py "Nefron Seferi.html"
 
 Betik; Google Fonts bağlantısını kaldırıp `nefron-seferi/yazi/` içindeki Saira dosyalarını koyar (sayfada dış istek yoktur), `noindex` etiketini ekler ve sitenin giriş kapısını (dk1 sağlık meslek mensubu, dk2 YZ uyarısı, dk3 izinsiz kullanılamaz) yerleştirir.
 
+## Yayın notu (Biyopsi Seferi, 29 Aralık 2026)
+
+`biyopsi-seferi/` klasörü de site kurulum betiğinin çıktısında **yoktur**; yayın sırasında silinmemelidir. Kurallar Nefron Seferi ile aynıdır: menüde, ana sayfada, `sitemap.xml` ve `robots.txt` içinde yazılmaz, sayfada `noindex, nofollow` vardır. Yazı tipi `biyopsi-seferi/yazi/` içindedir (Red Hat Display, SIL OFL). Yeni sürüm tek komutla konur (tekrar çalıştırmak güvenlidir):
+
+```bash
+python3 -I araclar/biyopsi_seferi_sayfa.py "Biyopsi Seferi oyunu.html"
+```
+
 ## Yayın notu (sunumlarda sahiplik ibaresi, 19 Kasım 2026)
 
 `dersler/*/index.html` ve `literatur/*/index.html` sunumlarında giriş kapısının üçüncü onay kutusu (`dk3`: izinsiz kullanılamaz) ve her slayttaki "Prof. Dr. Savaş Öztürk tarafından hazırlanmıştır" ibaresi (`i.soimza`; yalnız bu cümle, kullanıcı isteği) `araclar/imza_ekle.py` ile eklenir. Atlaslarda (`dahiliye-ilac-atlasi/`, `nefroloji-yeni-ilaclar/`) aynı araç yalnız giriş kapısına üçüncü kutuyu (`yzc3`) ekler; sayfa içine ibare koymaz. Yeni ya da yeniden üretilmiş bir sunum ya da atlas depoya kopyalandıktan sonra, commit'ten önce (tekrar çalıştırmak güvenlidir):
