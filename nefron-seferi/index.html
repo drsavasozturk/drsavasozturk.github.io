@@ -2125,15 +2125,15 @@ function hemoHesap(S){ const {Ra,Re,Rv,Pv,Pbs,onk,RBF0,Kf,hct}=HM; let a=S.a,oto
 const HDUR={
  normal:{ad:'Normal',map:100,a:1,e:1,kf:1,oto:1,anj:.25,pg:.15,tgf:.2,not:'Dinlenim durumu. Otoregülasyon açıkken ortalama arter basıncı 80–180 mmHg arasında değişse de akım ve GFH sabit kalır.'},
  hipo:{ad:'Hipovolemi',map:75,a:1.5,e:1.9,kf:1,oto:1,md:.8,ren:.5,anj:1,pg:1,tgf:.1,not:'Kanama, kusma ya da ishal. Sempatik uyarı ve anjiyotensin II efferentte vazokonstriksiyon yapar, prostaglandin afferenti açık tutar: kan akımı çok, GFH az düşer, filtrasyon fraksiyonu yükselir.'},
- rad:{ad:'Renal arter stenozu',map:70,a:1,e:2,kf:1,oto:1,ren:.8,anj:1,pg:.9,tgf:.1,not:'Darlığın ötesinde basınç düşük. GFHnı ayakta tutan şey efferent kasılmasıdır; renin–anjiyotensin blokajı bu desteği keser.'},
+ rad:{ad:'Renal arter stenozu',map:70,a:1,e:2,kf:1,oto:1,ren:.8,anj:1,pg:.9,tgf:.1,not:'Darlığın ötesinde basınç düşük. GFH’yi ayakta tutan şey efferent kasılmasıdır; renin–anjiyotensin blokajı bu desteği keser.'},
  diyabet:{ad:'Diyabetik hiperfiltrasyon',map:100,a:.8,e:1.05,kf:1,oto:.75,md:.62,anj:.4,pg:.3,tgf:1,not:'Proksimalde sodyum glukozla birlikte fazla emilir, makula densaya az NaCl gelir. Tübüloglomerüler geri bildirim susar, afferentte vazodilatasyon olur: glomerül içi basınç ve GFH yükselir.'},
- gebe:{ad:'Gebelik',map:95,a:.56,e:.56,kf:1.2,oto:.75,anj:.15,pg:.4,tgf:.3,ren:1.35,not:'Relaksin ve nitrik oksit iki arteriyolde birden vazodilatasyon yapar: akım ve GFH artar, filtrasyon fraksiyonu düşer. Vazodilatasyona rağmen renin–anjiyotensin–aldosteron sistemi gebelikte BASKILI DEĞİL, aktiftir: renin, anjiyotensinojen, anjiyotensin II ve aldosteron yükselir; damar yatağı anjiyotensin IInin basınç etkisine dirençli hâle geldiği için kan basıncı yine de düşer. Gebede 0,9 mg/dL kreatinin yüksek sayılır.'},
+ gebe:{ad:'Gebelik',map:95,a:.56,e:.56,kf:1.2,oto:.75,anj:.15,pg:.4,tgf:.3,ren:1.35,not:'Relaksin ve nitrik oksit iki arteriyolde birden vazodilatasyon yapar: akım ve GFH artar, filtrasyon fraksiyonu düşer. Vazodilatasyona rağmen renin–anjiyotensin–aldosteron sistemi gebelikte BASKILI DEĞİL, aktiftir: renin, anjiyotensinojen, anjiyotensin II ve aldosteron yükselir; damar yatağı anjiyotensin II’nin basınç etkisine dirençli hâle geldiği için kan basıncı yine de düşer. Gebede 0,9 mg/dL kreatinin yüksek sayılır.'},
  yasli:{ad:'İleri yaş böbreği',map:105,a:1.25,e:1.1,kf:.78,oto:.8,anj:.4,pg:.6,tgf:.3,not:'Nefron sayısı ve yüzey azalmış, damarlar sert. GFH düşük ve otoregülasyon dar: hem hipotansiyona hem hipertansiyona duyarlı.'}};
 
 const HIL={
  nsai:{ad:'NSAİİ',a:T=>1+.12*T.pg,kilit:1,not:'Prostaglandin sentezini inhibe eder: afferent vazodilatasyon olamaz. Hacim azalmışsa GFH çöker.'},
  ras:{ad:'ACE inhibitörü / ARB',e:T=>1-.55*T.anj,ren:.6,not:'Anjiyotensin II’nin efferent vazokonstriksiyonunu ortadan kaldırır: glomerül içi basınç ve GFH düşer, kreatinin %30’a kadar yükselebilir. Bu düşüş genelde koruyucudur, %30’u aşarsa durdurulur.'},
- sglt2:{ad:'SGLT2 inhibitörü',a:T=>1+.22*T.tgf,mdx:1.6,not:'Makula densaya daha çok NaCl ulaşır, tübüloglomerüler geri bildirim afferentte vazokonstriksiyon yapar: ilk haftalarda GFHnda düşüş, uzun dönemde koruma.'},
+ sglt2:{ad:'SGLT2 inhibitörü',a:T=>1+.22*T.tgf,mdx:1.6,not:'Makula densaya daha çok NaCl ulaşır, tübüloglomerüler geri bildirim afferentte vazokonstriksiyon yapar: ilk haftalarda GFH’de düşüş, uzun dönemde koruma.'},
  cni:{ad:'Kalsinörin inhibitörü',a:1.2,kilit:1,not:'Siklosporin ve takrolimus afferentte vazokonstriksiyon yapar. Doza bağlı, geri dönüşlü; sürerse çizgisel fibroz bırakır.'},
  kkb:{ad:'Dihidropiridin KKB',a:.9,not:'Amlodipin afferentte vazodilatasyon yapar: glomerül içi basınç yükselir. Proteinürik hastada renin–anjiyotensin blokajı olmadan tek başına verilmez.'},
  beta:{ad:'Beta blokeri',ren:-.95,not:'Granüler hücredeki beta-1 stimülasyonunu bloke eder: renin sekresyonu azalır.'},
@@ -2143,7 +2143,7 @@ const HSEN=[
  {ad:'Üçlü darbe',d:'hipo',i:['nsai','ras'],not:'Hipovolemi, NSAİİ ve renin–anjiyotensin blokajı bir arada: afferent açılamaz, efferent gevşer, süzme durur. Yatan hastada en sık önlenebilir akut böbrek hasarı nedenlerinden biridir.'},
  {ad:'Darlıkta ACE inhibitörü',d:'rad',i:['ras'],not:'Tek böbrekte ya da iki yanlı darlıkta efferent desteği kalkınca GFH düşer. İlacı başladıktan 1–2 hafta sonra kreatinin ve potasyum bakılır.'},
  {ad:'SGLT2 inhibitörünün ilk düşüşü',d:'diyabet',i:['sglt2'],not:'Hiperfiltrasyon geriler: glomerül içi basınç ve GFH düşer. Bu düşüş beklenen ve koruyucu olandır, ilaç kesilmez.'},
- {ad:'Prerenal azotemi',d:'hipo',i:[],not:'Kan akımı GFHndan çok düşer: filtrasyon fraksiyonu yükselir, proksimalde emilim artar, idrar sodyumu ve fraksiyone sodyum atılımı düşer.'},
+ {ad:'Prerenal azotemi',d:'hipo',i:[],not:'Kan akımı GFH’den çok düşer: filtrasyon fraksiyonu yükselir, proksimalde emilim artar, idrar sodyumu ve fraksiyone sodyum atılımı düşer.'},
  {ad:'Kalsinörin inhibitörü',d:'normal',i:['cni'],not:'Nakil hastasında kreatinin yükselince ayırıcı tanı: ilaç düzeyi mi, rejeksiyon mu? Afferent kasılması doza bağlıdır ve düzey düşünce geri döner.'}];
 
 /* Hücre panelindeki satırlara tıklanınca konsolu da kuran eşleştirme */
@@ -2497,6 +2497,70 @@ function hastaAdim(dt) {
 
 </script>
 <script>
+/* ================= SESLİ ANLATIM: tıbbi okunuş ve stüdyo kaydı =================
+   sesYaz : ekrandaki yazıyı konuşma diline çevirir (kısaltma, iyon, birim, simge)
+   sesBol : metni cümlelere böler; her cümlenin kaydı kendi anahtarıyla aranır
+   SKAYIT : kayıt paketleri. Kayıt yoksa tarayıcının sesi kullanılır */
+const SOZ_KISA = {
+  GFH:'glomerüler filtrasyon hızı', GFR:'glomerüler filtrasyon hızı', KBH:'kronik böbrek hastalığı', ABH:'akut böbrek hasarı', RTA:'renal tübüler asidoz', GN:'glomerülonefrit',
+  'NSAİİ':'nonsteroid antiinflamatuvar ilaç', ARB:'anjiyotensin reseptör blokeri', RAS:'renin anjiyotensin sistemi', FSGS:'fokal segmental glomerüloskleroz', MPGN:'membranoproliferatif glomerülonefrit',
+  PTH:'paratiroid hormon', ADH:'antidiüretik hormon', EKG:'elektrokardiyogram', VEGF:'vasküler endotelyal büyüme faktörü', EGF:'epidermal büyüme faktörü', FGF23:'fibroblast büyüme faktörü 23',
+  ANP:'atriyal natriüretik peptit', ATN:'akut tübüler nekroz', TMA:'trombotik mikroanjiyopati', GBM:'glomerüler bazal membran', DDD:'dens depozit hastalığı', IgAN:'IgA nefropatisi', 'SLE':'sistemik lupus eritematozus',
+  ACE:'anjiyotensin dönüştürücü enzim', FENa:'fraksiyone sodyum atılımı', 'FEüre':'fraksiyone üre atılımı', FEMg:'fraksiyone magnezyum atılımı', AG:'anyon açığı', SIADH:'uygunsuz antidiüretik hormon sendromu', KKB:'kalsiyum kanal blokeri', KA:'karbonik anhidraz', NaCl:'sodyum klorür', RPGN:'hızlı ilerleyen glomerülonefrit'
+};
+/* Harf harf değil, sözcük gibi okunanlar */
+const SOZ_SOZCUK = { ANCA:'anka', HIV:'hiv', KDIGO:'kadigo', ROMK:'romk', ENaC:'enak', NEPH:'nef', URAT:'urat', GLUT:'glut', WNK:'vink', CUL:'kul', PHEX:'feks', EAST:'ist', SeSAME:'sesami', Kir:'kir', AQP:'akuaporin ', MATE:'meyt', RhCG:'er ha ce ge', NBCe:'en be ce e', NaPi:'na pi', Cl:'klor', ClC:'ce le ce', DNAJB:'de ne a je be', ApoE:'apo e', PLA:'pe le a', sFlt:'es flit', cAMP:'siklik a me pe', BASKILI:'baskılı', 'DEĞİL':'değil', LDL:'le de le', HDL:'ha de le', IgG:'immünglobulin ge', IgA:'immünglobulin a', IgM:'immünglobulin em' };
+const HARF = { A:'a',B:'be',C:'ce','Ç':'çe',D:'de',E:'e',F:'fe',G:'ge',H:'ha',I:'ı','İ':'i',J:'je',K:'ka',L:'le',M:'em',N:'en',O:'o','Ö':'ö',P:'pe',Q:'kü',R:'re',S:'se','Ş':'şe',T:'te',U:'u','Ü':'ü',V:'ve',W:'dabılyu',X:'iks',Y:'ye',Z:'ze' };
+const ROMA = { I:1, II:2, III:3, IV:4, V:5, VI:6 };
+const _harfle = s => [...s].map(c => HARF[c] || c).join(' ');
+/* Tamlamaya ek: "glomerüler filtrasyon hızı" + ’de → "hızında" */
+function _ekle(b, ek) {
+  if (!ek) return b; if (/\d$/.test(b)) return b + '’' + ek; const s = b.match(/[aeıioöuü](?=[^aeıioöuü]*$)/)?.[0] || 'e', kal = 'aıou'.includes(s), yuv = 'oöuü'.includes(s), dar = kal ? (yuv ? 'u' : 'ı') : (yuv ? 'ü' : 'i'), gen = kal ? 'a' : 'e', iye = /(hızı|hastalığı|hasarı|faktörü|sistemi|atılımı|açığı|blokeri|nefropatisi|sendromu)$/.test(b), un = /[aeıioöuü]$/.test(b);
+  const h = ek.toLocaleLowerCase('tr'); let t;
+  if (/^[nyn]?[iıuü]n$/.test(h)) t = (un ? 'n' : '') + dar + 'n'; else if (/^y?[iıuü]$/.test(h) || /^n[iıuü]$/.test(h)) t = (iye ? 'n' : un ? 'y' : '') + dar; else if (/^[ny]?[ea]$/.test(h)) t = (iye ? 'n' : un ? 'y' : '') + gen;
+  else if (/^n?[dt][ea]n$/.test(h)) t = (iye ? 'n' : '') + (/[fstkçşhp]$/.test(b) ? 't' : 'd') + gen + 'n'; else if (/^n?[dt][ea]$/.test(h)) t = (iye ? 'n' : '') + (/[fstkçşhp]$/.test(b) ? 't' : 'd') + gen; else if (/^[dt][ea]ki$/.test(h)) t = (iye ? 'n' : '') + 'd' + gen + 'ki'; else if (/^[dt][iıuü]r$/.test(h)) t = 'd' + dar + 'r'; else t = h;
+  return b + t }
+const SOZ_KURAL = [
+  [/\s+/g, ' '], [/’|‘|´/g, '’'], [/[“”"«»]/g, ''],
+  [/Na⁺\/K⁺-ATPaz/g, 'sodyum potasyum a te paz'], [/H⁺\/K⁺-ATPaz/g, 'hidrojen potasyum a te paz'], [/H⁺-ATPaz/g, 'hidrojen a te paz'], [/Ca²?⁺?-ATPaz/g, 'kalsiyum a te paz'], [/ATPaz/g, 'a te paz'],
+  [/ClC-K([ab])/g, (m, h) => 'ce le ce ka ' + (h === 'a' ? 'a' : 'be')], [/sFlt-?1/g, 'es flit 1'], [/NaPi-?II([abc])/g, (m, h) => 'na pi 2 ' + _harfle(h.toUpperCase())], [/pH(?![\p{L}])/gu, 'pe ha'], [/Kf(?![\p{L}])/gu, 'ka ef'], [/sistatin C/gi, 'sistatin ce'], [/([A-Z]\d)\/(\d)/g, '$1 ve $2'], [/(\d):(\d)/g, '$1’e $2'],
+  [/HCO₃⁻?/g, 'bikarbonat'], [/pCO₂/g, 'karbondioksit basıncı'], [/CO₂/g, 'karbondioksit'], [/NH₄⁺/g, 'amonyum'], [/NH₃/g, 'amonyak'], [/Na⁺/g, 'sodyum'], [/K⁺/g, 'potasyum'], [/H⁺/g, 'hidrojen'], [/Cl⁻/g, 'klorür'], [/Ca²⁺/g, 'kalsiyum'], [/Mg²⁺/g, 'magnezyum'], [/OA⁻/g, 'organik anyon'], [/H₂O/g, 'su'],
+  [/mL\/dk\/1,73 ?m²/g, 'mililitre bölü dakika bölü 1,73 metrekare'], [/mL\/dk/g, 'mililitre bölü dakika'], [/mOsm\/kg/g, 'miliosmol bölü kilogram'], [/mmol\/L/g, 'milimol bölü litre'], [/mEq\/L/g, 'miliekivalan bölü litre'], [/pmol\/L/g, 'pikomol bölü litre'], [/mg\/dL/g, 'miligram bölü desilitre'], [/g\/dL/g, 'gram bölü desilitre'], [/mg\/gün/g, 'miligram bölü gün'], [/g\/gün/g, 'gram bölü gün'], [/mg\/g\b/g, 'miligram bölü gram'], [/L\/gün/g, 'litre bölü gün'], [/mmHg/g, 'milimetre cıva'], [/(\d) ?nm\b/g, '$1 nanometre'], [/m²/g, 'metrekare'],
+  [/<\s?%\s?([\d,–]+)/g, 'yüzde $1 altı'], [/>\s?%\s?([\d,–]+)/g, 'yüzde $1 üstü'], [/\s*×\s*/g, ' çarpı '],
+  [/%\s?(\d)/g, 'yüzde $1'], [/(^|[\s(])[−-](\d)/g, '$1eksi $2'], [/±\s?/g, 'artı eksi '], [/(^|\s)\+(\d)/g, '$1artı $2'], [/≥\s?([\d.,]+)/g, 'en az $1'], [/≤\s?([\d.,]+)/g, 'en çok $1'], [/<\s?([\d.,]*\d)/g, '$1 altı'], [/>\s?([\d.,]*\d)/g, '$1 üstü'],
+  [/\s*→\s*/g, ', sonra '], [/\s=\s/g, ' eşittir '], [/\s\+\s/g, ' artı '], [/\s−\s/g, ' eksi '], [/\s–\s/g, ', '], [/(\d)–(\d)/g, '$1 ile $2'], [/(\p{L})[–-](?=\p{L})/gu, '$1 '], [/(\p{L})-(?=\d)/gu, '$1 '], [/(\d)([ab])(?![\p{L}\d])/gu, (m, d, h) => d + ' ' + (h === 'a' ? 'a' : 'be')], [/\s\/\s/g, ', '],
+  [/α(?=\d)/g, ' alfa '], [/β(?=\d)/g, ' beta '], [/α-?/g, 'alfa '], [/β-?/g, 'beta '], [/γ/g, 'gama'], [/δ/g, 'delta'],
+  [/\bör\.\s/g, 'örneğin '], [/\bvb\./g, 've benzeri'], [/(\d)\.(\d)(?!\d{2})/g, '$1 nokta $2'], [/·/g, ','],
+];
+function sesYaz(t) {
+  let s = String(t || ''); for (const [a, b] of SOZ_KURAL) s = s.replace(a, b);
+  s = s.replace(/(^|[^\p{L}\p{N}])([\p{Lu}][\p{L}]*?)([0-9][0-9A-Za-z]*)?(?:’(\p{Ll}+))?(?=$|[^\p{L}\p{N}’])/gu, (m, on, k, no, ek) => {
+    if (!no && ROMA[k] && (k.length > 1 || /(sınıf|tip|evre|anjiyotensin|faz)\s*$/i.test(s.slice(0, 0) + on) )) return on + ROMA[k] + (ek ? '’' + ek : '');
+    if (SOZ_KISA[k + (no || '')]) return on + _ekle(SOZ_KISA[k + (no || '')], ek);
+    const sz = SOZ_SOZCUK[k] || (/^\p{Lu}{2,}$/u.test(k) || (no && /^\p{Lu}$/u.test(k)) ? _harfle(k) : null); if (!sz) return m;
+    const n = no ? ' ' + no.match(/\d+|[A-Za-z]+/g).map(x => /\d/.test(x) ? x : _harfle(x.toUpperCase())).join(' ') : '';
+    return on + sz + n + (ek ? '’' + ek : '') });
+  s = s.replace(/(sınıf|tip|evre|anjiyotensin|faz) (IV|III|II|VI|I|V)(?![\p{L}])/gu, (m, a, r) => a + ' ' + ROMA[r]);
+  return s.replace(/[()\[\]]/g, ', ').replace(/⁺|⁻|²|₂|₃/g, '').replace(/\s+([,.;:?!])/g, '$1').replace(/,\s*(?=[,.;:?!])/g, '').replace(/^[,\s]+/, '').replace(/\s{2,}/g, ' ').trim() }
+
+const sesBol = t => String(t || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[\p{Lu}\d“"α-ω])/u).map(x => x.trim()).filter(x => x && !/^[.,;:!?]+$/.test(x));
+function sesAnahtar(s) { let a = 0xdeadbeef, b = 0x41c6ce57; s = s.toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677) } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36) }
+
+/* Stüdyo kayıtları: SKAYIT.dizin = { anahtar: [paket, baş, uzunluk] }; paketler ilk gerektiğinde iner */
+const SKAYIT = { dizin:null, yol:'ses/', paket:{}, a:null, url:null, sira:0, ac:1 };
+const sesKayitli = p => SKAYIT.dizin && SKAYIT.ac && p.length && p.every(x => SKAYIT.dizin[sesAnahtar(sesYaz(x))]);
+const sesPaket = n => SKAYIT.paket[n] || (SKAYIT.paket[n] = fetch(SKAYIT.yol + n + '.bin').then(r => { if (!r.ok) throw r.status; return r.arrayBuffer() }).catch(e => { delete SKAYIT.paket[n]; throw e }));
+function sesKayitSus() { SKAYIT.sira++; if (SKAYIT.a) { SKAYIT.a.pause(); SKAYIT.a.onended = null } }
+async function sesCal(parca, hiz, yedek) {
+  sesKayitSus(); const no = SKAYIT.sira, D = parca.map(x => SKAYIT.dizin[sesAnahtar(sesYaz(x))]); let i = 0;
+  try { D.forEach(d => sesPaket(d[0]).catch(() => 0)); const A = SKAYIT.a || (SKAYIT.a = new Audio());
+    for (; i < D.length; i++) { const [n, b, u] = D[i], v = await sesPaket(n); if (no !== SKAYIT.sira) return;
+      if (SKAYIT.url) URL.revokeObjectURL(SKAYIT.url); A.src = SKAYIT.url = URL.createObjectURL(new Blob([v.slice(b, b + u)], { type:'audio/mpeg' })); A.playbackRate = hiz;
+      await new Promise((ok, ol) => { A.onended = ok; A.onerror = ol; A.play().catch(ol) }); if (no !== SKAYIT.sira) return }
+  } catch (e) { if (no === SKAYIT.sira) yedek(parca.slice(i).join(' ')) } }
+
+</script>
+<script>
 /* OYUN: sürüş, istasyonlar, sorular, ilaçlar, vakalar, harita, ekran */
 const $=s=>document.querySelector(s), gorun=(e,b)=>e.classList.toggle('gizli',!b);
 const cv=$('#sahne'), panel=$('#panel');
@@ -2544,9 +2608,11 @@ function sesSec(){ if(!konusVar())return; try{ KON.l=speechSynthesis.getVoices()
 const SESDENE='Glomerül içi basınç altmış milimetre cıva. Afferent arteriyol genişlerse filtrasyon hızı artar.';
 function sesKaydet(){ try{localStorage.setItem('nefron-seferi-sesad',KON.ad);localStorage.setItem('nefron-seferi-seshiz',KON.hiz)}catch(e){} }
 if(konusVar()){sesSec();try{speechSynthesis.addEventListener('voiceschanged',sesSec)}catch(e){}}
-function oku(t){ if(!KON.ac||!konusVar()||!t)return; try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\s+/g,' ').trim().slice(0,520));if(KON.ses)u.voice=KON.ses;u.lang='tr-TR';u.rate=KON.hiz;speechSynthesis.speak(u)}catch(e){} }
+const sesKes=t=>{let s='';for(const c of sesBol(t)){if(s&&(s+c).length>640)break;s+=(s?' ':'')+c}return s};
+function okuTarayici(t){ if(!konusVar())return; try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sesKes(sesYaz(t)));if(KON.ses)u.voice=KON.ses;u.lang='tr-TR';u.rate=KON.hiz;speechSynthesis.speak(u)}catch(e){} }
+function oku(t){ if(!KON.ac||!t)return; const p=sesBol(t); if(sesKayitli(p)){try{konusVar()&&speechSynthesis.cancel()}catch(e){}sesCal(p,KON.hiz/1.05,okuTarayici)}else{sesKayitSus();okuTarayici(t)} }
 function okuGec(t,ms=450){ clearTimeout(KON.z);KON.z=setTimeout(()=>oku(t),ms) }
-function sus(){ clearTimeout(KON.z);try{if(konusVar())speechSynthesis.cancel()}catch(e){} }
+function sus(){ clearTimeout(KON.z);sesKayitSus();try{if(konusVar())speechSynthesis.cancel()}catch(e){} }
 function sesDug(){ const b=document.getElementById('sesdug'); if(!b)return; const v=konusVar(); b.setAttribute('aria-pressed',v&&KON.ac?'true':'false'); b.title=v?'Sesli anlatım (V)':'Bu tarayıcıda konuşma sesi yok'; const s=b.querySelector('span'); if(s)s.textContent=!v?'Ses yok':KON.ac?'Ses açık':'Ses kapalı' }
 function konusDegis(){ KON.ac=KON.ac?0:1;try{localStorage.setItem('nefron-seferi-konus',KON.ac)}catch(e){}sesDug();
   if(!KON.ac)sus();else oku('Sesli anlatım açık.'); haber(KON.ac?'Sesli anlatım açık':'Sesli anlatım kapalı',konusVar()?'V tuşuyla değiştirilir.':'Bu tarayıcıda konuşma sesi yok.',3) }
