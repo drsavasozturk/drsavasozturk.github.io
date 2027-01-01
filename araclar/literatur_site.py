@@ -13,7 +13,9 @@ K = open(sys.argv[1], encoding='utf-8').read()
 E = open(sys.argv[2], encoding='utf-8').read()
 
 AY, KL = sys.argv[4], sys.argv[5]
-ACIK = (f'{AY}’da PubMed’e giren 90 makale (nefroloji, dahiliye, hipertansiyon; sıvı-elektrolit ve asit-baz): '
+MAKALE = len([x for x in re.findall(r'<section\b.*?</section>', K, re.S) if 'class="ttl' in x and 'slide ctx' not in x])
+SLAYT = len(re.findall(r'<section\b[^>]*\bclass="slide[ "]', K))
+ACIK = (f'{AY}’da PubMed’e giren {MAKALE} makale (nefroloji, dahiliye, hipertansiyon; sıvı-elektrolit ve asit-baz): '
         'ne yapıldı, ne bulundu, klinik pratiğe etkisi ne. Öne çıkan makaleler için destekleyen ve desteklemeyen literatür; '
         'her makale literatüre katkı ve klinik etki açısından puanlandı. Yalnız özetlere dayanır, tam metin okunmadı.')
 
@@ -49,7 +51,7 @@ assert ' download' not in govde
 for y in ('localStorage', 'sessionStorage', 'indexedDB', 'document.cookie'):
     assert y not in h, y
 n = len(re.findall(r'<section\b[^>]*\bclass="slide[ "]', h))
-assert n == 174 and h.count(imza_ekle.IMZA) == n and h.count('id="dk3"') == 1
+assert n == SLAYT and h.count(imza_ekle.IMZA) == n and h.count('id="dk3"') == 1
 assert h.count('id="dkapi"') == 1
 open(sys.argv[3], 'w', encoding='utf-8').write(h)
-print('slayt', n, 'bayt', len(h.encode()))
+print('makale', MAKALE, 'slayt', n, 'bayt', len(h.encode()))

@@ -81,4 +81,4 @@ Yeni ay destesi önce içerik denetiminden geçer (iç süreç dili, ticari ad, 
 python3 -I araclar/literatur_site.py <deste.html> literatur/2026-10/index.html literatur/YYYY-AA/index.html "Ay YYYY" YYYY-AA
 ```
 
-"Türkiye'de erişim" kutularında yalnız doğrulanmış bilgi: ruhsat durumu Dahiliye İlaç Atlası'ndaki TİTCK listesinden (tarihiyle), ödeme koşulu güncel SUT metninden (madde numarasıyla). Kasım 2026 düzeltmeleri `araclar/literatur_kasim2026_duzelt.py` içinde (örnek olarak).
+"Türkiye'de erişim" kutularında yalnız doğrulanmış bilgi: ruhsat durumu Dahiliye İlaç Atlası'ndaki TİTCK listesinden (tarihiyle), ödeme koşulu güncel SUT metninden (madde numarasıyla). Kasım 2026 düzeltmeleri `araclar/literatur_kasim2026_duzelt.py` içinde (örnek olarak). Aralık 2026 düzeltmeleri: `araclar/literatur_aralik2026_duzelt.py`.
