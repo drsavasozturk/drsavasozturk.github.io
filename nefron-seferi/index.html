@@ -100,7 +100,7 @@ kbd{font:600 13px/1 Saira,sans-serif;display:inline-grid;place-items:center;min-
   <div id="gorev" class="gizli"></div>
   <div id="menu"><div id="puan"></div><button data-m="harita"><kbd>M</kbd>Harita</button><button data-m="ilac"><kbd>I</kbd>İlaçlar</button><button data-m="vaka"><kbd>G</kbd>Vakalar</button><button data-m="defter"><kbd>L</kbd>Defter</button><button data-m="patoloji"><kbd>P</kbd>Patoloji</button><button data-m="jga"><kbd>J</kbd>JGA</button><button data-m="hasta"><kbd>H</kbd>Hasta</button><button data-m="ses" id="sesdug" aria-pressed="true"><kbd>V</kbd><span>Ses açık</span></button><button data-m="yardim"><kbd>K</kbd>Tuşlar</button></div>
   <canvas id="mini" width="392" height="432" aria-label="Nefron haritası"></canvas>
-  <div id="sivi"><h3>Tübül sıvısı</h3><small>Süzülen yükün kalan yüzdesi, yaklaşık</small><div id="cubuk"></div><dl><div><dt>Na⁺</dt><dd id="d-na"></dd></div><div><dt>K⁺</dt><dd id="d-k"></dd></div><div><dt>Üre</dt><dd id="d-ure"></dd></div><div><dt>pH</dt><dd id="d-ph"></dd></div><div><dt>mOsm</dt><dd id="d-osm"></dd></div></dl><div id="ilacbant"></div></div>
+  <div id="sivi"><h3>Tübül sıvısı</h3><small>Süzülen yükün kalan yüzdesi · sağlıklı erişkin, yaklaşık değerler</small><div id="cubuk"></div><dl><div><dt>Na⁺</dt><dd id="d-na"></dd></div><div><dt>K⁺</dt><dd id="d-k"></dd></div><div><dt>Üre</dt><dd id="d-ure"></dd></div><div><dt>pH</dt><dd id="d-ph"></dd></div><div><dt>mOsm</dt><dd id="d-osm"></dd></div></dl><div id="ilacbant"></div></div>
   <div id="ok" class="gizli"><svg viewBox="0 0 46 46"><path d="M23 4 40 38 23 30 6 38Z" fill="#ffd23f" stroke="#3a1022" stroke-width="2.5" stroke-linejoin="round"/></svg><span></span></div>
   <div id="altyazi"></div><button id="istem" class="gizli"></button><div id="haber" aria-live="polite"></div>
   <div id="dok"><div class="kol"><i></i></div><button class="yuk" aria-label="Yüksel">▲</button><button class="asa" aria-label="Alçal">▼</button><button class="hiz">Hız</button></div>
@@ -139,7 +139,31 @@ kbd{font:600 13px/1 Saira,sans-serif;display:inline-grid;place-items:center;min-
 #imza{position:fixed;left:18px;bottom:6px;font-size:11.5px;letter-spacing:.3px;color:#ffeede;opacity:.55;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none;z-index:3}
 @media(max-width:900px){#imza{font-size:10.5px;left:12px;bottom:4px}}
 @media(max-height:480px){#imza{font-size:10px;left:10px;bottom:2px}}
-#jgos{position:fixed;left:14px;top:14px;z-index:6;display:none;width:min(300px,62vw);background:rgba(32,8,18,.78);border-radius:12px;padding:10px 13px 11px;backdrop-filter:blur(6px);pointer-events:none}#jgos div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}#jgos div+div{margin-top:9px}#jgos span{font-size:13px;color:#ffd9c8}#jgos b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}#jgos em{font-style:normal;display:inline-block;width:1em}#jgos i{grid-column:1/3;position:relative;height:7px;border-radius:4px;background:rgba(255,243,236,.16)}#jgos u{position:absolute;left:0;top:0;bottom:0;border-radius:4px;transition:width .5s}#jgos s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff6ef;border-radius:1px}
+#jgos{position:fixed;left:14px;top:58px;z-index:6;display:none;width:min(300px,62vw);background:rgba(32,8,18,.78);border-radius:12px;padding:10px 13px 11px;backdrop-filter:blur(6px);pointer-events:none}#jgos div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}#jgos div+div{margin-top:9px}#jgos span{font-size:13px;color:#ffd9c8}
+#jgos section{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.16)}
+#jgos p{display:flex;justify-content:space-between;gap:10px;margin:3px 0;align-items:baseline}
+#jgos p b{font-size:13.5px}
+#jgos small{display:block;margin-top:7px;font-size:12.5px;line-height:1.35;color:#ffe9c9}
+.hoto{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ic);border-radius:14px;padding:10px 12px;margin-top:12px}
+.hoto span{display:flex;flex-direction:column;gap:2px}
+.hoto small{color:var(--sol);font-size:13px;line-height:1.3}
+.hb{margin:14px 0 0;font-size:15px;color:var(--sol);font-weight:600}
+ol.kesl{margin:10px 0 2px;padding-left:24px}
+#panel ol.kesl li{color:var(--yazi);font-size:15px;margin:3px 0}
+#yerim{position:fixed;left:14px;top:12px;z-index:6;background:rgba(32,8,18,.82);color:#fff3ec;border-radius:999px;padding:7px 18px;font-size:16px;font-weight:700;white-space:nowrap;pointer-events:none;backdrop-filter:blur(6px)}
+#zincir{position:fixed;left:14px;top:54px;z-index:6;width:min(600px,calc(100vw - min(420px,44vw) - 56px));background:rgba(32,8,18,.86);border-radius:14px;padding:9px 14px 10px;backdrop-filter:blur(6px);pointer-events:none;font-size:15px;line-height:1.36}
+#zincir b{display:block;font-size:14px;color:var(--sari);margin-bottom:2px}
+#zincir b em{font-style:normal;color:#ffe9c9;font-weight:600;margin-left:6px}
+#zincir p{margin:0}
+#zincir p.sim{color:#fff;font-weight:600}
+#zincir p.sn{margin-top:4px;font-size:13.5px;color:#ffe9c9}
+#zincir i{font-style:normal;font-weight:700;color:var(--tur);margin-right:6px}
+#yerim[hidden],#zincir[hidden]{display:none}
+@media (max-width:820px),(max-height:520px){#zincir{display:none!important}#yerim{font-size:13px;padding:5px 12px;top:8px;left:8px}#jgos{top:44px!important}}
+.acik{font-size:14px;color:var(--sol);margin:2px 0 6px}
+.goster ol.zn{margin:6px 0 4px;padding-left:20px}
+#panel .goster ol.zn li{margin:3px 0;color:#3a1a02}
+.goster .zs{margin:4px 0 0;font-size:14.5px}#jgos b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}#jgos em{font-style:normal;display:inline-block;width:1em}#jgos i{grid-column:1/3;position:relative;height:7px;border-radius:4px;background:rgba(255,243,236,.16)}#jgos u{position:absolute;left:0;top:0;bottom:0;border-radius:4px;transition:width .5s}#jgos s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff6ef;border-radius:1px}
 #hastab{left:22px;top:92px;display:none;background:rgba(32,8,18,.74);border-left:4px solid var(--hk,#e0603a);border-radius:9px;padding:6px 12px;max-width:min(52vw,440px);backdrop-filter:blur(6px)}
 #hastab b{display:block;color:var(--hk,#e0603a);font-size:15px;line-height:1.2}#hastab span{font-size:13px;color:#ffe0d3}
 @media(pointer:coarse) and (max-width:560px){#hastab{top:188px;left:12px;max-width:80vw;padding:4px 10px}#hastab b{font-size:13.5px}#hastab span{font-size:12px}}
@@ -154,6 +178,7 @@ body.kuc #panel>*{display:none}body.kuc #panel>h2,body.kuc #panel>#kapat,body.ku
 <div id="tubsoru" class="soru gizli"></div>
 <aside id="panel" class="gizli" aria-live="polite"></aside>
 
+<div id="yerim" hidden></div><div id="zincir" hidden></div>
 <script>(function(){var w=console.warn;console.warn=function(a){if(String(a).indexOf("build/three")<0)w.apply(console,arguments)};window.__uy=w})()</script>
 <script>
 0,
@@ -201,7 +226,7 @@ const SEG = [
 const PROFIL = {
   su:[100,60,45,34,17,17,17,14,5,0.5], na:[100,60,45,33,33,28,8,3.5,1.5,0.7], k:[100,70,50,35,40,35,10,10,14,12],
   hco3:[100,35,20,15,15,14,5,3,1,0], glu:[100,15,4,0,0,0,0,0,0,0],
-  ure:[100,70,52,48,112,108,100,96,92,45],              /* üre geri dönüşümü: medullada lümene girer, iç medüller toplayıcı kanalda UT-A1 ile geri alınır */
+  ure:[100,70,52,50,110,110,110,110,110,45],              /* üre geri dönüşümü: medullada lümene girer, iç medüller toplayıcı kanalda UT-A1 ile geri alınır */
   oa:[6,52,92,100,100,100,100,100,100,100],
   alb:[0,0,0,0,0,0,0,0,0,0],                           /* normalde süzülen albümin çok az; nefrotik sendromda dolar */           /* organik anyonlar (indoksil sülfat, p-krezil sülfat, hippurat): proteine bağlı, az süzülür, proksimalde OAT ile salgılanır */
   ph:[7.4,7.0,6.8,6.7,7.3,7.2,6.9,6.7,6.3,5.6], osm:[290,290,290,290,1200,700,150,120,290,1000]
@@ -273,7 +298,7 @@ const HUCRE = {
   {id:'URAT1',ad:'URAT1',tip:'esanjor',yan:'l',f:[['Urat',1],['OA',-1]],is:'Ürik asidi geri emer.',duz:'Hacim kaybı ve insülin artırır.',ilac:'Probenesid ve losartan ürikozüriktir.',hast:'SLC22A12: renal hipoürisemi, egzersizle ABH.',inci:'SIADH’de serum ürik asidi düşük, hacim kaybında yüksektir.'},
   {id:'ISK',ad:'Mitokondri ve iskemi',tip:'mito',yan:'i',f:[],is:'S3 dış medulladadır: oksijen az, enerji gereksinimi çok, anaerobik kapasite düşük.',duz:'',ilac:'Aminoglikozid, sisplatin, amfoterisin hasarı artırır.',hast:'Akut tübüler hasar: fırçamsı kenar kaybı, hücre dökülmesi, kahverengi granüler silendir.',inci:'Prerenal tabloda FENa < %1; tübül hasarında genellikle > %2. Kontrast, rabdomiyoliz, erken sepsis, akut glomerülonefrit ve hepatorenal sendromda da FENa < %1 olabilir. Diüretik alanda FEüre bakın.'},
   {id:'NKA',ad:'Na⁺/K⁺-ATPaz',tip:'pompa',yan:'k',f:[['Na',1],['K',-1]],is:'Salgı ve geri emilimin enerji kaynağı.',duz:'',ilac:'',hast:'İskemide yer değiştirip apikale kaçar; sodyum geri emilimi bozulur.',inci:''}]},
- iik:{ad:'İnce inen kol hücresi', seg:'IIK', kon:.45, mito:1, yassi:1, renk:'#f0b6c6', ozet:'Yassı, mitokondrisi az hücre. İş pasiftir.', p:[
+ iik:{ad:'İnce inen kol hücresi', seg:'IIK', kon:.45, mito:1, yassi:1, renk:'#f0b6c6', ozet:'Yassı, mitokondrisi az hücre. İş pasiftir: su medulla gradyanına çekilir. Gradyanı bozan her şey (orak hücre, papiller nekroz, hiperkalsemi, hipokalemi, loop diüretiği) ilk önce idrarı yoğunlaştırma yeteneğini bozar.', p:[
   {id:'AQP1',ad:'Akuaporin-1',tip:'kanal',yan:'l',f:[['Su',1]],is:'Su hipertonik medullaya çıkar; tübül sıvısı 1200 mOsm/kg’a kadar yoğunlaşır.',duz:'Vazopressinden bağımsızdır, hep açıktır.',ilac:'',hast:'AQP1 eksikliğinde idrar yeterince konsantre edilemez.',inci:'Karşı akım çoğaltıcısı: inen kol suyu, çıkan kol tuzu bırakır.'},
   {id:'AQP1b',ad:'Akuaporin-1 (bazolateral)',tip:'kanal',yan:'k',f:[['Su',1]],is:'Suyu interstisyuma verir. Vasa rekta gradyanı silmeden götürür.',duz:'',ilac:'',hast:'Orak hücreli hastalıkta vasa rekta hasarı ilk konsantrasyon yeteneğini bozar.',inci:'Gece idrara kalkma, tübülointerstisyel hastalığın ilk belirtisi olabilir.'},
   {id:'UTA2',ad:'UT-A2',tip:'kanal',yan:'l',f:[['Ure',-1]],is:'Üre interstisyumdan lümene döner: üre döngüsü.',duz:'',ilac:'',hast:'Çok düşük proteinli beslenmede üre azalır, konsantrasyon zayıflar.',inci:'İç medulla gradyanının yaklaşık yarısı üredir.'}]},
@@ -598,9 +623,9 @@ const HAST = {
   ISK:{az:[['Akut tübüler hasar','Sepsis, hipotansiyon, nefrotoksin: granüler silendir, yüksek FENa.'],['İlaca bağlı Fanconi sendromu','İfosfamid, tenofovir disoproksil.']],ilac:[['Aminoglikozid','sitotoksiktir'],['Sisplatin','tübüler toksisite ve hipomagnezemi yapar'],['Amfoterisin B','sitotoksiktir']]},
   NKA:NKA_ORTAK},
  iik:{
-  AQP1:{az:[['AQP1 eksikliği','Colton-null kan grubu: susuz kalınca idrar yeterince yoğunlaşmaz.']],ilac:[['Mannitol','kanalı doğrudan etkilemez; ozmotik olarak suyu lümende tutar']]},
-  AQP1b:{az:[['Orak hücre nefropatisi','Vasa rekta tıkanır; ilk bulgu yoğunlaştırma bozukluğudur.'],['Kronik tübülointerstisyel hastalık','Gece idrara kalkma, izostenüri.']],ilac:[]},
-  UTA2:{az:[['Protein yetersizliği','Üre azalır, medulla gradyanı zayıflar.']],ilac:[]}},
+  AQP1:{az:[['AQP1 eksikliği','Colton-null kan grubu: susuz kalınca idrar yeterince yoğunlaşmaz.'],['Hiperkalsemi ve hipokalemi','Medulla gradyanı zayıflar, su bu koldan yeterince çekilemez: poliüri ve noktüri.']],ilac:[['Mannitol','kanalı doğrudan etkilemez; ozmotik olarak suyu lümende tutar'],['Loop diüretiği','dolaylı: kalın çıkan kol tuz pompalayamayınca medulla gradyanı silinir, buradan su çekilemez']]},
+  AQP1b:{az:[['Orak hücre nefropatisi','Vasa rekta tıkanır; ilk bulgu yoğunlaştırma bozukluğudur.'],['Papiller nekroz','Analjezik nefropatisi, diyabet, orak hücre hastalığı, tıkanma: papilla iskemik kalır, kopar.'],['Kronik tübülointerstisyel hastalık','Gece idrara kalkma, izostenüri.']],ilac:[['NSAİİ','prostaglandine bağlı medulla kan akımını azaltır: papiller iskemi riski']]},
+  UTA2:{az:[['Protein yetersizliği','Üre azalır, medulla gradyanı zayıflar.'],['Ozmotik diürez ve su yükü','Hızlı akım medulladaki üreyi ve tuzu süpürür (yıkanma): gradyan günlerce düşük kalır.']],ilac:[]}},
  ick:{CLCKA:{az:[['Bartter tip 4b','CLCNKA ve CLCNKB birlikte defektif: ağır tuz kaybı ve sağırlık.']],ilac:[]},CLCKAb:{az:[['Bartter tip 4b','CLCNKA ve CLCNKB birlikte defektif: ağır tuz kaybı ve sağırlık.']],ilac:[]}},
  tal:{
   NKCC2:{az:[['Bartter tip 1','SLC12A1: polihidramnios, hipokalemik alkaloz, hiperkalsiüri, nefrokalsinoz.',1]],cok:[['Tuza duyarlı hipertansiyon','Üromodülin fazlalığı taşıyıcıyı artırır.']],ilac:[['Furosemid, torasemid, bumetanid','inhibe eder'],['NSAİİ','furosemidin etkisini köreltir'],['Vazopressin','artırır']]},
@@ -825,7 +850,7 @@ function pompaEkle(G, serp, tip, uz, nokta, p0, s0, s1) {
   const eks = (s, th) => { nokta(s, th, A); nokta(s, th + Math.PI, B); return A.distanceTo(B) };   // büyükse hücre sınırı (çukur)
   const orta = (s0 + s1) / 2, no = POMPA_SIRA[tip] = (POMPA_SIRA[tip] || 0) + 1, adli = L[(no - 1) % L.length];
   for (const [ad, rk, pay, yapi] of L) {
-    const g = protGet(yapi), adet = Math.max(1, Math.round(say * pay / top)); let en = 1e9; const yer = new V3(), S = [];
+    const g = protGet(yapi), adet = Math.max(1, Math.round(say * pay / top)); let en = 1e9; const yer = new V3(), yern = new V3(0, 1, 0), S = [];
     const im = serp(g.g, pompaMalz, adet, (p, n, sc, c, r, s, th) => {
       let iyi = -1, bs = s, bt = th;
       for (let k = 0; k < (yapi === 'klaudin' ? 40 : 9); k++) {
@@ -838,14 +863,18 @@ function pompaEkle(G, serp, tip, uz, nokta, p0, s0, s1) {
         for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI, ds = Math.cos(a) * 1.3, dt = Math.sin(a) * .11, v = eks(bs + ds, bt + dt) + eks(bs - ds, bt - dt);
           if (v > ey) { ey = v; nokta(bs + ds, bt + dt, A); nokta(bs - ds, bt - dt, B); E.copy(A).sub(B).applyQuaternion(ql); yaw = Math.atan2(-E.z, E.x) } } }
       p.addScaledVector(n, firca + (yapi === 'klaudin' ? .02 : .05));
-      if (Math.abs(bs - orta) < en) { en = Math.abs(bs - orta); yer.copy(p).addScaledVector(n, yapi === 'enac' ? 2.5 : 1.9) }
+      if (Math.abs(bs - orta) < en) { en = Math.abs(bs - orta); yer.copy(p); yern.copy(n) }
       sc.w = new THREE.Quaternion().setFromAxisAngle(yk, yaw);
     });
     const ek = (geo, m) => { const q = new THREE.InstancedMesh(geo, m, adet); q.instanceMatrix = im.instanceMatrix; q.frustumCulled = false; G.add(q); return q };
     ek(g.y, lipitMalz); const tk = ek(g.t, tikacMalz); tk.visible = false;
     const P = { im, a: ad, tip, rk, tk, s: S, G }; POMPA_IM.push(P); pompaBoya(P);
     if (typeof yazi === 'function' && ad === adli[0]) {
-      const e = yazi(ad === 'Klaudin-16' ? 'Klaudin-16 (sıkı bağlantı)' : ad, { b: 1.25, cer: rk }); e.position.copy(yer); e.material.depthTest = false; e.renderOrder = 7; G.add(e); }
+      /* Ad, kendi taşıyıcısının hemen üstünde durur ve ona ince bir sapla bağlıdır: araç ilerlerken ad duvarda kaymaz */
+      const h = yapi === 'enac' ? 1.75 : 1.3, e = yazi(ad === 'Klaudin-16' ? 'Klaudin-16 (sıkı bağlantı)' : ad, { b: 1.25, cer: rk }); e.position.copy(yer).addScaledVector(yern, h); e.material.depthTest = false; e.renderOrder = 7; G.add(e);
+      const sap = new THREE.Line(new THREE.BufferGeometry().setFromPoints([yer.clone().addScaledVector(yern, .25), yer.clone().addScaledVector(yern, h - .5)]), new THREE.LineBasicMaterial({ color: rk, transparent: true, opacity: .95, depthTest: false })); sap.renderOrder = 6; G.add(sap);
+      /* Segmentte ilk göründüğü yerde trafik lambası gibi yanıp söner */
+      if (no <= L.length && typeof isikDoku === 'function') { const hl = new THREE.Sprite(new THREE.SpriteMaterial({ map: isikDoku(), color: rk, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, opacity: .9 })); hl.scale.setScalar(6); hl.position.copy(yer).addScaledVector(yern, .45); hl.renderOrder = 5; G.add(hl); POMPA_ISARET.push(hl) } }
   }
 }
 
@@ -878,7 +907,10 @@ function emilimAt(p, c) {
   const a = EM.l[EM.i = (EM.i + 1) % EM.n];
   a.s.position.copy(p); a.s.material.color.set(c); a.s.material.opacity = .9; a.s.visible = true; a.t = 1;
 }
+const POMPA_ISARET = [];
+function pompaIsaretAdim() { if (!POMPA_ISARET.length) return; const ac = Math.floor(ZAMAN.value * 2.6) % 2; for (const h of POMPA_ISARET) { h.material.opacity = ac ? .95 : .1; h.scale.setScalar(ac ? 6.4 : 4.6) } }
 function emilimAdim(dt) {
+  pompaIsaretAdim();
   for (const a of EM.l) {
     if (a.t <= 0) continue;
     a.t -= dt * 2.3;
@@ -1241,6 +1273,7 @@ function istasyonKur(tur,id,ad,poz,ice,ust){ const G=new THREE.Group();G.positio
 
 /* ---------- İyonlar (tübül sıvısı) ---------- */
 const TUR=[['Su',95,'su'],['Na',70,'na'],['Cl',52,'na'],['HCO3',34,'hco3'],['Glu',26,'glu'],['K',30,'k'],['H',26,'h'],['Ure',34,'ure'],['OA',20,'oa'],['Alb',24,'alb']];
+function pelvisAdim(dt){ if(!DUNYA.pelvisAk||!DUNYA.pelvis.visible)return; for(const a of DUNYA.pelvisAk){ a.u+=dt*.045*a.h; if(a.u>1)a.u-=1; const y=mix(1,140,a.u),r=DUNYA.pelvisR(y)*a.k, f=a.a+a.u*1.5; a.s.position.set(Math.cos(f)*r,y,Math.sin(f)*r); a.s.material.opacity=Math.min(1,a.u*10)*Math.pow(1-a.u,1.3)*.95 } }
 function iyonKur(){ for(const [i,m,k] of TUR){ const M=KALITE?m:Math.round(m*.55),g=new THREE.BufferGeometry(),p=new Float32Array(M*3).fill(1e6);g.setAttribute('position',new THREE.BufferAttribute(p,3)); const x=new THREE.Points(g,new THREE.PointsMaterial({map:iyonDoku(i),size:i==='Su'?.72:.95,alphaTest:.4,transparent:true,sizeAttenuation:true}));x.frustumCulled=false;sahne.add(x);
     const r=rast(m*31+i.length); DUNYA.iyon[i]={x,M,k,p,l:Array.from({length:M},()=>({s:-1e5,u:0,a:0,h:3+r()*5,e:0,f:r()*6.3}))} }
   const T=260,tz=new THREE.BufferGeometry(),tp=new Float32Array(T*3);tz.setAttribute('position',new THREE.BufferAttribute(tp,3));const tm=new THREE.Points(tz,new THREE.PointsMaterial({map:isikDoku(),size:.5,color:'#ffd9c4',transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));tm.frustumCulled=false;sahne.add(tm);DUNYA.toz={x:tm,p:tp,T};
@@ -1307,7 +1340,17 @@ async function dunyaKur(ilerle){ const bek=()=>new Promise(r=>setTimeout(r,0)); 
   const kg=new THREE.OctahedronGeometry(.62,0),km=new THREE.MeshPhysicalMaterial({color:'#ffd23f',emissive:'#ff9d2e',emissiveIntensity:.7,roughness:.15,clearcoat:1}),r=rast(77),say={},top={};KART.forEach(k=>top[k[0]]=(top[k[0]]||0)+1);
   KART.forEach((k,i)=>{const n=say[k[0]]=(say[k[0]]||0)+1,s=segS(k[0],(n-.5)/top[k[0]]*.94+.05),a=r()*6.28;YOL.al(s,_o);const m=new THREE.Group();m.add(new THREE.Mesh(kg,km),parilti('#ffcf5a',2.6,.5));{const e=yazi('Bilgi kartı',{b:.8,cer:'#ffcf5a'});e.center.set(.5,-1.3);e.material.depthTest=false;e.renderOrder=11;m.add(e)}const R=yaricap(s)*.38;m.position.copy(_o.P).addScaledVector(_o.N,Math.cos(a)*R).addScaledVector(_o.B,Math.sin(a)*R);sahne.add(m);DUNYA.kart.push({i,s,G:m})});
   SORU.forEach((q,i)=>{if(q.t!=='sec')return;const m=new THREE.Group(),kb=new THREE.Mesh(new THREE.SphereGeometry(.95,24,18),canli(new THREE.MeshPhysicalMaterial({color:'#ff5fa2',roughness:.15,transparent:true,opacity:.46,clearcoat:1}),{rim:'#ffd3e6',guc:1.2})),y=yazi('?',{z:null,b:1.9,k:'800'}),e=yazi('Soru',{b:.9,cer:'#ff8ec4'});y.material.depthTest=false;y.renderOrder=11;e.material.depthTest=false;e.renderOrder=11;e.center.set(.5,-1.45);m.add(kb,y,e,parilti('#ff6eb0',2.6,.42));let s=null;if(q.seg==='GLO')m.position.set(30,4,14);else{s=segS(q.seg,q.kon);YOL.al(s,_o);m.position.copy(_o.P).addScaledVector(_o.N,yaricap(s)*.42)}sahne.add(m);DUNYA.kure.push({i,s,G:m})});
-  {YOL.al(YOL.L,_o);const c=_o.P.clone().addScaledVector(_o.T,31),m=new THREE.Mesh(new THREE.SphereGeometry(37,64,44),dokuMalz('MTK',{color:'#f4c489',side:THREE.BackSide,fog:false,emissive:'#7a3a10',emissiveIntensity:.4,ak:7}));{const q=m.geometry.attributes.uv;for(let i=0;i<q.count;i++)q.setXY(i,q.getX(i)*4,q.getY(i)*3)}m.position.copy(c);const p=parilti('#ffd23f',70,.55);p.position.copy(c).addScaledVector(_o.T,14);const y=yazi('Böbrek pelvisi',{b:3,cer:'#ffd23f'});y.position.copy(c).addScaledVector(_o.N,9);DUNYA.pelvis=new THREE.Group();DUNYA.pelvis.add(m,p,y);sahne.add(DUNYA.pelvis)}
+  /* Papilla ucundan sonrası: kaliks ve böbrek pelvisi huni gibi genişler, üreteropelvik bileşkeye doğru daralıp üretere döner.
+     Araç içeri giremez; uzak uç sisin içinde kararıp kaybolur (karşıda duvar yok), idrar ileri doğru akmaya devam eder. */
+  { YOL.al(YOL.L,_o); const r0=yaricap(YOL.L), pr=[[-3,r0+.5],[3,r0+2.2],[12,17],[26,25],[44,29],[66,25],[90,16],[114,9.5],[150,7.4],[230,6.8]], G=new THREE.Group();
+    const eg=new THREE.SplineCurve(pr.map(([y,r])=>new THREE.Vector2(r,y))), m=new THREE.Mesh(new THREE.LatheGeometry(eg.getPoints(90),72),dokuMalz('MTK',{color:'#efb994',side:THREE.BackSide,emissive:'#5a2a16',emissiveIntensity:.22,ak:7}));
+    { const q=m.geometry.attributes.uv; for(let i=0;i<q.count;i++)q.setXY(i,q.getX(i)*6,q.getY(i)*9) } G.add(m);
+    G.position.copy(_o.P); G.quaternion.setFromUnitVectors(new V3(0,1,0),_o.T.clone().normalize());
+    const et=(t,y,x,b,c)=>{const e=yazi(t,{b,cer:c});e.position.set(x,y,0);e.material.depthTest=false;e.renderOrder=8;G.add(e);return e};
+    et('Papilla ucu: idrar kalikse damlar',12,-11,1,'#ffd23f'); et('Küçük kaliks ve böbrek pelvisi',46,13,2.1,'#ffd23f'); et('Üreteropelvik bileşke → üreter → mesane',118,0,3.6,'#ffe9a8');
+    const rad=y=>{for(let k=1;k<pr.length;k++)if(y<=pr[k][0]){const a=pr[k-1],b=pr[k];return mix(a[1],b[1],(y-a[0])/(b[0]-a[0]))}return 6.8};
+    DUNYA.pelvisAk=Array.from({length:KALITE?44:22},(_,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:iyonDoku(['Su','Ure','Na','Su','K','Ure'][i%6]),transparent:true,depthWrite:false,opacity:0}));s.scale.setScalar(1.5);G.add(s);return{s,u:(i*.618)%1,a:i*2.4,k:.15+.5*((i*.37)%1),h:.8+.5*((i*.53)%1)}});
+    DUNYA.pelvisR=rad; DUNYA.pelvis=G; sahne.add(G) }
   DUNYA.gemi=gemiKur();sahne.add(DUNYA.gemi);iyonKur();ilerle(.94,'Son hazırlık');await bek();DUNYA.hazir=true }
 
 /* ---------- Dıştan görünüm: açılış ekranı ve harita ---------- */
@@ -1523,7 +1566,7 @@ function bosalt(G){ G.traverse(o=>{if(o.geometry&&o.geometry!==eriGeo)o.geometry
 /* Akım yönleri. Dikey eksen: yukarı korteks, aşağı papilla. +1 yukarı, -1 aşağı. Medullada kan ile tübül sıvısı ters yönde (karşı akım) */
 const AKIM={PKT:[-1,-1,'Peritübüler kapiller'],PDT:[-1,1,'Çıkan vasa rekta'],IIK:[-1,1,'Çıkan vasa rekta'],ICK:[1,-1,'İnen vasa rekta'],KCK:[1,-1,'İnen vasa rekta'],DKT:[-1,-1,'Peritübüler kapiller'],KTK:[-1,-1,'Peritübüler kapiller'],MTK:[-1,1,'Çıkan vasa rekta']};
 function akimOku(G,x,z,yon,ad,c){ const m=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.92,depthTest:false}),k=new THREE.Group(),a=new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,3.2,16),m),b=new THREE.Mesh(new THREE.ConeGeometry(.85,1.7,24),m);b.position.y=2.2;k.add(a,b);if(yon<0)k.rotation.z=Math.PI;k.position.set(x,-10.6,z);k.traverse(o=>o.renderOrder=9);G.add(k);const y=yazi(ad,{b:1.05,r:c,z:'rgba(48,14,30,.86)'});y.material.depthTest=false;y.renderOrder=10;y.position.set(x,-13.9,z);G.add(y);return k }
-function hucreAc(id){ const h=HUCRE[id]; HS.jga=null; if(typeof bgorSifirla==='function')bgorSifirla(); HS.s.environment=ortam(); if(HS.G){HS.s.remove(HS.G);bosalt(HS.G)} const G=new THREE.Group();HS.G=G;HS.s.add(G);HS.id=id;HS.p=[];HS.akis=1;HS.ek={eksi:id==='esas'?.8:0,avp:id==='esas'||id==='imcd'?1:0,camp:id==='esas'||id==='imcd'?.4:0};HS.f=[];HS.gor={};
+function hucreAc(id){ const h=HUCRE[id]; HS.jga=null; if(typeof bgorSifirla==='function')bgorSifirla(); HS.s.environment=ortam(); if(HS.G){HS.s.remove(HS.G);bosalt(HS.G)} const G=new THREE.Group();HS.G=G;HS.s.add(G);HS.id=id;HS.p=[];HS.akis=1;HS.ek={eksi:id==='esas'||id==='tal'?.8:0,avp:id==='esas'||id==='imcd'?1:0,camp:id==='esas'||id==='imcd'?.4:0};HS.f=[];HS.gor={};
   const r=rast(id.charCodeAt(0)*31+id.length), hx=HS.hx=h.yassi?3.6:9, MED=['PDT','IIK','ICK','KCK','MTK'].includes(h.seg); HS.y.H.set(h.ozel?1:MED?13:8.5,0,0);HS.y.A=h.ozel?.5:-.16;HS.y.E=.14;HS.y.D=h.ozel?42:MED?74:60;HS.y.mn=16;HS.y.mx=70;HS.y.d=80;HS.y.az=-.9;
   if(h.ozel==='jga') jgaKur(G); else if(h.ozel) bariyerKur(G); else {
     const R=h.renk; for(const [y,o] of [[0,.2],[22.6,.13],[-22.6,.13]]){const m=new THREE.Mesh(superKutu(hx,10.4,6.4),zar(R,o,1.15));m.position.y=y;m.renderOrder=3;G.add(m);const ic=new THREE.Mesh(superKutu(hx*.96,10,6),new THREE.MeshBasicMaterial({color:R,transparent:true,opacity:.1,side:THREE.BackSide,depthWrite:false}));ic.position.y=y;G.add(ic);
@@ -1579,29 +1622,48 @@ function hucreAc(id){ const h=HUCRE[id]; HS.jga=null; if(typeof bgorSifirla==='f
     P.flows.forEach(f=>{f.s=[];for(let j=0;j<3;j++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:iyonDoku(f.i),transparent:true,depthWrite:false}));s.renderOrder=6;G.add(s);f.s.push({s,u:j/3+r()*.05})}});
     HS.p.push(P) });
   if(!h.ozel)lipidKur(G,hx,HS.p.filter(p=>p.d.yan==='l'||p.d.yan==='k').map(p=>p.o),h.renk);
-  if(id==='esas'){HS.eks=[];for(let i=0;i<14;i++){const s=yazi('−',{z:null,b:1.7,r:'#d9f0ff',k:'700'});s.position.set(-hx-2.4-(i%2)*1.5,-9+i*1.35,1.5+(i%3));G.add(s);HS.eks.push(s)}}else HS.eks=null;
+  { const isr=id==='esas'?'−':id==='tal'?'+':null,rk=id==='esas'?'#d9f0ff':'#ffe9a8'; HS.eks=null;HS.eksY=null;
+    if(isr){HS.eks=[];for(let i=0;i<14;i++){const s=yazi(isr,{z:null,b:1.7,r:rk,k:'700'});s.position.set(-hx-2.4-(i%2)*1.5,-9+i*1.35,1.5+(i%3));G.add(s);HS.eks.push(s)}
+      const e=yazi(id==='esas'?'Lümen negatif: K⁺ ve H⁺ lümene çekilir':'Lümen pozitif: Ca²⁺ ve Mg²⁺ hücre arasından itilir',{b:1,r:rk,z:'rgba(48,14,30,.86)'});e.material.depthTest=false;e.renderOrder=10;e.position.set(-hx-1.2,-16.6,3.2);G.add(e);HS.eksY=e } }
+  yolKur();
   // Vazopressin, cAMP, AQP2 kesecikleri
   const v2=HS.p.find(p=>p.d.id.startsWith('V2R')),aq=HS.p.find(p=>p.d.id.startsWith('AQP2'));HS.v2=v2;HS.aq=aq; if(v2){const g=new THREE.Group();for(let i=0;i<9;i++){const a=i<6?i/6*6.28:0,m=new THREE.Mesh(new THREE.SphereGeometry(.24,12,10),pMalz(i<6?'#ff7ac8':'#ffb0dd'));m.position.set(i<6?Math.cos(a)*.52:.9+(i-6)*.42,i<6?Math.sin(a)*.52:0,0);g.add(m)}const y=yazi('Vazopressin',{b:.95,z:'rgba(120,20,80,.85)'});y.position.set(1.8,1.7,.6);g.add(y);G.add(g);HS.avp=g;HS.avpX=0;
     HS.cs=Array.from({length:10},(_,i)=>{const s=parilti('#fff08a',1.3,.9);G.add(s);return{s,u:i/10}})}else HS.avp=null;
   if(aq){const k=new THREE.Mesh(new THREE.SphereGeometry(2.1,28,20),zar('#8fd4ff',.2,1.3));G.add(k);HS.kes=k;const ek=[];for(let i=0;i<3;i++){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.SphereGeometry(1.35,22,16),zar('#8fd4ff',.2,1.2)));const m=proteinModel('kanal',PRENK.kanal);m.scale.setScalar(.55);g.add(m);g.userData.a=i;G.add(g);ek.push(g)}HS.ek3=ek}else HS.kes=null;
   hucreEtki() }
 
-function hapKur(ad){ const G=new THREE.Group(),a=new THREE.Mesh(new THREE.CapsuleGeometry(.62,1,10,20),pMalz('#ffffff')),b=new THREE.Mesh(new THREE.CapsuleGeometry(.66,.42,10,20),pMalz('#e5243b'));b.position.y=.42;G.add(a,b);G.children.forEach(c=>c.castShadow=false);const y=yazi(ad,{b:1.15,z:'#c3142c'});y.position.set(0,2.05,1);y.material.depthTest=false;y.renderOrder=11;G.add(y);G.rotation.z=.5;y.position.set(.9,1.8,1);return G }
+function hapKur(ad,alt,tur){ const G=new THREE.Group(); if(tur==='hormon'){for(let i=0;i<7;i++){const a=i/6*6.283,m=new THREE.Mesh(new THREE.SphereGeometry(i?.3:.42,14,10),pMalz(i?'#ffb13d':'#ffd36b'));if(i)m.position.set(Math.cos(a)*.62,Math.sin(a)*.62,0);G.add(m)}}else{const a=new THREE.Mesh(new THREE.CapsuleGeometry(.62,1,10,20),pMalz('#ffffff')),b=new THREE.Mesh(new THREE.CapsuleGeometry(.66,.42,10,20),pMalz('#e5243b'));b.position.y=.42;G.add(a,b)}G.children.forEach(c=>c.castShadow=false);const y=yazi(ad,{b:1.15,z:tur==='hormon'?'#a85a00':'#c3142c'});y.position.set(0,2.05,1);y.material.depthTest=false;y.renderOrder=11;G.add(y);G.rotation.z=.5;y.position.set(.9,1.8,1);if(alt){const a2=yazi(alt,{b:.82,r:'#ffe9c9',z:'rgba(48,14,30,.9)'});a2.material.depthTest=false;a2.renderOrder=11;a2.position.set(.55,2.75,1);G.add(a2)}return G }
 /* e: {id:{f,hap,ic,not}} */
-function hucreEtki(e={},ek={}){ HS.etki=e;Object.assign(HS.ek,ek); for(const P of HS.p){const q=e[P.d.id]||{};P.F=q.f??1;P.IC=q.ic??0; if(P.hapAd!==(q.hap||'')){P.hapAd=q.hap||'';if(P.hap){HS.G.remove(P.hap);bosalt(P.hap);P.hap=null}if(q.hap){P.hap=hapKur(q.hap);P.hap.userData.t=0;HS.G.add(P.hap)}}
+function hucreEtki(e={},ek={}){ HS.etki=e;Object.assign(HS.ek,ek); for(const P of HS.p){const q=e[P.d.id]||{};P.F=q.f??1;P.IC=q.ic??0;P.CEK=q.cek??0; const hk=q.hap?q.hap+'|'+(q.yon||'')+'|'+(q.tur||''):''; if(P.hapAd!==hk){P.hapAd=hk;if(P.hap){HS.G.remove(P.hap);bosalt(P.hap);P.hap=null}if(q.hap){const oz=HUCRE[HS.id].ozel,yon=oz?'oz':q.yon||(P.d.yan==='l'?'l':'k');P.hap=hapKur(q.hap,HAPYON[yon],q.tur);P.hap.userData.t=0;P.hap.userData.yon=yon;HS.G.add(P.hap)}}
     if(P.notAd!==(q.not||'')){P.notAd=q.not||'';if(P.not){HS.G.remove(P.not);bosalt(P.not);P.not=null}if(q.not){P.not=yazi(q.not,{b:.95,z:{'inhibe edildi':'#c3142c','defektif':'#c3142c','aktivite arttı':'#0b7a55','aşırı aktif':'#0b7a55','sekonder artış':'#0b7a55','giriş yolu':'#5a3fa8'}[q.not]||'#a85a00'});P.not.material.depthTest=false;P.not.renderOrder=10;P.not.position.copy(P.y.position).add(new V3(0,-1.05,0));HS.G.add(P.not)}} } }
+/* İlacın ya da hormonun geldiği taraf: l lümenden, k kandan hücreye girer, kz kandan gelir bazolateral zarda kalır, lumen lümende kalır */
+const HAPYON={l:'lümenden gelir',k:'kandan gelir, hücreye girer',kz:'kandan gelir, bazolateral zara bağlanır',lumen:'lümende kalır',uzak:'kanda kalır: etkisi başka organda'};
+function hapYer(P,yon,e,o){ if(yon==='oz')return o.set(P.o.x+mix(13,1.9,e),P.o.y+mix(7,.2,e),P.o.z+.8); const hx=HS.hx,yn=P.d.yan,kan=yon==='k'||yon==='kz'||yon==='uzak'; let x1,y1=P.o.y+.2;
+  if(yon==='lumen'){x1=-hx-6.5;y1=P.o.y+2.2} else if(yon==='uzak'){x1=HS.kx||hx+9;y1=P.o.y+1.5} else if(yon==='kz')x1=hx+1.9; else if(yn==='l')x1=-hx+(kan?2.4:-1.9); else if(yn==='k')x1=hx+(kan?1.9:-2.4); else x1=P.G.position.x+(kan?1.9:-1.9);
+  return o.set(mix(kan?hx+13:-hx-13,x1,e),mix(P.o.y+7,y1,e),P.o.z+.8) }
+/* İyon yolları: hücreye giren iyon kaybolmaz; sitoplazmayı geçer ve kendi çıkış taşıyıcısından çıkar */
+function yolKur(){ const gir=[],cik=[]; for(const P of HS.p){ const yn=P.d.yan; for(const f of P.flows){f.hedef=null;f.besle=0; if(f.yarim||(yn!=='l'&&yn!=='k'))continue; ((yn==='l')===(f.d>0)?gir:cik).push({P,f}) } }
+  for(const g of gir){ const ad=cik.filter(c=>c.f.i===g.f.i&&c.P!==g.P); if(!ad.length)continue; ad.sort((a,b)=>(a.P.d.yan===g.P.d.yan)-(b.P.d.yan===g.P.d.yan)); g.f.hedef=ad; for(const c of ad)c.f.besle++ } }
+function yolNokta(P,f,Q,g,u,o){ const hx=HS.hx,sA=P.d.yan==='l'?-1:1,sB=Q.d.yan==='l'?-1:1,xa=P.G.position.x,xb=Q.G.position.x,ya=P.o.y+(f.k-(f.n-1)/2)*.55,yb=Q.o.y+(g.k-(g.n-1)/2)*.55,z=P.o.z+.5;
+  if(u<.2)return o.set(xa+sA*(sA<0?6.4:5.6)*(1-u/.2),ya,z); if(u>.8)return o.set(xb+sB*(sB<0?6.4:5.6)*(u-.8)/.2,yb,z);
+  const v=(u-.2)/.6,w=1-v,d=sA===sB?Math.min(hx*1.1,6.5):hx*.9,c1=xa-sA*d,c2=xb-sB*d,b0=w*w*w,b1=3*w*w*v,b2=3*w*v*v,b3=v*v*v;
+  return o.set(b0*xa+b1*c1+b2*c2+b3*xb,(b0+b1)*ya+(b2+b3)*yb,z+Math.sin(v*Math.PI)*1.1) }
 function hucreSec(i){ HS.sec=i; const P=HS.p[i]; if(P){HS.y.H.set(mix(HUCRE[HS.id].ozel?1:5.5,P.o.x,.12),P.o.y*.16,0)} }
 function hucreGuncelle(dt){ const t=ZAMAN.value; HS.y.g(dt); const hx=HS.hx;
   HS.p.forEach((P,i)=>{ P.f=mix(P.f,P.F,1-Math.exp(-dt*3));P.ic=mix(P.ic,P.IC,1-Math.exp(-dt*1.6)); const sec=i===HS.sec,u=P.G.userData; P.hl.material.opacity=mix(P.hl.material.opacity,sec?.95:0,.2);P.hl.scale.setScalar(1+.05*Math.sin(t*4));P.hl.quaternion.copy(HS.y.k.quaternion);
     P.G.position.x=P.o.x+P.ic*5.2;P.hl.position.x=P.G.position.x; if(u.sal){const a=.07+.12*Math.sin(t*3*Math.max(.01,P.f)+i);u.sal[0].rotation.z=a;u.sal[1].rotation.z=-a}if(u.don){u.don[0].position.x=.26*Math.sin(t*2.6+i)*P.f;u.don[1].position.x=-.26*Math.sin(t*2.6+i)*P.f}if(u.bas){u.bas.position.x=.12*Math.sin(t*4+i)*P.f;u.bas.rotation.x=.1*Math.sin(t*2+i)*P.f}if(u.atp){u.atp.position.y=1.15+.3*Math.sin(t*2+i);u.atp.position.z=.7+.3*Math.cos(t*2+i);u.atp.visible=P.f>.2}
     P.mz.forEach(m=>{const k=P.f<.12?1:P.f>1.2?2:0;if(m.userData.k!==k){m.userData.k=k;m.emissive.set(['#000','#6a0a14','#0b6a45'][k])}});
-    if(P.hap){const q=P.hap.userData;q.t=Math.min(1,q.t+dt*1.1);const e=1-Math.pow(1-q.t,3),yn=P.d.yan==='k'?1:P.d.yan==='i'?.6:-1;P.hap.position.set(P.o.x+yn*mix(13,1.9,e),P.o.y+mix(7,.2,e),P.o.z+.8)}
-    P.flows.forEach(f=>f.s.forEach(a=>{ const h=P.f*HS.akis; a.u+=dt*.24*Math.max(.0,h)*(sec?1.25:1); if(a.u>1)a.u-=1; let u=a.u*(f.yarim?.5:1); const s=a.s; let x,y=P.o.y,z=P.o.z; const ya=(f.k-(f.n-1)/2);
+    if(P.hap){const q=P.hap.userData;q.t=Math.min(1,q.t+dt*.8);hapYer(P,q.yon,1-Math.pow(1-q.t,3),P.hap.position)}
+    if(P.CEK||P.cek>.005){P.cek=mix(P.cek||0,P.CEK,1-Math.exp(-dt*1.2));P.G.position.set(mix(P.o.x,-1.1,P.cek*.85)+P.ic*5.2,mix(P.o.y,.9,P.cek*.85),mix(P.o.z,1.2,P.cek*.5));P.hl.position.copy(P.G.position)}
+    P.flows.forEach(f=>f.s.forEach((a,j)=>{ const bb=(sec?1.5:1.18)*(f.i==='Alb'?1.5:1);
+      if(f.besle){a.s.material.opacity=0;return}
+      if(f.hedef){const c=f.hedef[j%f.hedef.length],Q=c.P,hh=(P.f>.12&&Q.f>.12?Math.sqrt(P.f*Q.f):0)*HS.akis;a.u+=dt*.105*hh*(sec?1.25:1);if(a.u>1)a.u-=1;yolNokta(P,f,Q,c.f,a.u,a.s.position);a.s.position.y+=Math.sin(t*2+a.u*9)*.08;a.s.scale.setScalar(bb);a.s.material.opacity=Math.min(1,Math.sin(kis(a.u,.001,.999)*Math.PI)*6)*kis(hh*2.2);return}
+      const h=P.f*HS.akis; a.u+=dt*.24*Math.max(.0,h)*(sec?1.25:1); if(a.u>1)a.u-=1; let u=a.u*(f.yarim?.5:1); const s=a.s; let x,y=P.o.y,z=P.o.z; const ya=(f.k-(f.n-1)/2);
       if(P.d.yan==='p'){x=mix(-15,15,u);y=P.o.y+ya*.9*Math.sin(u*Math.PI)*.4;z=P.o.z+ya*.8+1}
       else if(P.d.yan==='i'){x=f.d<0?mix(P.o.x-1,-hx-7,u):mix(P.o.x+1,hx+7,u);y=P.o.y+Math.sin(u*Math.PI)*1.4*(f.d<0?1:-1);z=P.o.z+.6}
       else{const L=P.d.yan==='l'?6.4:5.6;x=P.G.position.x+f.d*mix(-L,L,u);const w=Math.pow(Math.abs(u-.5)*2,1.5);y=P.o.y+ya*2.1*w+(f.d<0?-.35:.35)*(f.n>1?1:0);z=P.o.z+.4+w*1.5}
       s.position.set(x,y+Math.sin(t*2+a.u*9)*.08,z);const b=(sec?1.5:1.18)*(f.i==='Alb'?1.5:1);s.scale.setScalar(b);s.material.opacity=Math.min(1,Math.sin(kis(u*(f.yarim?2:1),.001,.999)*Math.PI)*3)*kis(h*2.2) })) });
-  if(HS.eks)HS.eks.forEach((s,i)=>{s.material.opacity=mix(s.material.opacity,kis(HS.ek.eksi*14-i),.06);s.position.y+=Math.sin(t*1.4+i)*.004});
+  if(HS.eks){HS.eks.forEach((s,i)=>{s.material.opacity=mix(s.material.opacity,kis(HS.ek.eksi*14-i),.06);s.position.y+=Math.sin(t*1.4+i)*.004});if(HS.eksY)HS.eksY.material.opacity=mix(HS.eksY.material.opacity,kis(HS.ek.eksi*2.4-.5),.06)}
   if(HS.avp){HS.avpX=mix(HS.avpX,HS.ek.avp,1-Math.exp(-dt*2));const o=HS.v2.o;HS.avp.position.set(mix(o.x+13,o.x+2.6,HS.avpX),mix(o.y+5,o.y,HS.avpX),o.z+1.1);HS.avp.rotation.z=.3*Math.sin(t);HS.avp.children.forEach(m=>{if(m.isSprite)m.material.opacity=kis(HS.avpX*1.4-.2)});HS.avp.visible=HS.avpX>.03;
     HS.cs.forEach(a=>{a.u=(a.u+dt*.32)%1;const A=o,B=HS.aq?HS.aq.o:A;a.s.position.set(mix(A.x-1.5,B.x+3.5,a.u),mix(A.y,B.y,a.u)+Math.sin(a.u*12+t)*.9,2.4);a.s.material.opacity=mix(a.s.material.opacity,HS.ek.camp*.9*Math.sin(a.u*Math.PI),.2)})}
   if(HS.kes){const p=HS.aq;HS.kes.position.copy(p.G.position);HS.kes.visible=p.ic>.25;HS.kes.scale.setScalar(kis(p.ic*1.3));HS.ek3.forEach((g,i)=>{const k=p.ic;g.position.set(-hx+mix(-1,4.6+i*1.5,k),p.o.y+(p.o.y<0?1:-1)*(3.4+i*1.5*k)+Math.sin(t*.8+i*2)*.4,1.4-i);g.visible=k>.1;g.scale.setScalar(kis(k*1.2))})}
@@ -1818,6 +1880,11 @@ const KP={PKT:{R:.235,h:.56,n:6,f:1,s:.12,c:[226,128,150]},PDT:{R:.21,h:.46,n:6,
 function kesitCiz(seg,dur='norm',S=440){ const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),I=g.createImageData(S,S),p={...KP[seg]},r=rast(seg.charCodeAt(0)*17+dur.length*5+3); const atn=dur==='atn',ain=dur==='ain',sil=dur==='silendir',kr=dur==='kron';
   const olc=ain?.84:kr?.72:1,ara=ain?.13:kr?.16:.035,adim=(p.R*2+ara)*1; const T=[];const n=Math.ceil(.75/adim)+1;for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const x=.5+(i+(j&1)*.5)*adim+(r()-.5)*.03,y=.5+j*adim*.87+(r()-.5)*.03;if(x<-.3||x>1.3||y<-.3||y>1.3)continue;const R=p.R*olc*(kr?.62+r()*.6:.93+r()*.12);T.push({x,y,R,o:r()*50,a:r()*6.3,e:.88+r()*.2,h:p.h*(.9+r()*.2),n:Math.max(3,Math.round(p.n*(.85+r()*.3))),d:r()})}
   const gr=(x,y,f,s)=>gurultu(x*f,y*f,4096,s);
+  /* İşaret noktaları: panelde numaralı iğne olarak gösterilir */
+  const EKN={},icte=(x,y,m=.34)=>Math.hypot(x-.5,y-.5)<m,yakin=f=>T.filter(t=>icte(t.x,t.y)&&(!f||f(t))).sort((a,b)=>Math.hypot(a.x-.5,a.y-.5)-Math.hypot(b.x-.5,b.y-.5))[0],t0=yakin(),nk=(t,a,k)=>[(t.x+Math.cos(a)*t.R*k)*S,(t.y+Math.sin(a)*t.R*k/t.e)*S];
+  if(t0){ EKN.c=[t0.x*S,t0.y*S];EKN.R=t0.R*S; EKN.lumen=[t0.x*S,t0.y*S]; EKN.epitel=nk(t0,-.5,1-t0.h*.5); EKN.bm=nk(t0,4,1.03); if(p.f&&!atn&&!kr)EKN.firca=nk(t0,3.3,1-t0.h*.93);
+    if(p.inter){const nh=t0.n*1.35;for(let hd=0;hd<nh;hd++)if(karma(hd,Math.round(t0.o),2)<p.inter){EKN.koyu=nk(t0,(hd+.5)/nh*6.28318-t0.a,1-t0.h*.5);break}} }
+  { const l=atn?yakin(t=>t.d<.45):sil?yakin(t=>t.d<.78):kr?yakin(t=>t.d<.6):null; if(l){EKN.lez=[l.x*S,l.y*S];EKN.lez2=nk(l,.9,1-l.h*.4)} if(kr){const k2=T.filter(t=>icte(t.x,t.y)).sort((a,b)=>a.R-b.R)[0];if(k2)EKN.atro=[k2.x*S,k2.y*S]} }
   for(let y=0;y<S;y++)for(let x=0;x<S;x++){ const u=x/S,v=y/S;let t=null,b=9,an=0;for(const k of T){const dx=u-k.x,dy=(v-k.y)*k.e,q=Math.hypot(dx,dy)/k.R;if(q<b){b=q;t=k;an=Math.atan2(dy,dx)}}
     const w=gr(Math.cos(an)*1.5+t.o,Math.sin(an)*1.5+9,1.4,3)-.5,w2=gr(Math.cos(an)*4+t.o,Math.sin(an)*4+9,1.6,4)-.5,d=b*(1+w*.16+(kr?w2*.22:w2*.05)); const nz=gr(u,v,130,7),n2=gr(u,v,46,8),n3=gr(u,v,330,9); let C;
     let hh=t.h*(1+(w2*.35)); if(atn){hh*=.38+.75*gr(Math.cos(an)*3+t.o,Math.sin(an)*3,1.2,12);hh*=1-.97*yum(.5,.68,gr(Math.cos(an)*2.4+t.o*2,Math.sin(an)*2.4,1.3,13))}if(kr)hh*=.6; const ic=1-hh,bm=kr?.11:.03;
@@ -1826,11 +1893,11 @@ function kesitCiz(seg,dur='norm',S=440){ const c=document.createElement('canvas'
     else { C=[253,248,250]; if(p.f&&!atn&&!kr){const f=yum(ic-.1*p.f,ic,d);C=[mix(253,214,f*.7),mix(248,120,f*.7),mix(250,170,f*.7)]} if(atn&&t.d<.75){const m=d/ic;if(m<.86){const z=gr(u,v,95,14);const a=yum(.38,.62,z)*(t.d<.45?1:.55);C=[mix(253,158,a),mix(248,104,a),mix(250,92,a)];if(t.d<.45&&m<.72){const e=.8+.4*nz;C=[150*e,98*e,78*e]}}} if(sil&&t.d<.78){const m=d/ic*(1+w2*.4);if(m<.9){const cat=Math.min(Math.abs(Math.sin(u*S*.09+n2*5+t.o)),Math.abs(Math.sin(v*S*.075+n2*4+t.o)));const e=.94+.1*nz;C=cat<.1?[252,238,243]:[232*e,138*e,164*e]}} if(kr&&t.d<.6&&d/ic<.9){const e=.95+.08*nz;C=[228*e,150*e,186*e]} }
     const q=(y*S+x)*4;I.data[q]=C[0];I.data[q+1]=C[1];I.data[q+2]=C[2];I.data[q+3]=255 }
   g.putImageData(I,0,0); const ck=(x,y,b,a=0,k=1,yo=1.25)=>{g.save();g.translate(x,y);g.rotate(a);g.scale(yo,1);const q=g.createRadialGradient(-b*.2,-b*.2,b*.1,0,0,b);q.addColorStop(0,`rgba(112,74,158,${.95*k})`);q.addColorStop(.8,`rgba(74,44,124,${.95*k})`);q.addColorStop(1,`rgba(60,34,104,${.7*k})`);g.fillStyle=q;g.beginPath();g.arc(0,0,b,0,7);g.fill();for(let i=0;i<5;i++){g.fillStyle='rgba(40,18,84,.55)';g.beginPath();g.arc((r()-.5)*b*1.2,(r()-.5)*b*1.2,b*.16,0,7);g.fill()}g.restore()};
-  const nb=S*(p.kab?.0165:.0185); for(const t of T){for(let i=0;i<t.n;i++){if(atn&&r()<.38)continue;const a=i/t.n*6.28318+(r()-.5)*.35,k=p.kab?1-t.h*1.05:1-t.h*(p.baz?.62:.42),x=(t.x+Math.cos(a)*t.R*k)*S,y=(t.y+Math.sin(a)*t.R*k/t.e)*S;ck(x,y,nb*(.9+r()*.2),a+(p.kab?Math.PI/2:0),1,p.kab?1.6:1.1)}
-    if((atn&&t.d<.8))for(let i=0;i<4;i++)ck((t.x+(r()-.5)*t.R*.8)*S,(t.y+(r()-.5)*t.R*.8)*S,nb*.8,r()*6,.6); if(ain&&r()<.7)for(let i=0;i<5;i++){const a=r()*6.28,k=1-t.h*r()*.9;g.strokeStyle='rgba(255,246,250,.9)';g.lineWidth=S*.004;const x=(t.x+Math.cos(a)*t.R*k)*S,y=(t.y+Math.sin(a)*t.R*k)*S;g.beginPath();g.arc(x,y,nb*.95,0,7);g.stroke();ck(x,y,nb*.62,0,1,1)}
+  const nb=S*(p.kab?.0165:.0185); for(const t of T){for(let i=0;i<t.n;i++){if(atn&&r()<.38)continue;const a=i/t.n*6.28318+(r()-.5)*.35,k=p.kab?1-t.h*1.05:1-t.h*(p.baz?.62:.42),x=(t.x+Math.cos(a)*t.R*k)*S,y=(t.y+Math.sin(a)*t.R*k/t.e)*S;if(t===t0&&!EKN.cek&&i===1)EKN.cek=[x,y];ck(x,y,nb*(.9+r()*.2),a+(p.kab?Math.PI/2:0),1,p.kab?1.6:1.1)}
+    if((atn&&t.d<.8))for(let i=0;i<4;i++)ck((t.x+(r()-.5)*t.R*.8)*S,(t.y+(r()-.5)*t.R*.8)*S,nb*.8,r()*6,.6); if(ain&&r()<.7)for(let i=0;i<5;i++){const a=r()*6.28,k=1-t.h*r()*.9;g.strokeStyle='rgba(255,246,250,.9)';g.lineWidth=S*.004;const x=(t.x+Math.cos(a)*t.R*k)*S,y=(t.y+Math.sin(a)*t.R*k)*S;if(!EKN.tub&&icte(x/S,y/S))EKN.tub=[x,y];g.beginPath();g.arc(x,y,nb*.95,0,7);g.stroke();ck(x,y,nb*.62,0,1,1)}
     if(sil&&t.d<.78)for(let i=0;i<7;i++){const a=t.a+i*.32,k=(1-t.h)*.94;ck((t.x+Math.cos(a)*t.R*k)*S,(t.y+Math.sin(a)*t.R*k)*S,nb*.82,a+1.57,.95,1.5)} }
-  const bos=(x,y)=>{for(const t of T)if(Math.hypot(x-t.x,(y-t.y)*t.e)<t.R*1.09)return false;return true}; let say=0;const hd=ain?260:kr?70:seg==='IIK'?46:26;for(let i=0;i<6000&&say<hd;i++){const x=r(),y=r();if(!bos(x,y))continue;say++;const X=x*S,Y=y*S;if(ain){if(r()<.2){g.fillStyle='rgba(232,82,72,.92)';g.beginPath();g.arc(X,Y,nb*.98,0,7);g.fill();ck(X-nb*.32,Y,nb*.42,0,1,1);ck(X+nb*.36,Y+nb*.1,nb*.42,0,1,1)}else ck(X,Y,nb*.66,0,1,1)}else if(kr&&r()<.7)ck(X,Y,nb*.45,r()*6,.9,2.4);else{g.fillStyle='rgba(214,52,58,.92)';for(let k=0;k<(seg==='IIK'?4:2);k++){g.beginPath();g.arc(X+(k%2)*nb*1.1,Y+(k>>1)*nb*1.1,nb*.6,0,7);g.fill()}}}
-  g.globalCompositeOperation='multiply';const vg=g.createRadialGradient(S/2,S/2,S*.32,S/2,S/2,S*.53);vg.addColorStop(0,'#fff');vg.addColorStop(1,'#e6d3da');g.fillStyle=vg;g.fillRect(0,0,S,S);g.globalCompositeOperation='destination-in';g.beginPath();g.arc(S/2,S/2,S/2-2,0,7);g.fill();g.globalCompositeOperation='source-over';g.lineWidth=S*.018;g.strokeStyle='#2b0f1e';g.beginPath();g.arc(S/2,S/2,S/2-S*.012,0,7);g.stroke();return c }
+  const bos=(x,y)=>{for(const t of T)if(Math.hypot(x-t.x,(y-t.y)*t.e)<t.R*1.09)return false;return true}; let say=0;const hd=ain?260:kr?70:seg==='IIK'?46:26;for(let i=0;i<6000&&say<hd;i++){const x=r(),y=r();if(!bos(x,y))continue;say++;const X=x*S,Y=y*S;if(icte(x,y,.36)){if(ain){if(!EKN.inf)EKN.inf=[X,Y]}else if(kr){if(!EKN.fib)EKN.fib=[X,Y]}else if(!EKN.kap)EKN.kap=[X+nb*.5,Y+nb*.5]} if(ain){if(r()<.2){g.fillStyle='rgba(232,82,72,.92)';g.beginPath();g.arc(X,Y,nb*.98,0,7);g.fill();ck(X-nb*.32,Y,nb*.42,0,1,1);ck(X+nb*.36,Y+nb*.1,nb*.42,0,1,1)}else ck(X,Y,nb*.66,0,1,1)}else if(kr&&r()<.7)ck(X,Y,nb*.45,r()*6,.9,2.4);else{g.fillStyle='rgba(214,52,58,.92)';for(let k=0;k<(seg==='IIK'?4:2);k++){g.beginPath();g.arc(X+(k%2)*nb*1.1,Y+(k>>1)*nb*1.1,nb*.6,0,7);g.fill()}}}
+  g.globalCompositeOperation='multiply';const vg=g.createRadialGradient(S/2,S/2,S*.32,S/2,S/2,S*.53);vg.addColorStop(0,'#fff');vg.addColorStop(1,'#e6d3da');g.fillStyle=vg;g.fillRect(0,0,S,S);g.globalCompositeOperation='destination-in';g.beginPath();g.arc(S/2,S/2,S/2-2,0,7);g.fill();g.globalCompositeOperation='source-over';g.lineWidth=S*.018;g.strokeStyle='#2b0f1e';g.beginPath();g.arc(S/2,S/2,S/2-S*.012,0,7);g.stroke();c.ek=EKN;return c }
 function lobulSimge(){ const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#4a2038';g.beginPath();g.arc(128,128,124,0,7);g.fill();g.fillStyle='#a6dcb0';g.beginPath();g.arc(128,132,52,0,7);g.fill();for(const a of[-90,30,150]){const x=128+Math.cos(a*Math.PI/180)*50,y=132+Math.sin(a*Math.PI/180)*50;g.fillStyle='#8f9be6';g.beginPath();g.arc(x,y,47,0,7);g.fill();g.fillStyle='#8d4fc4';g.beginPath();g.arc(x,y,39,0,7);g.fill();g.fillStyle='#f58fb0';g.beginPath();g.arc(x,y,33,0,7);g.fill();g.fillStyle='#ffd2cc';g.beginPath();g.arc(x,y,27,0,7);g.fill();g.fillStyle='#d3202c';g.beginPath();g.ellipse(x-5,y+4,11,7,.5,0,7);g.fill()}g.lineWidth=6;g.strokeStyle='#b8a5ff';g.beginPath();g.arc(128,128,122,0,7);g.stroke();return c }
 
 </script>
@@ -2268,13 +2335,13 @@ const HDUR={
  yasli:{ad:'İleri yaş böbreği',map:105,a:1.25,e:1.1,kf:.78,oto:.8,anj:.4,pg:.6,tgf:.3,not:'Nefron sayısı ve yüzey azalmış, damarlar sert. GFH düşük ve otoregülasyon dar: hem hipotansiyona hem hipertansiyona duyarlı.'}};
 
 const HIL={
- nsai:{ad:'NSAİİ',a:T=>1+.12*T.pg,kilit:1,not:'Prostaglandin sentezini inhibe eder: afferent vazodilatasyon olamaz. Hacim azalmışsa GFH çöker.'},
+ nsai:{ad:'NSAİİ',a:T=>1+.12*T.pg,kilit:1,yok:'Bu durumda damar çapı belirgin değişmez: hacmi normal kişide prostaglandin tonusu düşüktür. Hipovolemi seçin: afferent daralır.',not:'Prostaglandin sentezini inhibe eder: afferent vazodilatasyon olamaz. Hacim azalmışsa GFH çöker.'},
  ras:{ad:'ACE inhibitörü / ARB',e:T=>1-.55*T.anj,ren:.6,not:'Anjiyotensin II’nin efferent vazokonstriksiyonunu ortadan kaldırır: glomerül içi basınç ve GFH düşer, kreatinin %30’a kadar yükselebilir. Bu düşüş genelde koruyucudur, %30’u aşarsa durdurulur.'},
  sglt2:{ad:'SGLT2 inhibitörü',a:T=>1+.22*T.tgf,mdx:1.6,not:'Makula densaya daha çok NaCl ulaşır, tübüloglomerüler geri bildirim afferentte vazokonstriksiyon yapar: ilk haftalarda GFH’de düşüş, uzun dönemde koruma.'},
  cni:{ad:'Kalsinörin inhibitörü',a:1.2,kilit:1,not:'Siklosporin ve takrolimus afferentte vazokonstriksiyon yapar. Doza bağlı, geri dönüşlü; sürerse çizgisel fibroz bırakır.'},
  kkb:{ad:'Dihidropiridin KKB',a:.9,not:'Amlodipin afferentte vazodilatasyon yapar: glomerül içi basınç yükselir. Proteinürik hastada renin–anjiyotensin blokajı olmadan tek başına verilmez.'},
- beta:{ad:'Beta blokeri',ren:-.95,not:'Granüler hücredeki beta-1 stimülasyonunu bloke eder: renin sekresyonu azalır.'},
- loop:{ad:'Loop diüretiği',mdx:.45,ren:.5,not:'NKCC2’yi makula densada da inhibe eder: distal NaCl yükü düşük algılanır, tübüloglomerüler geri bildirim baskılanır ve renin sekresyonu artar.'}};
+ beta:{ad:'Beta blokeri',ren:-.95,yok:'Damar çapını değiştirmez; granüler hücreden renin salınımını azaltır.',not:'Granüler hücredeki beta-1 stimülasyonunu bloke eder: renin sekresyonu azalır.'},
+ loop:{ad:'Loop diüretiği',mdx:.45,ren:.5,yok:'Damar çapını doğrudan değiştirmez: makula densa tuzu az sanır, renin salınımı artar.',not:'NKCC2’yi makula densada da inhibe eder: distal NaCl yükü düşük algılanır, tübüloglomerüler geri bildirim baskılanır ve renin sekresyonu artar.'}};
 
 const HSEN=[
  {ad:'Üçlü darbe',d:'hipo',i:['nsai','ras'],not:'Hipovolemi, NSAİİ ve renin–anjiyotensin blokajı bir arada: afferent açılamaz, efferent gevşer, süzme durur. Yatan hastada en sık önlenebilir akut böbrek hasarı nedenlerinden biridir.'},
@@ -2385,14 +2452,21 @@ function jgaKur(G){ const r=rast(57); HS.eri=null;HS.kx=0;HS.sv=null;HS.oklar=[]
 /* Glomerül içi basınç ve süzme hızı göstergesi: modelin içinde değil, ekranın kenarında durur (hoca: "bu iki boru ne, çıkart") */
 function jgGosterge(v){ let e=document.getElementById('jgos'); if(!e){e=document.createElement('div');e.id='jgos';e.setAttribute('aria-live','off');document.body.appendChild(e)}
   const sat=(ad,d,n,bir,mx)=>{const f=d/n-1,yon=Math.abs(f)<.025?'':f>0?'▲':'▼',c=f>0?'#ffa94d':'#7fd4ff';return `<div><span>${ad}</span><b>${hsay(d)} ${bir} <em style="color:${c}">${yon}</em></b><i><u style="width:${(kis(d/mx)*100).toFixed(1)}%;background:${yon?c:'#ffe3c4'}"></u><s style="left:${(n/mx*100).toFixed(1)}%"></s></i></div>`};
-  const h=sat('Glomerül içi basınç',v.Pgc,60,'mmHg',100)+sat('Glomerüler filtrasyon hızı',Math.min(v.GFR,220),125,'mL/dk',220); if(e._h!==h){e._h=h;e.innerHTML=h} if(!JG.gos){JG.gos=1;e.style.display='block'} }
+  const yz=(ad,t,c)=>`<p><span>${ad}</span><b style="color:${c}">${t}</b></p>`,da=jgDurum(v.a),de=jgDurum(v.e);
+  const h=sat('Glomerül içi basınç',v.Pgc,60,'mmHg',100)+sat('Glomerüler filtrasyon hızı',Math.min(v.GFR,220),125,'mL/dk',220)
+    +'<section>'+yz('Afferent arteriyol',da[3]+' '+da[0],da[2])+yz('Efferent arteriyol',de[3]+' '+de[0],de[2])+yz('Renin salınımı',v.renin<.75?'▼ azaldı':v.renin>1.25?'▲ arttı':'normal',v.renin<.75?'#7fd4ff':v.renin>1.25?'#ffa94d':'#ffe9c9')+yz('Makula densaya ulaşan NaCl',v.md<.8?'▼ az':v.md>1.25?'▲ çok':'normal',v.md<.8?'#7fd4ff':v.md>1.25?'#ffa94d':'#ffe9c9')+'</section>'+(HK.son&&HK.ilac.has(HK.son)&&HIL[HK.son].yok&&da[1]===0&&de[1]===0?'<small>'+HIL[HK.son].yok+'</small>':''); if(e._h!==h){e._h=h;e.innerHTML=h} if(!JG.gos){JG.gos=1;e.style.display='block'} }
+/* Damarın yanında yazıyla: daraldı mı, genişledi mi, değişmedi mi (hocanın isteği, 1 Ocak 2027) */
+const jgDurum=x=>x>1.03?['daraldı',Math.round((x-1)*100),'#ff9c8f','▶◀']:x<.97?['genişledi',Math.round((1-x)*100),'#8ff0c0','◀▶']:['değişmedi',0,'#ffe9c9','='];
+function jgDamarYazi(v){ if(!JG.yz)JG.yz={}; for(const [k,id,x] of [['a','AFF',v.a],['e','EFF',v.e]]){ const d=jgDurum(x),t=d[3]+' '+d[0]+(d[1]?' · direnç %'+d[1]+(x>1?' ↑':' ↓'):''); if(JG.yz[k]&&JG.yz[k].t===t&&JG.yz[k].s.parent===HS.G)continue;
+    const P=HS.p.find(q=>q.d.id===id); if(!P)continue; if(JG.yz[k]&&JG.yz[k].s.parent){JG.yz[k].s.parent.remove(JG.yz[k].s);JG.yz[k].s.material.map.dispose();JG.yz[k].s.material.dispose()}
+    const s=yazi(t,{b:1.25,r:d[2],z:'rgba(32,8,18,.9)',k:'700'});s.material.depthTest=false;s.renderOrder=11;s.position.copy(P.y.position).add(new V3(0,-1.75,0));HS.G.add(s);JG.yz[k]={s,t} } }
 function jgGostergeKapat(){ if(!JG.gos)return; JG.gos=0; const e=document.getElementById('jgos'); if(e)e.style.display='none' }
 
 function jgaAdim(dt,t){ if(HS.id!=='jga')return; const v=JG.v,g=JG.g,y=1-Math.exp(-dt*2.2);
-  g.aff=mix(g.aff,kis(Math.pow(v.a,-.5),.55,1.6),y);g.eff=mix(g.eff,kis(Math.pow(v.e,-.5),.55,1.6),y);
+  g.aff=mix(g.aff,kis(Math.pow(v.a,-1.1),.5,1.75),y);g.eff=mix(g.eff,kis(Math.pow(v.e,-1.1),.5,1.75),y);   /* çap değişimi öğretim için abartılı çizilir */
   g.akim=mix(g.akim,v.RBF/1100,y);g.suz=mix(g.suz,v.GFR/125,y);g.md=mix(g.md,v.md,y);g.ren=mix(g.ren,v.renin,y);
   JG.aff.olcek(g.aff); JG.eff.olcek(g.eff); for(const o of JG.grH)JG.aff.yuz(o.t,o.fi,-.2,g.aff,o.grp.position);
-  jgGosterge(v);
+  jgGosterge(v); jgDamarYazi(v);
   const hz=Math.max(.02,g.akim);
   JG.el.forEach((a,i)=>{ a.u=(a.u+dt*.085*hz)%1; a.y.getPoint(a.u,_jv); a.q.x+=dt*.6;a.q.z+=dt*.4; _jm.compose(_jv,_jq.setFromEuler(a.q),_js.setScalar(a.s*.56)); JG.eri.setMatrixAt(i,_jm) });JG.eri.instanceMatrix.needsUpdate=true;
   JG.suz.forEach((a,i)=>{ a.u+=dt*.13*Math.max(.02,g.suz); if(a.u>1)a.u-=1; a.e.getPoint(a.u,_jv);a.s.position.copy(_jv);a.s.material.opacity=Math.min(1,Math.sin(kis(a.u,.001,.999)*Math.PI)*3)*kis(g.suz*1.6) });
@@ -2409,7 +2483,8 @@ function hemoKonsol(){ const v=JG.v=hemoDeger(),D=HDUR[HK.d];
   return `<h3>Hemodinamik konsolu</h3><p class="sol">Durumu seçin, basıncı kaydırın, ilaç ekleyin: damarlar ve akım modelde, glomerül içi basınç ile GFH sol üstteki göstergede değişir.</p>
   <div class="sec">${dg}</div>
   <div class="hsl"><label for="hmap">Ortalama arter basıncı</label><b id="hmapy">${HK.map} mmHg</b><input type="range" id="hmap" min="50" max="200" step="5" value="${HK.map}"></div>
-  <div class="sec"><button class="dug" aria-pressed="${!!HK.oto}" data-hoto="1">Otoregülasyon</button>${il}</div>
+  <div class="hoto"><span><b>Otoregülasyon</b><small>İlaç değil: basınç değişince afferent arteriyolün kendi ayarı</small></span><button class="dug" aria-pressed="${!!HK.oto}" data-hoto="1">${HK.oto?'Açık':'Kapalı'}</button></div>
+  <h4 class="hb">İlaç</h4><div class="sec">${il}</div>
   <div class="kart" id="hdeg">${hemoDegisti(v)}</div>
   <div id="hsay">${hemoTablo(v)}</div><canvas id="hgraf" width="440" height="190"></canvas>
   <h3>Hazır klinik senaryolar</h3><div class="sec">${sn}</div>
@@ -2643,6 +2718,505 @@ function hastaAdim(dt) {
 
 </script>
 <script>
+/* MEKANİZMA ZİNCİRLERİ: bir hastalık ya da ilaç seçilince sonucun nedeni adım adım yazılır ve modelde aynı sırayla gösterilir.
+   Adım: "metin" ya da ["metin", {YAPI:[etkinlik, "etiket", içeri_çekilme, çekirdeğe_gitme]}, {eksi, avp, camp}]
+   i: idrarda değişen, k: kanda değişen. Anahtar: hücre|yapı|satır adı. */
+const ZINCIR = {
+/* ================= KALIN ÇIKAN KOL ================= */
+"tal|NKCC2|Furosemid, torasemid, bumetanid": { a: [
+  ["Furosemid proksimal tübülde organik anyon taşıyıcısıyla lümene salgılanır ve NKCC2’ye lümen tarafından bağlanır.", { NKCC2: [0, "inhibe edildi"] }],
+  "Sodyum, potasyum ve klorür hücreye giremez: süzülen sodyumun dörtte biri distale kaçar.",
+  ["Hücreye potasyum girmeyince ROMK’tan lümene geri dönüş durur; lümenin pozitif voltajı söner.", { ROMK: [.18, "potasyum dönmüyor"], CLCKB: [.25, "sekonder azalma"] }, { eksi: .06 }],
+  ["Voltaj olmayınca kalsiyum ve magnezyum hücreler arasından geri alınamaz: hiperkalsiüri ve hipomagnezemi.", { CLD: [.12, "itici voltaj yok"] }],
+  "Medulla interstisyumuna tuz pompalanamaz, gradyan zayıflar: idrar ne yoğunlaştırılır ne seyreltilir.",
+  "Toplayıcı kanala çok sodyum ve akım gelir, hacim kaybı aldosteronu artırır: potasyum ve hidrojen kaybedilir, hipokalemi ve metabolik alkaloz gelişir." ],
+  i: "Na⁺ ↑ · Cl⁻ ↑ · K⁺ ↑ · Ca²⁺ ↑ · Mg²⁺ ↑ · hacim ↑", k: "K⁺ ↓ · HCO₃⁻ ↑ · Mg²⁺ ↓ · hacim ↓ · ürik asit ↑" },
+"tal|NKCC2|Bartter tip 1": { a: [
+  "NKCC2 doğuştan çalışmaz: tablo ömür boyu furosemid almak gibidir.",
+  ["Hücreye potasyum giremez, ROMK’tan lümene geri dönüş durur; lümenin pozitif voltajı oluşmaz.", { ROMK: [.18, "potasyum dönmüyor"], CLCKB: [.25, "sekonder azalma"] }, { eksi: .06 }],
+  ["Kalsiyum ve magnezyum hücreler arasından geri alınamaz: hiperkalsiüri, nefrokalsinoz.", { CLD: [.12, "itici voltaj yok"] }],
+  "Makula densa da tuzu NKCC2 ile algılar: tuz az sanır, renin ve aldosteron yükselir. Hacim kaybı yüzünden tansiyon normal ya da düşüktür.",
+  "Distale kaçan sodyum aldosteron etkisiyle potasyum ve hidrojen karşılığında tutulur: hipokalemik metabolik alkaloz.",
+  "Anne karnında poliüri polihidramniosa ve erken doğuma yol açar." ],
+  i: "Na⁺ ↑ · Cl⁻ ↑ · K⁺ ↑ · Ca²⁺ ↑ · Mg²⁺ ↑", k: "K⁺ ↓ · HCO₃⁻ ↑ · renin ve aldosteron ↑ · tansiyon normal ya da düşük" },
+"tal|ROMK|Bartter tip 2": { a: [
+  ["ROMK çalışmaz: NKCC2’nin hücreye aldığı potasyum lümene geri dönemez.", null, { eksi: .06 }],
+  ["Lümende potasyum tükenince NKCC2 durur; pozitif voltaj da oluşmaz.", { NKCC2: [.22, "lümende potasyum yok"], CLCKB: [.3, "sekonder azalma"], CLD: [.12, "itici voltaj yok"] }],
+  "Sonuç Bartter tip 1 ile aynıdır: tuz kaybı, hiperkalsiüri, yüksek renin ve aldosteron.",
+  "Farkı: ROMK toplayıcı kanalın da potasyum atım yoludur. Yenidoğanda önce geçici hiperkalemi olur; sonra akıma duyarlı BK kanalı devreye girer ve hipokalemi gelişir." ],
+  i: "Na⁺ ↑ · Cl⁻ ↑ · Ca²⁺ ↑ · Mg²⁺ ↑", k: "K⁺ önce ↑ sonra ↓ · HCO₃⁻ ↑ · renin ve aldosteron ↑" },
+"tal|CLCKB|Bartter tip 3": { a: [
+  "ClC-Kb çalışmaz: klorür hücreden kana çıkamaz, hücre içinde birikir.",
+  ["Hücre içi klorür yükselince NKCC2 yavaşlar; potasyum dönüşü ve voltaj azalır.", { NKCC2: [.3, "hücre içi klorür yüksek"], ROMK: [.4, "sekonder azalma"], CLD: [.4, "voltaj azaldı"] }, { eksi: .3 }],
+  "Tuz kaybı, yüksek renin ve aldosteron, hipokalemik metabolik alkaloz.",
+  "ClC-Kb distal kıvrımlı tübülde de klorürün çıkış yoludur. Bu yüzden tablo Gitelman sendromuna benzeyebilir: hipomagnezemi ve hipokalsiüri görülebilir." ],
+  i: "Na⁺ ↑ · Cl⁻ ↑ · K⁺ ↑ · Ca²⁺ değişken", k: "K⁺ ↓ · HCO₃⁻ ↑ · Cl⁻ ↓ · Mg²⁺ ↓ olabilir" },
+"tal|CLCKB|Bartter tip 4a": { a: [
+  "Barttin, ClC-Ka ve ClC-Kb kanallarının zara yerleşmesi için gereken alt birimdir; iki kanal birden çalışmaz.",
+  ["Klorür hücrede birikir, NKCC2 yavaşlar; voltaj azalır.", { NKCC2: [.25, "hücre içi klorür yüksek"], ROMK: [.35, "sekonder azalma"], CLD: [.3, "voltaj azaldı"] }, { eksi: .2 }],
+  "Ağır antenatal tuz kaybı, polihidramnios, hipokalemik metabolik alkaloz.",
+  "Aynı kanallar iç kulakta stria vaskülariste potasyumdan zengin endolenfi oluşturur: sensörinöral sağırlık." ],
+  i: "Na⁺ ↑ · Cl⁻ ↑ · K⁺ ↑", k: "K⁺ ↓ · HCO₃⁻ ↑ · renin ve aldosteron ↑" },
+"tal|CASR|Hiperkalsemi": { h: ['CASR', 'Kalsiyum', 'kz'],  a: [
+  "Kandaki yüksek kalsiyum bazolateral kalsiyum algılayan reseptörü uyarır.",
+  ["Reseptör ROMK ve NKCC2’yi frenler: içeriden verilmiş furosemid gibi.", { NKCC2: [.3, "frenlendi"], ROMK: [.3, "frenlendi"], CLCKB: [.4, "sekonder azalma"] }, { eksi: .15 }],
+  ["Voltaj düşer; kalsiyum ve magnezyum idrara bırakılır. Bu, fazla kalsiyumu atan geri bildirimdir.", { CLD: [.2, "itici voltaj azaldı"] }],
+  "Tuz ve su kaybı olur; toplayıcı kanalda vazopressin yanıtı da azalır: poliüri, hacim kaybı, metabolik alkaloz.",
+  "Hacim kaybı GFH’yi düşürür ve kalsiyum atılımını azaltır: kısır döngü. Tedavinin ilk adımı izotonik sıvıdır." ],
+  i: "Ca²⁺ ↑ · Mg²⁺ ↑ · Na⁺ ↑ · hacim ↑", k: "hacim ↓ · HCO₃⁻ ↑ · K⁺ ↓ · Mg²⁺ ↓" },
+"tal|CASR|Otozomal dominant hipokalsemi": { a: [
+  "Reseptör kazanç mutasyonu taşır: normal kalsiyumu yüksek sanır.",
+  "Paratiroidde parathormonu baskılar: hipokalsemi, parathormon uygunsuz düşük.",
+  ["Kalın çıkan kolda NKCC2 ve ROMK frenlenir; kalsiyum düşükken bile hiperkalsiüri olur.", { NKCC2: [.4, "frenlendi"], ROMK: [.4, "frenlendi"], CLD: [.25, "voltaj azaldı"] }, { eksi: .2 }],
+  "Ağır formda Bartter benzeri tuz kaybı görülür (Bartter tip 5).",
+  "Kalsiyum ve D vitamini verilirken idrar kalsiyumu izlenir: nefrokalsinoz riski yüksektir." ],
+  i: "Ca²⁺ ↑ · Mg²⁺ ↑", k: "Ca²⁺ ↓ · PTH ↓ · Mg²⁺ ↓" },
+"tal|CASR|Ailesel hipokalsiürik hiperkalsemi": { a: [
+  "Reseptör kalsiyumu az algılar.",
+  "Paratiroid parathormonu yeterince baskılayamaz: hafif hiperkalsemi, parathormon normal ya da hafif yüksek.",
+  ["Kalın çıkan kolda fren kalkar: voltaj korunur, kalsiyum ve magnezyum geri alınmaya devam eder.", { CLD: [1.6, "geri alım arttı"] }, { eksi: 1 }],
+  "İdrar kalsiyumu düşüktür: kalsiyum kreatinin klerens oranı 0,01’in altındadır.",
+  "Primer hiperparatiroididen bununla ayrılır; paratiroidektomi gerekmez." ],
+  i: "Ca²⁺ ↓ · Mg²⁺ ↓", k: "Ca²⁺ hafif ↑ · Mg²⁺ hafif ↑ · PTH normal" },
+"tal|CASR|Sinakalset": { a: [
+  "Sinakalset kandan gelir ve reseptörün kalsiyuma duyarlılığını artırır (kalsimimetik).",
+  "Asıl hedefi paratiroiddir: parathormon düşer.",
+  ["Kalın çıkan kolda aynı reseptör NKCC2 ve ROMK’u frenler: idrar kalsiyumu artabilir.", { NKCC2: [.6, "frenlendi"], ROMK: [.6, "frenlendi"], CLD: [.5, "voltaj azaldı"] }, { eksi: .45 }],
+  "Kan kalsiyumu düşer: başlıca yan etkisi hipokalsemidir." ],
+  i: "Ca²⁺ ↑", k: "PTH ↓ · Ca²⁺ ↓" },
+"tal|CLD|Ailesel hipomagnezemi, hiperkalsiüri, nefrokalsinoz": { a: [
+  "Klaudin-16 ve klaudin-19 sıkı bağlantıda katyon seçici poru oluşturur; por çalışmaz.",
+  "Lümenin pozitif voltajı yerindedir, ama kalsiyum ve magnezyum geçecek yol bulamaz.",
+  "İkisi de idrara kaçar: hipomagnezemi ve hiperkalsiüri.",
+  "Nefrokalsinoz ve taş; çocuklukta başlayan ilerleyici kronik böbrek hastalığı. Klaudin-19 retinada da bulunur: ağır göz bulguları." ],
+  i: "Mg²⁺ ↑ · Ca²⁺ ↑", k: "Mg²⁺ ↓ · PTH ↑" },
+"tal|CLD|Aminoglikozid, sisplatin": { a: [
+  "Aminoglikozid bazolateral kalsiyum algılayan reseptörü uyarır; sisplatin tübül hücresine doğrudan toksiktir.",
+  ["NKCC2 ve voltaj azalır, kalsiyum ve magnezyumun paraselüler geri alımı düşer.", { NKCC2: [.5, "frenlendi"], ROMK: [.5, "frenlendi"] }, { eksi: .3 }],
+  "Magnezyum kaybı ilaç kesildikten sonra haftalarca sürebilir.",
+  "Hipomagnezemi, hipokalemi ve hipokalsemiyi de beraberinde getirir; magnezyum yerine konmadan ikisi de düzelmez." ],
+  i: "Mg²⁺ ↑ · Ca²⁺ ↑ · K⁺ ↑", k: "Mg²⁺ ↓ · K⁺ ↓ · Ca²⁺ ↓" },
+"tal|NKCC2|NSAİİ": { a: [
+  "NSAİİ kandan gelir, hücre içinde siklooksijenazı inhibe eder: prostaglandin E2 yapılamaz.",
+  ["Prostaglandin E2 normalde NKCC2’yi frenler; fren kalkınca sodyum geri alımı artar.", { NKCC2: [1.5, "prostaglandin freni kalktı"] }],
+  "Ayrıca proksimal tübülde organik anyon taşıyıcısında furosemidle yarışır: furosemid lümene daha az ulaşır.",
+  "Sonuç: tuz ve su tutulumu, ödem, diüretik direnci, tansiyon yükselmesi; renin baskılandığı için hiperkalemi." ],
+  i: "Na⁺ ↓ · hacim ↓", k: "hacim ↑ · K⁺ ↑ · tansiyon ↑" },
+"tal|NKCC2|Vazopressin": { a: [
+  "Vazopressin kandan gelir ve bazolateral V2 reseptörüne bağlanır.",
+  ["Siklik AMP artar; NKCC2 fosforillenir ve zara daha çok yerleşir.", { NKCC2: [1.7, "zarda arttı"], ROMK: [1.4, "arttı"] }],
+  "Medulla interstisyumuna daha çok tuz pompalanır: gradyan güçlenir.",
+  "Toplayıcı kanalda açılan su kanallarıyla birlikte idrar yoğunlaşır." ],
+  i: "ozmolalite ↑ · hacim ↓", k: "ozmolalite ↓" },
+/* ================= DİSTAL KIVRIMLI TÜBÜL ================= */
+"dkt|NCC|Gitelman sendromu": { a: [
+  "NCC çalışmaz: süzülen sodyum klorürün yüzde 5 ila 7’si distale kaçar. Tablo ömür boyu tiazid almak gibidir.",
+  "Hafif hacim kaybı renin ve aldosteronu yükseltir; tansiyon normal ya da düşüktür.",
+  "Toplayıcı kanala çok sodyum gelir. Aldosteron etkisiyle ENaC’tan tutulurken potasyum ve hidrojen atılır: hipokalemi ve metabolik alkaloz.",
+  ["Hücre içi sodyum düşer, bazolateral sodyum-kalsiyum değiştirici hızlanır; proksimalde de kalsiyum geri alımı artar: hipokalsiüri.", { NCX: [1.6, "hızlandı"], TRPV5: [1.5, "kalsiyum alımı arttı"] }],
+  ["TRPM6 azalır: magnezyum idrara kaçar, hipomagnezemi gelişir. Kramp, tetani, kondrokalsinoz.", { TRPM6: [.3, "azaldı"] }] ],
+  i: "Na⁺ ↑ · Cl⁻ ↑ · K⁺ ↑ · Mg²⁺ ↑ · Ca²⁺ ↓", k: "K⁺ ↓ · HCO₃⁻ ↑ · Mg²⁺ ↓ · renin ve aldosteron ↑ · tansiyon normal ya da düşük" },
+"dkt|NCC|Gordon sendromu": { a: [
+  "WNK1 ve WNK4 kinazları NCC’yi açan anahtardır; KLHL3 ve CUL3 bu kinazları yıkar. Mutasyonda kinaz birikir, NCC aşırı çalışır.",
+  "Distal kıvrımlı tübülde fazla sodyum klorür tutulur: hacim artar, tuza duyarlı hipertansiyon gelişir; renin baskılıdır.",
+  "Toplayıcı kanala az sodyum ve az akım ulaşır: ENaC’a sodyum gelmez, lümen negatifleşemez.",
+  "Potasyum ve hidrojen lümene çekilemez; WNK4 ayrıca ROMK’u azaltır: hiperkalemi ve hiperkloremik metabolik asidoz.",
+  ["Distal kalsiyum geri alımı azalır: hiperkalsiüri.", { TRPV5: [.5, "azaldı"], NCX: [.6, "yavaşladı"] }],
+  "Gitelman sendromunun ayna görüntüsüdür; düşük doz tiazid tabloyu düzeltir." ],
+  i: "Na⁺ ↓ · Cl⁻ ↓ · K⁺ ↓ · H⁺ ↓ · Ca²⁺ ↑", k: "K⁺ ↑ · HCO₃⁻ ↓ · Cl⁻ ↑ · tansiyon ↑ · renin ↓" },
+"dkt|NCC|Tiazid, klortalidon, indapamid": { a: [
+  ["Tiazid proksimal tübülden lümene salgılanır ve NCC’yi lümen tarafından inhibe eder.", { NCC: [0, "inhibe edildi"] }],
+  "Sodyum klorür distale kaçar. Seyreltici segment çalışmadığı için serbest su atılamaz: hiponatremi riski. Medulla gradyanı korunur.",
+  "Toplayıcı kanalda sodyum karşılığında potasyum ve hidrojen atılır: hipokalemi ve metabolik alkaloz.",
+  ["Hücre içi sodyum düşer, sodyum-kalsiyum değiştirici hızlanır; proksimal kalsiyum geri alımı da artar: hipokalsiüri. Taş hastasında yararlıdır.", { NCX: [1.6, "hızlandı"], TRPV5: [1.5, "kalsiyum alımı arttı"] }],
+  ["Uzun kullanımda TRPM6 azalır: hipomagnezemi. Ayrıca hiperürisemi ve hiperglisemi.", { TRPM6: [.4, "azaldı"] }] ],
+  i: "Na⁺ ↑ · Cl⁻ ↑ · K⁺ ↑ · Mg²⁺ ↑ · Ca²⁺ ↓", k: "K⁺ ↓ · Na⁺ ↓ · HCO₃⁻ ↑ · ürik asit ↑ · Ca²⁺ hafif ↑" },
+"dkt|NCC|Takrolimus": { a: [
+  "Takrolimus kandan gelir ve hücre içinde kalsinörini inhibe eder.",
+  ["Kalsinörin NCC’yi defosforile eden frendir; fren kalkınca NCC aşırı çalışır.", { NCC: [1.8, "aşırı aktif"] }],
+  "Tablo edinsel Gordon sendromudur: hipertansiyon, hiperkalemi, hiperkloremik asidoz, hiperkalsiüri.",
+  ["TRPM6 azalır: hipomagnezemi. Tiazid bu tabloyu düzeltir.", { TRPM6: [.4, "azaldı"], TRPV5: [.6, "azaldı"] }] ],
+  i: "Na⁺ ↓ · K⁺ ↓ · Mg²⁺ ↑ · Ca²⁺ ↑", k: "K⁺ ↑ · HCO₃⁻ ↓ · Mg²⁺ ↓ · tansiyon ↑" },
+"dkt|NCC|Potasyumdan fakir beslenme": { a: [
+  ["Plazma potasyumu düşünce bazolateral potasyum kanalından potasyum çıkışı artar, hücre hiperpolarize olur.", { KIR: [1.6, "çıkış arttı"] }],
+  "Klorür hücreden çıkar; hücre içi klorür düşünce WNK kinazları aktifleşir.",
+  ["NCC açılır: sodyum klorür burada tutulur, toplayıcı kanala az sodyum gider ve potasyum korunur.", { NCC: [1.8, "aşırı aktif"] }],
+  "Bedeli tuz tutulumu ve tansiyon yükselmesidir. Potasyumdan zengin beslenme tersini yapar: NCC kapanır, tansiyon düşer." ],
+  i: "Na⁺ ↓ · K⁺ ↓", k: "tansiyon ↑ · K⁺ korunur" },
+"dkt|TRPM6|Hipomagnezemi ve ikincil hipokalsemi": { a: [
+  "TRPM6 distal kıvrımlı tübülde magnezyumun hücreye giriş kapısıdır; bağırsakta da aynı kanal çalışır.",
+  "Magnezyum ne bağırsaktan emilir ne idrardan geri alınır: ağır hipomagnezemi.",
+  "Hipomagnezemi parathormon salınımını ve etkisini bozar: ikincil hipokalsemi, bebeklikte nöbet ve tetani.",
+  "Tedavi yüksek doz ve ömür boyu magnezyumdur." ],
+  i: "Mg²⁺ ↑", k: "Mg²⁺ ↓↓ · Ca²⁺ ↓ · PTH uygunsuz düşük" },
+"dkt|TRPM6|Setuksimab, panitumumab": { a: [
+  "Epidermal büyüme faktörü bazolateral reseptörüne bağlanınca TRPM6 zara yerleşir.",
+  "Setuksimab ve panitumumab kandan gelir, bu reseptörü bloke eder.",
+  "TRPM6 azalır: magnezyum idrara kaçar, hipomagnezemi gelişir.",
+  "Beraberinde hipokalsemi ve hipokalemi görülür; tedavi boyunca magnezyum izlenir." ],
+  i: "Mg²⁺ ↑", k: "Mg²⁺ ↓ · Ca²⁺ ↓ · K⁺ ↓" },
+"dkt|TRPV5|Parathormon, kalsitriol": { a: [
+  "Parathormon kandan gelir, bazolateral reseptörüne bağlanır; kalsitriol hücre içindeki D vitamini reseptörüne bağlanır.",
+  ["TRPV5 kanalı, hücre içi taşıyıcı kalbindin ve bazolateral sodyum-kalsiyum değiştirici artar.", { TRPV5: [1.7, "arttı"], NCX: [1.6, "arttı"] }],
+  "Distalde kalsiyum geri alımı artar. Parathormon aynı anda proksimal tübülde fosfat geri alımını azaltır.",
+  "Primer hiperparatiroidide yine de hiperkalsiüri görülür: süzülen kalsiyum yükü bu kapasiteyi aşar." ],
+  i: "Ca²⁺ ↓ · fosfat ↑", k: "Ca²⁺ ↑ · fosfat ↓" },
+"dkt|KIR|EAST / SeSAME sendromu": { a: [
+  "Kir4.1 bazolateral potasyum kanalıdır: sodyum pompasının içeri aldığı potasyumu geri çıkarır.",
+  ["Kanal çalışmayınca pompa potasyumsuz kalır ve yavaşlar; hücre depolarize olur.", { NKA: [.35, "potasyum dönmüyor"] }],
+  ["NCC de yavaşlar: Gitelman benzeri tuz kaybı, hipokalemi, metabolik alkaloz, hipomagnezemi.", { NCC: [.3, "yavaşladı"], TRPM6: [.4, "azaldı"] }],
+  "Aynı kanal beyinde, iç kulakta ve retinada da bulunur: epilepsi, ataksi, sensörinöral sağırlık." ],
+  i: "Na⁺ ↑ · K⁺ ↑ · Mg²⁺ ↑", k: "K⁺ ↓ · HCO₃⁻ ↑ · Mg²⁺ ↓" },
+/* ================= ESAS HÜCRE ================= */
+"esas|ENaC|Psödohipoaldosteronizm tip 1 (resesif)": { a: [
+  "ENaC çalışmaz: sodyum lümenden hücreye giremez.",
+  ["Lümen negatifleşemez; potasyumu ve hidrojeni lümene çekecek güç kalmaz.", { ROMK_e: [.25, "itici güç yok"] }, { eksi: .1 }],
+  "Tuz kaybı ve hipovolemi; hiperkalemi ve metabolik asidoz.",
+  "Renin ve aldosteron çok yüksektir, ama kanal yanıt veremez.",
+  "ENaC akciğerde, ter bezinde ve kolonda da bozuktur: sistemik formdur, ömür boyu sürer." ],
+  i: "Na⁺ ↑ · K⁺ ↓ · H⁺ ↓", k: "K⁺ ↑ · HCO₃⁻ ↓ · Na⁺ ↓ · hacim ↓ · aldosteron ↑↑" },
+"esas|ENaC|Liddle sendromu": { a: [
+  "ENaC’ın beta ya da gama alt birimindeki mutasyon, kanalı zardan söken Nedd4-2 enziminin bağlanmasını engeller.",
+  "Kanal zarda birikir: sodyum aldosterondan bağımsız olarak sürekli girer.",
+  ["Lümen daha negatif olur: potasyum ROMK’tan, hidrojen komşu interkale hücreden lümene çekilir.", { ROMK_e: [1.7, "atılım arttı"] }, { eksi: 1 }],
+  "Hacim artar: hipertansiyon. Renin ve aldosteron baskılıdır.",
+  "Hipokalemi ve metabolik alkaloz. Spironolakton işe yaramaz; amilorid ya da triamteren kanalı doğrudan kapatır." ],
+  i: "Na⁺ ↓ · K⁺ ↑ · H⁺ ↑", k: "K⁺ ↓ · HCO₃⁻ ↑ · tansiyon ↑ · renin ve aldosteron ↓" },
+"esas|ENaC|Amilorid, triamteren": { a: [
+  ["Amilorid lümenden gelir ve ENaC’ın ağzını tıkar.", { ENaC: [0, "inhibe edildi"] }],
+  "Sodyum hücreye giremez: hafif natriürez.",
+  ["Lümenin negatif yükü azalır.", null, { eksi: .1 }],
+  ["Potasyum ve hidrojen lümene çekilemez: hiperkalemi ve hafif metabolik asidoz riski.", { ROMK_e: [.22, "itici güç yok"] }],
+  "Kullanımı: Liddle sendromu, diüretiğe bağlı hipokalemi ve lityuma bağlı vazopressin direnci (lityumun hücreye girişini keser)." ],
+  i: "Na⁺ ↑ · K⁺ ↓ · H⁺ ↓", k: "K⁺ ↑ · HCO₃⁻ hafif ↓" },
+"esas|ENaC|Trimetoprim, pentamidin": { a: [
+  "Trimetoprim ve pentamidin yapıca amiloride benzer; lümenden gelir, ENaC’ı kapatır.",
+  ["Lümenin negatif yükü azalır; potasyum ve hidrojen atılamaz.", { ROMK_e: [.22, "itici güç yok"] }, { eksi: .1 }],
+  "Hiperkalemi ve hafif metabolik asidoz. Yüksek doz, ileri yaş, böbrek yetmezliği ve RAS blokeri kullanımı riski artırır.",
+  "Trimetoprim ayrıca proksimal tübülde kreatinin salgısını engeller: GFH değişmeden kreatinin yükselir." ],
+  i: "Na⁺ ↑ · K⁺ ↓", k: "K⁺ ↑ · kreatinin ↑ (GFH aynı)" },
+"esas|ENaC|Lityum": { a: [
+  "Lityum sodyum gibi davranır: lümenden ENaC yoluyla hücreye girer.",
+  "Hücrede birikir; glikojen sentaz kinaz 3’ü inhibe eder ve siklik AMP yanıtını köreltir.",
+  ["Akuaporin-2’nin yapımı ve zara yerleşimi azalır.", { AQP2: [.08, "zardan çekildi", 1], AQP3: [.3, ""] }, { camp: .05 }],
+  "Vazopressin olsa da su geri alınamaz: nefrojenik diabetes insipidus, poliüri, hipernatremi riski.",
+  "Amilorid lityumun giriş kapısını kapatır ve tabloyu hafifletir." ],
+  i: "hacim ↑ · ozmolalite ↓", k: "Na⁺ ↑ (su alınmazsa)" },
+"esas|ENaC|Aldosteron": { a: [
+  ["Aldosteron yağda çözünür: kandan gelir, bazolateral zarı geçer ve sitoplazmadaki mineralokortikoid reseptöre bağlanır.", { MR: [1.8, "aldosteron bağlandı"] }],
+  ["Hormon ile reseptör birlikte çekirdeğe gider. SGK1 yapılır; ENaC’ı zardan söken Nedd4-2 susturulur.", { MR: [1.8, "çekirdeğe gidiyor", 0, 1] }],
+  ["ENaC ve sodyum pompası artar: sodyum daha çok tutulur, hacim ve tansiyon yükselir.", { ENaC: [1.8, "arttı"], NKA: [1.5, "arttı"] }],
+  ["Lümen daha negatif olur.", null, { eksi: 1 }],
+  ["Negatif lümen potasyumu ROMK’tan lümene çeker: hipokalemi.", { ROMK_e: [1.8, "atılım arttı"] }],
+  "Komşu alfa interkale hücrede hidrojen pompası uyarılır, negatif lümen hidrojen atılımını kolaylaştırır. Hipokalemi amonyak yapımını da artırır: metabolik alkaloz." ],
+  i: "Na⁺ ↓ · K⁺ ↑ · H⁺ ve NH₄⁺ ↑", k: "K⁺ ↓ · HCO₃⁻ ↑ · hacim ve tansiyon ↑ · renin ↓" },
+"esas|MR|Görünürde mineralokortikoid fazlalığı": { h: ['MR', 'Kortizol', 'k'],  a: [
+  "Kortizol mineralokortikoid reseptöre aldosteron kadar iyi bağlanır ve kanda çok daha fazladır.",
+  "Esas hücre kendini 11-beta hidroksisteroid dehidrogenaz tip 2 ile korur: kortizolü etkisiz kortizona çevirir.",
+  ["Enzim eksikse kortizol reseptörü doldurur; reseptör çekirdeğe gider.", { MR: [1.8, "kortizol bağlandı", 0, 1] }],
+  ["ENaC artar, lümen negatifleşir; potasyum ve hidrojen atılır.", { ENaC: [1.8, "arttı"], ROMK_e: [1.8, "atılım arttı"], NKA: [1.5, "arttı"] }, { eksi: 1 }],
+  "Tablo aldosteron fazlalığıyla aynıdır: hipertansiyon, hipokalemi, metabolik alkaloz. Ama renin de aldosteron da düşüktür." ],
+  i: "Na⁺ ↓ · K⁺ ↑ · H⁺ ↑ · kortizol/kortizon oranı ↑", k: "K⁺ ↓ · HCO₃⁻ ↑ · tansiyon ↑ · renin ve aldosteron ↓" },
+"esas|MR|Meyan kökü": { a: [
+  "Meyan kökündeki glisiretinik asit, kortizolü kortizona çeviren 11-beta hidroksisteroid dehidrogenaz tip 2’yi inhibe eder.",
+  ["Kortizol yıkılamaz ve mineralokortikoid reseptörü doldurur; reseptör çekirdeğe gider.", { MR: [1.8, "kortizol bağlandı", 0, 1] }],
+  ["ENaC artar, lümen negatifleşir; potasyum ve hidrojen atılır.", { ENaC: [1.8, "arttı"], ROMK_e: [1.8, "atılım arttı"] }, { eksi: 1 }],
+  "Hipertansiyon, hipokalemi, metabolik alkaloz; renin ve aldosteron düşük. Öyküde meyan şerbeti, meyanlı şekerleme ya da çiğneme tütünü sorulur." ],
+  i: "Na⁺ ↓ · K⁺ ↑ · H⁺ ↑", k: "K⁺ ↓ · HCO₃⁻ ↑ · tansiyon ↑ · renin ve aldosteron ↓" },
+"esas|MR|Fludrokortizon": { a: [
+  ["Fludrokortizon sentetik mineralokortikoiddir: kandan gelir, hücreye girer, reseptöre bağlanır.", { MR: [1.8, "uyarıldı", 0, 1] }],
+  ["ENaC ve sodyum pompası artar: sodyum tutulur, potasyum ve hidrojen atılır.", { ENaC: [1.7, "arttı"], ROMK_e: [1.7, "atılım arttı"] }, { eksi: 1 }],
+  "Kullanımı: Addison hastalığı, hiporeninemik hipoaldosteronizm, ortostatik hipotansiyon.",
+  "Yan etkileri etkisinin uzantısıdır: hipertansiyon, ödem, hipokalemi." ],
+  i: "Na⁺ ↓ · K⁺ ↑", k: "K⁺ ↓ · hacim ↑" },
+"esas|MR|Spironolakton, eplerenon, finerenon": { a: [
+  ["Spironolakton kandan gelir, hücreye girer ve mineralokortikoid reseptörde aldosteronun yerini tutar.", { MR: [0, "bloke edildi"] }],
+  ["Reseptör çekirdeğe gidemez: ENaC ve sodyum pompası azalır.", { ENaC: [.3, "azaldı"], NKA: [.7, "azaldı"] }],
+  ["Lümenin negatif yükü azalır.", null, { eksi: .3 }],
+  ["Potasyum ve hidrojen atılımı düşer: hiperkalemi ve hafif metabolik asidoz.", { ROMK_e: [.3, "itici güç azaldı"] }],
+  "Etkisi günler içinde yerleşir. Kullanımı: primer aldosteronizm, dirençli hipertansiyon, kalp yetmezliği, sirozda asit. Finerenon steroid yapıda olmayan türüdür." ],
+  i: "Na⁺ ↑ · K⁺ ↓ · H⁺ ↓", k: "K⁺ ↑ · HCO₃⁻ hafif ↓" },
+"esas|MR|Primer aldosteronizm": { h: ['MR', 'Aldosteron', 'k'],  a: [
+  ["Adrenal bez renin baskılı olduğu halde aldosteron salgılar. Aldosteron kandan gelir, hücre içindeki reseptöre bağlanır; çift çekirdeğe gider.", { MR: [1.9, "aldosteron bağlandı", 0, 1] }],
+  ["ENaC ve sodyum pompası artar: sodyum tutulur, hacim ve tansiyon yükselir.", { ENaC: [1.8, "arttı"], NKA: [1.5, "arttı"] }],
+  ["Lümen negatifleşir; potasyum ROMK’tan lümene çekilir: hipokalemi.", { ROMK_e: [1.8, "atılım arttı"] }, { eksi: 1 }],
+  "Komşu alfa interkale hücreden hidrojen atılımı artar: metabolik alkaloz.",
+  "Birkaç gün sonra basınç natriürezi devreye girer (aldosteron kaçışı): ödem olmaz, hipertansiyon kalır.",
+  "Tarama: aldosteron renin oranı. Tedavi: tek taraflı adenomda cerrahi, iki taraflı hiperplazide mineralokortikoid reseptör blokeri." ],
+  i: "Na⁺ ↓ sonra dengede · K⁺ ↑ · H⁺ ↑", k: "K⁺ ↓ · HCO₃⁻ ↑ · tansiyon ↑ · renin ↓ · aldosteron ↑" },
+"esas|MR|Addison hastalığı": { a: [
+  ["Adrenal korteks aldosteron yapamaz: mineralokortikoid reseptör boş kalır.", { MR: [.15, "aldosteron yok"] }],
+  ["ENaC ve sodyum pompası azalır: tuz kaybı, hipovolemi, hipotansiyon.", { ENaC: [.3, "azaldı"], NKA: [.7, "azaldı"] }],
+  ["Lümen negatifleşemez: potasyum ve hidrojen atılamaz, hiperkalemi ve hafif asidoz.", { ROMK_e: [.3, "itici güç yok"] }, { eksi: .15 }],
+  "Kortizol eksikliği ve hipovolemi vazopressini artırır: hiponatremi. Renin yüksektir." ],
+  i: "Na⁺ ↑ · K⁺ ↓", k: "K⁺ ↑ · Na⁺ ↓ · HCO₃⁻ ↓ · hacim ↓ · renin ↑" },
+"esas|MR|Psödohipoaldosteronizm tip 1 (dominant)": { a: [
+  "Mineralokortikoid reseptörün bir kopyası çalışmaz: aldosteron bağlanır, ama yanıt yetersiz kalır.",
+  ["ENaC yeterince artamaz: tuz kaybı, hiperkalemi, metabolik asidoz.", { ENaC: [.4, "azaldı"], ROMK_e: [.4, "itici güç azaldı"] }, { eksi: .3 }],
+  "Renin ve aldosteron çok yüksektir.",
+  "Yalnız böbrek etkilenir ve tablo yaşla düzelir; resesif (ENaC) formdan bununla ayrılır." ],
+  i: "Na⁺ ↑ · K⁺ ↓", k: "K⁺ ↑ · HCO₃⁻ ↓ · aldosteron ↑↑" },
+"esas|ROMK_e|Heparin, NSAİİ": { a: [
+  "Heparin adrenalde aldosteron sentezini baskılar; NSAİİ renin salınımını azaltır.",
+  ["Aldosteron düşer: mineralokortikoid reseptör boş kalır.", { MR: [.25, "aldosteron azaldı"] }],
+  ["ENaC azalır, lümen negatifleşemez; potasyum atılamaz.", { ENaC: [.4, "azaldı"], ROMK_e: [.3, "itici güç azaldı"] }, { eksi: .3 }],
+  "Hiperkalemi ve hafif asidoz: hiporeninemik hipoaldosteronizm, tip 4 renal tübüler asidoz. Diyabetik ve yaşlı hastada risk yüksektir." ],
+  i: "K⁺ ↓", k: "K⁺ ↑ · HCO₃⁻ hafif ↓" },
+"esas|ROMK_e|Amfoterisin B": { a: [
+  "Amfoterisin B lümen zarındaki sterollere yapışır ve zarda por açar.",
+  ["Potasyum porlardan lümene kaçar: hipokalemi.", { ROMK_e: [1.6, "pordan kaçak"] }],
+  "Komşu interkale hücrenin lümene attığı hidrojen porlardan geri sızar: distal renal tübüler asidoz.",
+  "Magnezyum da kaybedilir; afferent vazokonstriksiyon GFH’yi düşürür. Tuz yüklemesi toksisiteyi azaltır." ],
+  i: "K⁺ ↑ · Mg²⁺ ↑ · pH ↑", k: "K⁺ ↓ · Mg²⁺ ↓ · HCO₃⁻ ↓" },
+"esas|ROMK_e|Hiperkalemi": { a: [
+  "Potasyum atılımı üç şeye bağlıdır: aldosteron, distale ulaşan sodyum ve akım hızı.",
+  ["Aldosteron eksikse ya da ENaC kapalıysa lümen negatifleşmez.", null, { eksi: .2 }],
+  "Distale sodyum ve akım gelmiyorsa (hacim kaybı, ileri böbrek yetmezliği) salgılanan potasyum lümenden süpürülemez.",
+  "Potasyum atılamaz: hiperkalemi. Hiperkalemi proksimalde amonyak yapımını baskılar, asidoz eklenir (tip 4 renal tübüler asidoz)." ],
+  i: "K⁺ ↓ · NH₄⁺ ↓", k: "K⁺ ↑ · HCO₃⁻ ↓" },
+"esas|ROMK_e|Hipokalemi": { a: [
+  ["Aldosteron fazlalığı ENaC’ı artırır, lümeni negatifleştirir.", { ENaC: [1.7, "arttı"] }, { eksi: 1 }],
+  "Diüretikler distale ulaşan sodyumu ve akımı artırır; emilmeyen anyonlar (bikarbonat, ketoasit) lümeni daha da negatif yapar.",
+  "Hipomagnezemide hücre içi magnezyum ROMK’un ağzını tıkayamaz: potasyum kaçağı sürer.",
+  "Bu yüzden magnezyum yerine konmadan hipokalemi düzelmez." ],
+  i: "K⁺ ↑", k: "K⁺ ↓" },
+"esas|V2R|X’e bağlı vazopressin direnci": { a: [
+  ["V2 reseptörü çalışmaz: vazopressin bazolateral zara gelir, ama sinyal oluşmaz.", null, { camp: 0 }],
+  ["Siklik AMP artmaz; akuaporin-2 kesecikleri lümen zarına taşınamaz.", { AQP2: [.05, "zara taşınamıyor", 1], AQP3: [.3, ""] }],
+  "Toplayıcı kanal suya geçirgen olamaz: seyreltik idrar olduğu gibi atılır.",
+  "Poliüri ve polidipsi; suya ulaşamayan erkek bebekte hipernatremi ve ateş. Desmopressine yanıt yoktur.",
+  "Tiazid ve tuz kısıtlaması proksimal geri alımı artırarak idrar hacmini azaltır." ],
+  i: "hacim ↑↑ · ozmolalite ↓", k: "Na⁺ ↑ (su alınmazsa) · vazopressin ↑" },
+"esas|AQP2|Vazopressin direnci (AQP2)": { a: [
+  "Vazopressin ve reseptörü sağlamdır, siklik AMP artar; bozuk olan su kanalının kendisidir.",
+  "Akuaporin-2 zara yerleşemez ya da suyu geçiremez.",
+  "Toplayıcı kanal suya geçirgen olamaz: poliüri, polidipsi, hipernatremi riski.",
+  "Desmopressine yanıt yoktur. Tedavi: bol su, tuz kısıtlaması, tiazid, gerekirse amilorid ya da indometazin." ],
+  i: "hacim ↑↑ · ozmolalite ↓", k: "Na⁺ ↑ (su alınmazsa)" },
+"esas|AQP2|Edinsel vazopressin direnci": { a: [
+  "Lityum ENaC’tan hücreye girer ve siklik AMP yanıtını köreltir.",
+  "Hipokalemi ve hiperkalsemi akuaporin-2 yapımını azaltır; hiperkalsemi ayrıca medulla gradyanını zayıflatır.",
+  "Vazopressin olsa da su geri alınamaz: poliüri, noktüri.",
+  "Neden düzeltilince çoğu geri döner; uzun süreli lityumda kalıcı olabilir." ],
+  i: "hacim ↑ · ozmolalite ↓", k: "Na⁺ normal ya da ↑" },
+"esas|AQP2|Uygunsuz ADH sendromu": { a: [
+  ["Vazopressin, serum ozmolalitesi düşük olduğu halde salınmaya devam eder.", null, { camp: .9 }],
+  ["Akuaporin-2 sürekli zardadır: su geri alınır, idrar uygunsuz yoğundur (100 mOsm/kg üstü).", { AQP2: [1.8, "sürekli zarda"], AQP3: [1.5, ""] }],
+  "Su tutulur: hiponatremi. Hafif hacim artışı sodyum atılımını artırır: idrar sodyumu 30 mmol/L üstündedir, ödem olmaz.",
+  "Ürik asit ve üre düşüktür.",
+  "Tedavi: sıvı kısıtlaması, tuz ve üre, gerekirse tolvaptan. Sodyum yavaş düzeltilir." ],
+  i: "ozmolalite ↑ · Na⁺ > 30 mmol/L", k: "Na⁺ ↓ · ozmolalite ↓ · ürik asit ↓" },
+"esas|V2R|Nefrojenik uygunsuz antidiürez": { a: [
+  ["V2 reseptörü kazanç mutasyonu taşır: vazopressin olmadan da sinyal verir.", null, { camp: .9, avp: 0 }],
+  ["Akuaporin-2 sürekli zardadır; su geri alınır.", { AQP2: [1.8, "sürekli zarda"] }],
+  "Tablo uygunsuz ADH sendromuyla aynıdır: hiponatremi, yoğun idrar. Ama vazopressin ölçülemeyecek kadar düşüktür.",
+  "Vaptanlar işe yaramayabilir; tedavi sıvı kısıtlaması ve üredir." ],
+  i: "ozmolalite ↑", k: "Na⁺ ↓ · vazopressin ↓" },
+"esas|V2R|Tolvaptan, konivaptan": { a: [
+  ["Tolvaptan kandan gelir ve bazolateral V2 reseptöründe vazopressinin yerini tutar.", { V2R: [0, "bloke edildi"] }, { avp: 0 }],
+  ["Siklik AMP düşer; akuaporin-2 zardan çekilir, kesecikte bekler.", { AQP2: [.03, "zardan çekildi", 1], AQP3: [.3, ""] }, { camp: 0 }],
+  "Su geri alınamaz: elektrolitsiz su atılır (akuarez), serum sodyumu yükselir.",
+  "Kullanımı: uygunsuz ADH sendromu ve kalp yetmezliğinde hiponatremi. Polikistik böbrekte siklik AMP’yi düşürerek kist büyümesini yavaşlatır.",
+  "Dikkat: sodyum hızlı yükselirse ozmotik demiyelinizasyon; karaciğer toksisitesi." ],
+  i: "hacim ↑↑ · ozmolalite ↓ · Na⁺ değişmez", k: "Na⁺ ↑ · ozmolalite ↑" },
+"esas|V2R|Desmopressin": { a: [
+  ["Desmopressin V2 reseptörüne seçici vazopressin benzeridir: kandan gelir, reseptörü uyarır.", { V2R: [1.8, "uyarıldı"] }, { camp: .9 }],
+  ["Siklik AMP artar; akuaporin-2 kesecikleri lümen zarına yerleşir.", { AQP2: [1.8, "zara yerleşti"], AQP3: [1.5, ""] }],
+  "Su geri alınır, idrar yoğunlaşır.",
+  "Kullanımı: santral diabetes insipidus, gece işemesi, von Willebrand hastalığı; hiponatremi hızlı düzelirken fren olarak.",
+  "Yan etkisi su tutulumu ve hiponatremidir." ],
+  i: "hacim ↓ · ozmolalite ↑", k: "Na⁺ ↓ riski" },
+/* ================= İNTERKALE HÜCRELER ================= */
+"alfa|HATP|Distal RTA, sağırlıkla": { a: [
+  "Vakuoler hidrojen pompası çalışmaz: alfa interkale hücre lümene hidrojen atamaz.",
+  "İdrar asitleşemez: asidozda bile idrar pH’sı 5,5’in üstünde kalır. Amonyum atılamaz, idrar anyon açığı pozitiftir.",
+  ["Günlük asit yükü birikir: normal anyon açıklı, hiperkloremik metabolik asidoz.", { AE1: [.3, "bikarbonat üretilemiyor"] }],
+  "Hidrojen atılamayınca sodyum karşılığında potasyum atılır: hipokalemi.",
+  "Asidoz kemikten kalsiyum çözer ve idrar sitratını azaltır; alkali idrarda kalsiyum fosfat çöker: nefrokalsinoz ve taş.",
+  "Aynı pompa iç kulakta da çalışır: sensörinöral sağırlık." ],
+  i: "pH > 5,5 · NH₄⁺ ↓ · K⁺ ↑ · Ca²⁺ ↑ · sitrat ↓", k: "HCO₃⁻ ↓ · Cl⁻ ↑ · K⁺ ↓ · anyon açığı normal" },
+"alfa|HATP|Sjögren sendromu": { a: [
+  "Otoimmün hasarda hidrojen pompası lümen zarında bulunmaz: edinsel distal renal tübüler asidoz.",
+  "İdrar asitleşemez: idrar pH’sı 5,5’in üstünde, amonyum düşük.",
+  ["Normal anyon açıklı metabolik asidoz ve hipokalemi; hipokalemi felce varacak kadar ağır olabilir.", { AE1: [.3, "bikarbonat üretilemiyor"] }],
+  "Nefrokalsinoz ve taş eşlik eder. Tedavi alkali ve potasyumdur." ],
+  i: "pH > 5,5 · NH₄⁺ ↓ · K⁺ ↑", k: "HCO₃⁻ ↓ · K⁺ ↓↓" },
+"alfa|AE1|Ailesel distal RTA (SLC4A1)": { a: [
+  "AE1 bazolateralde bikarbonatı kana verir, karşılığında klorür alır.",
+  ["Çalışmayınca bikarbonat hücrede birikir, hücre alkalileşir; pompaya hidrojen sağlanamaz.", { HATP: [.3, "hidrojen yok"], HKATP: [.4, "hidrojen yok"] }],
+  "İdrar asitleşemez: normal anyon açıklı metabolik asidoz, hipokalemi, nefrokalsinoz.",
+  "AE1 eritrositte de bulunur (bant 3): resesif formda sferositoz ya da ovalositoz eşlik edebilir." ],
+  i: "pH > 5,5 · NH₄⁺ ↓ · K⁺ ↑", k: "HCO₃⁻ ↓ · K⁺ ↓" },
+"alfa|HATP|Aldosteron fazlalığı": { h: ['HATP', 'Aldosteron', 'k'],  a: [
+  "Aldosteron kandan gelir ve hücre içindeki reseptörüne bağlanır.",
+  ["Hidrojen pompası uyarılır. Komşu esas hücrede ENaC arttığı için lümen daha negatiftir; hidrojen atılımı kolaylaşır.", { HATP: [1.8, "uyarıldı"] }],
+  ["Atılan her hidrojen için kana bir bikarbonat verilir.", { AE1: [1.6, "arttı"] }],
+  ["Eşlik eden hipokalemi proksimalde amonyak yapımını artırır ve H⁺/K⁺-ATPaz’ı uyarır: alkaloz sürer.", { HKATP: [1.6, "uyarıldı"], RHCG: [1.5, "amonyak arttı"] }],
+  "Sonuç: metabolik alkaloz ve hipokalemi. İdrar klorürü yüksektir; tuz vermekle düzelmez." ],
+  i: "H⁺ ve NH₄⁺ ↑ · K⁺ ↑ · Cl⁻ > 20 mmol/L", k: "HCO₃⁻ ↑ · K⁺ ↓ · tansiyon ↑" },
+"alfa|HATP|Amfoterisin B": { a: [
+  "Amfoterisin B lümen zarında por açar.",
+  ["Pompanın lümene attığı hidrojen porlardan hücreye geri sızar.", { HATP: [.5, "hidrojen geri sızıyor"] }],
+  "Pompa sağlamdır, ama pH gradyanı kurulamaz: distal renal tübüler asidoz.",
+  "Hipokalemi ve hipomagnezemi eşlik eder." ],
+  i: "pH ↑ · K⁺ ↑ · Mg²⁺ ↑", k: "HCO₃⁻ ↓ · K⁺ ↓ · Mg²⁺ ↓" },
+"alfa|HATP|Amilorid": { a: [
+  "Amilorid bu hücreye değil, komşu esas hücredeki ENaC’a etki eder.",
+  ["Lümenin negatif yükü azalır; hidrojen pompası daha büyük bir elektrik yokuşuna karşı çalışır.", { HATP: [.4, "itici güç azaldı"] }],
+  "Hidrojen ve potasyum birlikte tutulur: hiperkalemik metabolik asidoz (voltaja bağlı tip).",
+  "Aynı tablo trimetoprim, idrar yolu tıkanması ve orak hücre nefropatisinde de görülür." ],
+  i: "H⁺ ↓ · K⁺ ↓", k: "HCO₃⁻ ↓ · K⁺ ↑" },
+"alfa|HKATP|Potasyum eksikliği": { a: [
+  ["Potasyum eksikliğinde H⁺/K⁺-ATPaz artar: lümenden potasyum alır, karşılığında hidrojen atar.", { HKATP: [1.8, "arttı"] }],
+  ["Potasyum korunur, ama hidrojen kaybı artar; proksimalde amonyak yapımı da yükselir.", { RHCG: [1.5, "amonyak arttı"], AE1: [1.5, "arttı"] }],
+  "Bu yüzden hipokalemi metabolik alkalozu sürdürür.",
+  "Potasyum yerine konmadan alkaloz düzelmez." ],
+  i: "H⁺ ve NH₄⁺ ↑ · K⁺ ↓", k: "HCO₃⁻ ↑" },
+"beta|PEND|Klorür eksikliği alkalozu": { a: [
+  "Pendrin lümenden klorür alır, karşılığında bikarbonat atar: böbreğin baz atma yoludur.",
+  ["Kusma ya da diüretikle klorür kaybedilince distale klorür gelmez; pendrin çalışamaz.", { PEND: [.15, "lümende klorür yok"] }],
+  "Bikarbonat atılamaz; hacim kaybı ve aldosteron da alkalozu sürdürür.",
+  "İdrar klorürü 20 mmol/L’nin altındadır. Sodyum klorür verilince pendrin çalışır ve alkaloz düzelir: tuza yanıtlı alkaloz." ],
+  i: "Cl⁻ < 20 mmol/L · pH paradoksal asit", k: "HCO₃⁻ ↑ · Cl⁻ ↓ · K⁺ ↓" },
+"beta|PEND|Pendred sendromu": { a: [
+  "Pendrin çalışmaz: beta interkale hücre bikarbonat atamaz, klorür geri alamaz.",
+  "Olağan koşulda fark edilmez.",
+  "Baz yükü ya da klorür kaybı gelince (kusma, tiazid) alkaloz beklenenden ağır olur.",
+  "Pendrin iç kulakta ve tiroitte de bulunur: sensörinöral sağırlık ve guatr." ],
+  i: "HCO₃⁻ atılamaz", k: "HCO₃⁻ ↑ (tetikleyiciyle)" },
+/* ================= PROKSİMAL TÜBÜL ================= */
+"pt1|KA4|Asetazolamid": { a: [
+  ["Asetazolamid fırçamsı kenardaki karbonik anhidraz IV’ü ve hücre içindeki karbonik anhidraz II’yi inhibe eder.", { KA4: [0, "inhibe edildi"] }],
+  ["Lümende karbonik asit suya ve karbondioksite ayrışamaz: süzülen bikarbonat geri alınamaz.", { NHE3: [.4, "hidrojen azaldı"] }],
+  ["Hücre içinde hidrojen ve bikarbonat üretimi azalır; bazolateral NBCe1 yavaşlar.", { NBC: [.3, "bikarbonat azaldı"] }],
+  "Bikarbonat sodyumla birlikte idrara çıkar: idrar alkalileşir, normal anyon açıklı metabolik asidoz gelişir.",
+  "Distale giden sodyum bikarbonat potasyum atılımını artırır: hipokalemi. Asidoz derinleştikçe süzülen bikarbonat azalır; etki kendini sınırlar.",
+  "Kullanımı: metabolik alkaloz, yükseklik hastalığı, glokom, idrarı alkalileştirme." ],
+  i: "HCO₃⁻ ↑ · Na⁺ ↑ · K⁺ ↑ · pH ↑", k: "HCO₃⁻ ↓ · Cl⁻ ↑ · K⁺ ↓" },
+"pt1|SGLT2|Dapagliflozin, empagliflozin": { a: [
+  ["Gliflozin süzülür ve salgılanır; SGLT2’yi lümen tarafından inhibe eder.", { SGLT2: [0, "inhibe edildi"] }],
+  ["Glukoz ve onunla birlikte sodyum geri alınamaz: glukozüri, ozmotik diürez, hafif natriürez.", { GLUT2: [.3, "glukoz gelmiyor"] }],
+  "S3 segmentindeki SGLT1 glukozun bir bölümünü toplar; günde 60 ila 80 gram glukoz atılır.",
+  "Makula densaya daha çok sodyum klorür ulaşır: tübüloglomerüler geri bildirim afferent arteriyolü daraltır, glomerül içi basınç düşer.",
+  "GFH başta biraz düşer, uzun vadede korunur. Ürik asit düşer, magnezyum hafif yükselir.",
+  "Dikkat: genital mantar enfeksiyonu ve öglisemik ketoasidoz." ],
+  i: "glukoz ↑↑ · Na⁺ ↑ · hacim ↑ · ürat ↑", k: "glukoz ↓ · ürik asit ↓ · Mg²⁺ hafif ↑ · hematokrit ↑" },
+"pt1|SGLT2|Diyabetik hiperfiltrasyon": { a: [
+  ["Hiperglisemide süzülen glukoz artar; SGLT2 daha çok glukoz ve sodyum geri alır.", { SGLT2: [1.8, "aşırı aktif"], GLUT2: [1.6, "arttı"] }],
+  "Makula densaya az sodyum klorür ulaşır: geri bildirim susar, afferent arteriyol genişler.",
+  "Glomerül içi basınç ve GFH artar: hiperfiltrasyon.",
+  "Yıllar içinde podosit hasarı, albüminüri ve skleroz gelişir. SGLT2 inhibitörü bu zinciri ilk halkasından keser." ],
+  i: "glukoz eşik aşılınca ↑", k: "GFH ↑ · glomerül içi basınç ↑" },
+"pt1|NAPI|X’e bağlı hipofosfatemi": { h: ['NAPI', 'FGF23', 'kz'],  a: [
+  "PHEX bozukluğunda kemikten çok FGF23 salınır.",
+  ["FGF23 kandan gelir; bazolateral FGF reseptörü ve klotho üzerinden NaPi-IIa’yı zardan çeker.", { NAPI: [.2, "zardan çekildi"] }],
+  "Fosfat idrara kaçar: hipofosfatemi.",
+  "FGF23 ayrıca 1-alfa hidroksilazı baskılar: kalsitriol uygunsuz düşük kalır, bağırsaktan fosfat emilimi de azalır.",
+  "Sonuç raşitizm ve osteomalazi. Burosumab FGF23’ü bağlar." ],
+  i: "fosfat ↑", k: "fosfat ↓ · FGF23 ↑ · kalsitriol uygunsuz düşük · Ca²⁺ ve PTH normal" },
+"pt1|NAPI|Hiperparatiroidi": { h: ['NAPI', 'Parathormon', 'kz'],  a: [
+  "Parathormon kandan gelir ve reseptörüne bağlanır.",
+  ["NaPi-IIa zardan çekilir ve yıkılır: fosfat geri alınamaz.", { NAPI: [.2, "zardan çekildi"] }],
+  ["Parathormon NHE3’ü de frenler: hafif bikarbonat kaybı, hiperkloremik asidoza eğilim.", { NHE3: [.7, "frenlendi"] }],
+  "Fosfatüri ve hipofosfatemi; distalde kalsiyum geri alımı artar, 1-alfa hidroksilaz uyarılır." ],
+  i: "fosfat ↑ · HCO₃⁻ hafif ↑", k: "fosfat ↓ · Ca²⁺ ↑ · kalsitriol ↑" },
+"pt1|MEG|Fanconi sendromu": { a: [
+  ["Proksimal hücrenin enerjisi ya da zar trafiği bozulur; sodyuma bağlı bütün taşıyıcılar birlikte aksar.", { SGLT2: [.3, "aksadı"], NAPI: [.3, "aksadı"], NHE3: [.4, "aksadı"], NKA: [.5, "enerji yok"] }],
+  "Glukoz, fosfat, ürat, amino asit ve bikarbonat birlikte idrara kaçar.",
+  "Kan şekeri normalken glukozüri, hipofosfatemi, hipoürisemi, proksimal renal tübüler asidoz, hipokalemi ve düşük molekül ağırlıklı proteinüri.",
+  "Nedenler: sistinoz, miyelom hafif zincirleri, tenofovir, ifosfamid, ağır metaller." ],
+  i: "glukoz ↑ · fosfat ↑ · ürat ↑ · amino asit ↑ · HCO₃⁻ ↑ · küçük protein ↑", k: "fosfat ↓ · ürik asit ↓ · HCO₃⁻ ↓ · K⁺ ↓" },
+"pt1|NBC|İzole proksimal RTA": { a: [
+  "NBCe1 bikarbonatı hücreden kana taşır; çalışmayınca bikarbonat hücrede birikir.",
+  ["Hücre alkalileşir, NHE3 lümene hidrojen atamaz: süzülen bikarbonat geri alınamaz.", { NHE3: [.4, "hidrojen yok"] }],
+  "Bikarbonat idrara kaçar. Serum bikarbonatı yeni eşiğe (yaklaşık 15 mmol/L) inince kaçak durur ve idrar yeniden asitleşebilir.",
+  "Distale giden bikarbonat potasyum kaybettirir: hipokalemi; alkali verilince artar.",
+  "NBCe1 gözde de bulunur: bant keratopati, katarakt, glokom." ],
+  i: "HCO₃⁻ ↑ (eşik üstünde) · K⁺ ↑", k: "HCO₃⁻ ↓ (yaklaşık 15) · K⁺ ↓ · Cl⁻ ↑" },
+"pt1|NHE3|Kontraksiyon alkalozu": { h: ['NHE3', 'Anjiyotensin II', 'kz'],  a: [
+  "Hacim kaybında anjiyotensin II kandan gelir ve NHE3’ü uyarır.",
+  ["Daha çok sodyum ve onunla birlikte bikarbonat geri alınır.", { NBC: [1.6, "arttı"], NKA: [1.4, "arttı"] }],
+  "Aldosteron distalde hidrojen ve potasyum atılımını artırır; klorür eksikliği bikarbonat atılımını engeller.",
+  "Alkaloz, hacim ve klorür yerine konana dek sürer: idrar klorürü düşüktür." ],
+  i: "Cl⁻ < 20 mmol/L · Na⁺ ↓", k: "HCO₃⁻ ↑ · K⁺ ↓" },
+/* ================= İNCE KOLLAR VE İÇ MEDULLA ================= */
+"iik|AQP1|AQP1 eksikliği": { a: [
+  "İnce inen kol suya çok geçirgendir: su akuaporin-1’den çıkar, lümendeki sıvı kulp ucuna doğru yoğunlaşır.",
+  "Akuaporin-1 yoksa su çıkamaz: karşı akım çoğaltıcısı zayıflar.",
+  "Normal koşulda belirti olmaz; susuz kalınca idrar en çok 450 mOsm/kg dolayına çıkabilir.",
+  "Colton kan grubu antijeni akuaporin-1’in üzerindedir: Colton-null kişilerde görülür." ],
+  i: "susuzlukta ozmolalite yeterince ↑ olamaz", k: "değişmez" },
+"iik|AQP1b|Orak hücre nefropatisi": { a: [
+  "Medulla hipoksik, asidik ve hipertoniktir: orak hemoglobin en kolay burada polimerleşir.",
+  "Oraklaşan eritrositler vasa rektayı tıkar; iç medulla ve papilla iskemik kalır.",
+  "Karşı akım değişimi bozulur, medulla gradyanı kurulamaz: ilk bulgu yoğunlaştırma bozukluğu ve gece idrara kalkmadır.",
+  "Sonra papiller nekroz ve hematüri, hiperkalemik renal tübüler asidoz, glomerüler hiperfiltrasyon ve albüminüri eklenir." ],
+  i: "ozmolalite ↓ · hematüri", k: "K⁺ ↑ ve HCO₃⁻ ↓ olabilir" },
+"iik|AQP1b|Papiller nekroz": { a: [
+  "Papillayı yalnız vasa rekta besler; kan akımı düşük, oksijen basıncı çok düşüktür.",
+  "Analjezikler prostaglandine bağlı medulla kan akımını azaltır; diyabet, orak hücre hastalığı, idrar yolu tıkanması ve piyelonefrit de aynı noktayı vurur.",
+  "Papilla nekroze olur; kopan parça idrar yolunu tıkayabilir.",
+  "Yan ağrısı, hematüri, steril piyüri; idrar yoğunlaştırılamaz. Görüntülemede halka işareti." ],
+  i: "hematüri · steril piyüri · ozmolalite ↓", k: "tıkanırsa kreatinin ↑" },
+"iik|UTA2|Protein yetersizliği": { a: [
+  "Medulla gradyanının yarısını üre oluşturur.",
+  "Protein az alınınca üre üretimi düşer; iç medullada biriken üre azalır.",
+  "Gradyan zayıflar: ince inen koldan daha az su çekilir, idrar yeterince yoğunlaştırılamaz.",
+  "Düşük çözünen alımı serbest su atımını da sınırlar: çay ve ekmekle beslenen yaşlıda hiponatremi." ],
+  i: "üre ↓ · en yüksek ozmolalite ↓", k: "üre ↓ · Na⁺ ↓ olabilir" }
+};
+/* Aynı zinciri gösteren başka satırlar ve ilaç düğmeleri */
+const ZES = {
+  "tal|ROMK|Furosemid": "tal|NKCC2|Furosemid, torasemid, bumetanid", "tal|CLD|Furosemid": "tal|NKCC2|Furosemid, torasemid, bumetanid",
+  "dkt|TRPM6|Tiazid": "dkt|NCC|Tiazid, klortalidon, indapamid", "dkt|NCX|Tiazid": "dkt|NCC|Tiazid, klortalidon, indapamid",
+  "esas|ROMK_e|Amilorid": "esas|ENaC|Amilorid, triamteren", "esas|ROMK_e|Spironolakton, RAS blokeri": "esas|MR|Spironolakton, eplerenon, finerenon",
+  "esas|AQP2|Tolvaptan": "esas|V2R|Tolvaptan, konivaptan", "esas|AQP2|Desmopressin": "esas|V2R|Desmopressin", "esas|AQP2|Lityum, demeklosiklin": "esas|ENaC|Lityum",
+  "alfa|HATP|Aldosteron": "alfa|HATP|Aldosteron fazlalığı", "pt1|NHE3|Asetazolamid": "pt1|KA4|Asetazolamid", "pt1|NBC|Asetazolamid": "pt1|KA4|Asetazolamid",
+  "pt1|NAPI|Tümöre bağlı osteomalazi": "pt1|NAPI|X’e bağlı hipofosfatemi" };
+const ZILAC = { furosemid: "tal|NKCC2|Furosemid, torasemid, bumetanid", tiazid: "dkt|NCC|Tiazid, klortalidon, indapamid", amilorid: "esas|ENaC|Amilorid, triamteren",
+  spironolakton: "esas|MR|Spironolakton, eplerenon, finerenon", aldosteron: "esas|ENaC|Aldosteron", tolvaptan: "esas|V2R|Tolvaptan, konivaptan", asetazolamid: "pt1|KA4|Asetazolamid", gliflozin: "pt1|SGLT2|Dapagliflozin, empagliflozin" };
+
+/* İLACIN GELDİĞİ TARAF ve bu hücredeki asıl hedefi.
+   [ad deseni, hedef deseni, yön, asıl hedefler, asıl hedefteki etki]  yön: l lümenden · k kandan, hücreye girer · kz kandan, bazolateral zarda · lumen lümende kalır · uzak kanda kalır */
+const ILYOL = [
+  [/tolvaptan|konivaptan/, null, 'kz', ['V2R', 'V2R_m'], 'blok'], [/desmopressin|vazopressin/, null, 'kz', ['V2R', 'V2R_m'], 'uyar'],
+  [/spironolakton|eplerenon|finerenon/, null, 'k', ['MR'], 'blok'], [/heparin|ras blokeri/, /ROMK_e|ENaC/, 'uzak', ['MR'], 'azalt'],
+  [/aldosteron|fludrokortizon|meyan/, null, 'k', ['MR'], 'uyar'],
+  [/furosemid, nsaii, kontrast/, null, 'l', null], [/furosemid|torasemid|bumetanid|loop/, /^(ROMK|CLD|NKCC2)$/, 'l', ['NKCC2'], 'blok'],
+  [/tiazid|klortalidon|indapamid/, /^(NCC|TRPM6|NCX)$/, 'l', ['NCC'], 'blok'], [/amilorid|triamteren/, /^(ENaC|ROMK_e)$/, 'l', ['ENaC'], 'blok'], [/amilorid/, /HATP/, 'lumen', null],
+  [/lityum/, null, 'l', ['ENaC'], 'giris'], [/asetazolamid/, /^(NHE3|NBC|KA4)$/, 'l', ['KA4'], 'blok'], [/mannitol/, null, 'lumen', null],
+  [/gentamisin|kolistin|^aminoglikozid$/, null, 'l', null], [/./, /^MATE$/, 'k', null],
+  [/setuksimab|panitumumab|parathormon|burosumab|ferrik|sinakalset|sakubitril|anjiyotensin|aminoglikozid, sisplatin|ras blokeri|natriüretik/, null, 'kz', null],
+  [/nsaii|takrolimus|siklosporin|kalsinörin|tenofovir|sidofovir|sisplatin|digoksin|potasyumdan fakir|kalsitriol/, null, 'k', null] ];
+function ilacYol(ad, p) { const a = ad.toLocaleLowerCase('tr'); for (const [d, h, yon, asil, etki] of ILYOL) if (d.test(a) && (!h || h.test(p))) { const q = asil && asil.find(x => HS.p.some(P => P.d.id === x)); return { yon, asil: q && q !== p ? q : null, etki } } return { yon: null, asil: null } }
+
+/* KISALTMALARIN AÇIK ADI: şekilde kısa ad kalır, panelde açık ad yazılır (sesli okunmaz) */
+const ACIK = { NHE3: 'Sodyum-hidrojen değiştirici 3', KA4: 'Zara bağlı karbonik anhidraz, tip IV', SGLT2: 'Sodyum-glukoz kotransportörü 2', NAPI: 'Sodyum-fosfat kotransportörü IIa', NBC: 'Elektrojenik sodyum-bikarbonat kotransportörü 1',
+  NKA: 'Sodyum-potasyum ATPaz (sodyum pompası)', GLUT2: 'Glukoz taşıyıcısı 2', SGLT1: 'Sodyum-glukoz kotransportörü 1', OAT: 'Organik anyon taşıyıcıları 1 ve 3', MATE: 'Organik katyon taşıyıcısı 2 ve çoklu ilaç ve toksin atım proteini',
+  URAT1: 'Ürat taşıyıcısı 1', AQP1: 'Su kanalı 1', AQP1b: 'Su kanalı 1', UTA2: 'Üre taşıyıcısı A2', CLCKA: 'Klorür kanalı Ka', CLCKAb: 'Klorür kanalı Ka', NKCC2: 'Sodyum-potasyum-iki klorür kotransportörü 2', ROMK: 'Renal dış medulla potasyum kanalı (Kir1.1)',
+  CLD: 'Sıkı bağlantı proteinleri klaudin-16 ve klaudin-19', UMOD: 'Tamm-Horsfall proteini', CLCKB: 'Klorür kanalı Kb ve alt birimi barttin', CASR: 'Kalsiyum algılayan reseptör', NCC: 'Tiazide duyarlı sodyum-klorür kotransportörü',
+  TRPM6: 'Magnezyum kanalı (geçici reseptör potansiyeli melastatin 6)', TRPV5: 'Kalsiyum kanalı (geçici reseptör potansiyeli vanilloid 5)', NCX: 'Sodyum-kalsiyum değiştirici 1 ve plazma zarı kalsiyum ATPaz', KIR: 'İçe doğrultucu potasyum kanalı 4.1/5.1',
+  ENaC: 'Epitelyal sodyum kanalı', ROMK_e: 'Renal dış medulla potasyum kanalı ve akıma duyarlı büyük iletkenlikli potasyum kanalı', AQP2: 'Su kanalı 2', AQP2_m: 'Su kanalı 2', MR: 'Mineralokortikoid (aldosteron) reseptörü', V2R: 'Vazopressin tip 2 reseptörü', V2R_m: 'Vazopressin tip 2 reseptörü',
+  AQP3: 'Su kanalları 3 ve 4', HATP: 'Vakuoler proton pompası', HATPb: 'Vakuoler proton pompası', HKATP: 'Hidrojen-potasyum ATPaz', RHCG: 'Rh C glikoproteini (amonyak kanalı)', AE1: 'Anyon değiştirici 1 (klorür-bikarbonat, bant 3)', KA2: 'Sitozolik karbonik anhidraz, tip II', KA2b: 'Sitozolik karbonik anhidraz, tip II',
+  PEND: 'Klorür-bikarbonat değiştirici (SLC26A4)', UTA1: 'Üre taşıyıcıları A1 ve A3', NPR: 'Natriüretik peptit reseptörü A' };
+
+/* ---------- Yürütücü ---------- */
+let ZN = null;
+const zincirMetin = a => typeof a === 'string' ? a : a[0];
+function zincirBul(hid, p, ad) { let k = hid + '|' + p + '|' + ad; k = ZES[k] || k; return ZINCIR[k] || null }
+function zincirBasla(bas, z, e0, ek0) { ZN = { bas, z, i: -1, t: 0, e: { ...e0 }, ek: { ...ek0 } }; zincirIleri() }
+function zincirIleri() { const Z = ZN; if (!Z || Z.i >= Z.z.a.length - 1) return; Z.i++; const a = Z.z.a[Z.i]; Z.t = Math.max(2.8, zincirMetin(a).length * .082);
+  if (typeof a !== 'string') { for (const id in a[1] || {}) { const q = a[1][id]; Z.e[id] = { ...(Z.e[id] || {}), f: q[0], not: q[1], ic: q[2] || 0, cek: q[3] || 0 } } Object.assign(Z.ek, a[2] || {}) }
+  hucreEtki(Z.e, Z.ek); zincirYaz() }
+function zincirAdim(dt) { if (!ZN) return; ZN.t -= dt; if (ZN.t <= 0) zincirIleri() }
+function zincirKapat() { ZN = null; const e = document.getElementById('zincir'); if (e) e.hidden = true }
+/* Sahnenin üstünde yalnız o anki adım görünür (şekli örtmesin); bütün adımlar yan panelde durur */
+function zincirYaz() { const e = document.getElementById('zincir'); if (!e || !ZN) return; const Z = ZN, n = Z.z.a.length, son = Z.i >= n - 1, k = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  e.innerHTML = `<b>${k(Z.bas)} <em>${Z.i + 1}/${n}</em></b><p class="sim">${k(zincirMetin(Z.z.a[Z.i]))}</p>` + (son && Z.z.i ? `<p class="sn"><i>İdrar</i> ${k(Z.z.i)}</p><p class="sn"><i>Kan</i> ${k(Z.z.k)}</p>` : ''); e.hidden = false }
+function zincirPanel() { if (!ZN) return ''; const k = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); return `<ol class="zn">${ZN.z.a.map(a => `<li>${k(zincirMetin(a))}</li>`).join('')}</ol>` + (ZN.z.i ? `<p class="zs"><b>İdrar:</b> ${k(ZN.z.i)}</p><p class="zs"><b>Kan:</b> ${k(ZN.z.k)}</p>` : '') }
+
+</script>
+<script>
 /* ================= SESLİ ANLATIM: tıbbi okunuş ve stüdyo kaydı =================
    sesYaz : ekrandaki yazıyı konuşma diline çevirir (kısaltma, iyon, birim, simge)
    sesBol : metni cümlelere böler; her cümlenin kaydı kendi anahtarıyla aranır
@@ -2845,7 +3419,7 @@ function bowmanDon(){ O.kip='bow';O.p.set(33,0,0);O.y=Math.PI/2;O.e=0;O.yon=1;O.
 const ISIK={PKT:58,PDT:58,IIK:12,ICK:15,KCK:46,DKT:30,KTK:24,MTK:48};
 let bolgeId='',mz=0;const SR={aa:'#8e2323',GLO:'#8d5a3c'}; const sc=renk('#7a2a30');
 function dunyaGuncelle(dt){ surus(dt); if(typeof gadim==='function')gadim(dt); if(typeof emilimAdim==='function')emilimAdim(dt); if(typeof hastaAdim==='function')hastaAdim(dt); const k=O.kip; for(const G of DUNYA.parca){const y=G.userData.yer,[a,b]=G.userData.s;G.visible=(k==='aa'||k==='gec')?y==='aa'&&b>O.s-30&&a<O.s+110:y==='tup'&&(k==='tup'?b>O.s-(O.yon>0?26:110)&&a<O.s+(O.yon>0?110:26):b<62);const mk=G.userData.mikro;if(mk&&typeof HST!=='undefined'&&HST.id==='atn'){mk.visible=false}else if(mk&&G.visible){const u=Math.abs((a+b)/2-O.s);mk.visible=u<84;mk.count=Math.round((mk.userData.N||(mk.userData.N=mk.count))*SIK*(u<20?1:u<42?.55:.26))}}
-  DUNYA.pelvis.visible=k==='tup'&&O.s>YOL.L-125;DUNYA.glo.visible=k==='bow'||k==='tup'&&O.s<90; const seg=k==='tup'?segBul(O.s):null; sc.set(k==='tup'?seg.sis:k==='bow'?SR.GLO:SR.aa); sahne.fog.color.lerp(sc,1-Math.exp(-dt*1.6));sahne.background.copy(sahne.fog.color);sahne.fog.density=mix(sahne.fog.density,k==='tup'?.0185:k==='bow'?.0062:.019,.05);
+  DUNYA.pelvis.visible=k==='tup'&&O.s>YOL.L-125;pelvisAdim(dt);DUNYA.glo.visible=k==='bow'||k==='tup'&&O.s<90; const seg=k==='tup'?segBul(O.s):null; sc.set(k==='tup'?seg.sis:k==='bow'?SR.GLO:SR.aa); sahne.fog.color.lerp(sc,1-Math.exp(-dt*1.6));sahne.background.copy(sahne.fog.color);sahne.fog.density=mix(sahne.fog.density,k==='tup'?.0185:k==='bow'?.0062:.019,.05);
   {const A=panel.dataset.a; if(A&&!['ilac','defter','harita','yardim','vaka','vakaD','hasta','glohas','kart','idrar'].includes(A)){ if(panel.dataset.s===undefined)panel.dataset.s=O.s; else if(Math.abs(O.s-(+panel.dataset.s))>70)panelKapat() }}
   const t=ZAMAN.value; let yk=null,ym=1e9; for(const I of DUNYA.istasyon){ const d=I.G.position.distanceTo(O.p);I.G.visible=d<130&&(k==='tup'?I.s!==undefined:k==='bow'&&(I.s===undefined));if(!I.G.visible)continue;I.G.userData.hl?.forEach((h,i)=>{h.rotation.z=t*(i?-1:1);h.scale.setScalar((i?.8:1)*(1+.05*Math.sin(t*3+i)))});if(I.G.userData.kub)I.G.userData.kub.scale.y=.62+.03*Math.sin(t*2);I.G.userData.y.material.opacity=(1-yum(24,44,d))*yum(6,11,I.G.userData.y.getWorldPosition(_v).distanceTo(kam.position));const m=I.s!==undefined?Math.abs(I.s-O.s):d;if(m<(I.s!==undefined?((I.s-O.s)*O.yon>0?12:6):13)&&m<ym){ym=m;yk=I} }
   if(yk!==yakin){yakin=yk;const b=$('#istem');gorun(b,!!yk);if(yk){b.innerHTML='<kbd>E</kbd><span></span>';b.lastChild.textContent=(yk.tur==='hucre'?'Hücreye gir: ':yk.tur==='kesit'?'':'Gir: ')+yk.ad}}
@@ -2860,7 +3434,7 @@ function okCiz(){ const o=$('#ok');if(O.kip!=='bow'||EK!=='dunya'){gorun(o,false
 const CB=[['Su','su','#7fe0ff'],['Na⁺','na','#ffb13d'],['K⁺','k','#b48cff'],['Üre','ure','#dcd45a'],['HCO₃⁻','hco3','#4c9dff'],['Glukoz','glu','#ffffff']];
 $('#cubuk').innerHTML=CB.map(([a,k,r])=>`<div class="cb"><span>${a}</span><div><i id="c-${k}" style="background:${r}"></i></div><b id="y-${k}"></b></div>`).join('');
 const say=(x)=>x>=10?Math.round(x):x>=1?x.toFixed(1).replace('.',',').replace(',0',''):x<=.04?'0':x.toFixed(1).replace('.',',');
-function hudYaz(seg){ const k=O.kip,s=k==='tup'?O.s:0,su=yuk('su',s); for(const [,q] of CB){const v=k==='aa'?100:yuk(q,s);$('#c-'+q).style.width=kis(v,0,100)+'%';$('#y-'+q).textContent='%'+say(v)} const na=140*yuk('na',s)/su;$('#d-na').textContent=Math.round(na);$('#d-k').textContent=say(4*yuk('k',s)/su);$('#d-ph').textContent=yuk('ph',s).toFixed(1).replace('.',',');{const u=$('#d-ure');if(u)u.textContent=Math.round(5*yuk('ure',s)/su*100)/10}$('#d-osm').textContent=Math.round(yuk('osm',s)/10)*10;
+function hudYaz(seg){ const k=O.kip,s=k==='tup'?O.s:0,su=yuk('su',s); for(const [,q] of CB){const v=k==='aa'?100:yuk(q,s);$('#c-'+q).style.width=kis(v,0,100)+'%';$('#y-'+q).textContent='%'+say(v)} const na=140*yuk('na',s)/su;$('#d-na').textContent=Math.round(na);$('#d-k').textContent=say(4*yuk('k',s)/su);$('#d-ph').textContent=yuk('ph',s).toFixed(1).replace('.',',');{const u=$('#d-ure');if(u){const x=5*yuk('ure',s)/su;u.textContent=x>=100?Math.round(x):(Math.round(x*10)/10).toString().replace('.',',')}}   /* mmol/L; plazma üresi 5 kabul edildi */$('#d-osm').textContent=Math.round(yuk('osm',s)/10)*10;
   $('#sivi h3').textContent=k==='aa'?'Kan: henüz süzülmedi':k==='bow'?'Süzüntü: Bowman boşluğu':'Tübül sıvısı';
   const id=k==='tup'?seg.id:k; const b=$('#bolge'); if(id!==bolgeId){bolgeId=id;b.children[0].textContent=k==='tup'?seg.ad:k==='bow'?'Bowman boşluğu':'Afferent arteriyol';b.children[1].textContent=k==='tup'?seg.alt:k==='bow'?'Glomerül · süzüntünün toplandığı yer':'Glomerüle giden kan';if(k==='tup')alt(seg.ozet,7)}
   b.querySelector('u').style.width=(k==='tup'?(O.s-seg.s0)/(seg.s1-seg.s0):k==='aa'?O.s/YOL_AA.L:.5)*100+'%'; miniCiz() }
@@ -2877,31 +3451,54 @@ $('#tubsoru').addEventListener('click',e=>{const b=e.target.closest('button');if
 
 /* ---------- Sahnelere giriş ve çıkış ---------- */
 function gez(I){ const a=I.tur+I.id;if(!KY.ist.includes(a)){KY.ist.push(a);puan(20)} }
-function istasyonAc(I){ O.oto=null;O.hs=0;TUS.clear();tubKapat();geciciSil();gez(I); if(I.tur==='yumak'){ const m=(GLO&&GLO.mer)||new THREE.Vector3(-5,0,0); O.kip='bow';O.p.set(m.x,m.y+9,m.z+31);O.hs=0;O.oto=null;const d=m.clone().sub(O.p);O.y=Math.atan2(-d.x,-d.z);O.e=Math.asin(kis(d.y/Math.max(.001,d.length()),-1,1));panelYaz('glohas',glohasPanel());oku(gsoz(GH.has));return} if(I.tur==='kesit'){kesitPanel(I.id,'norm');return} parla(()=>{gorun($('#hud'),false);if(I.tur==='hucre'){EK='hucre';hs=sen=null;hucreAc(I.id);HS.y.D=uzak(HUCRE[I.id].ozel==='jga'?72:HUCRE[I.id].ozel==='bariyer'?56:HUCRE[I.id].ozel?36:['PDT','IIK','ICK','KCK','MTK'].includes(HUCRE[I.id].seg)?52:44);HS.y.mx=130;hucreSec(0);ilacEtki();hucrePanel();oku(HUCRE[I.id].ad+'. '+HUCRE[I.id].ozet)}else{EK='lobul';LS.bil=null;LS.mod='model';lobulKur('normal');lobulPanel()}nota([330,440,554],.08,'triangle',.1)}) }
+function istasyonAc(I){ O.oto=null;O.hs=0;TUS.clear();tubKapat();geciciSil();gez(I); if(I.tur==='yumak'){ const m=(GLO&&GLO.mer)||new THREE.Vector3(-5,0,0); O.kip='bow';O.p.set(m.x,m.y+9,m.z+31);O.hs=0;O.oto=null;const d=m.clone().sub(O.p);O.y=Math.atan2(-d.x,-d.z);O.e=Math.asin(kis(d.y/Math.max(.001,d.length()),-1,1));panelYaz('glohas',glohasPanel());oku(gsoz(GH.has));return} if(I.tur==='kesit'){kesitPanel(I.id,'norm');return} parla(()=>{gorun($('#hud'),false);if(I.tur==='hucre'){EK='hucre';hs=sen=null; if(DURUM.ilac.size){DURUM.ilac.clear();profilHesapla();ilacBant();if(typeof pompaIlac==='function')pompaIlac()}   /* her hücreye temiz girilir: önceki hücrede verilen ilaç taşınmaz */ hucreAc(I.id);HS.y.D=uzak(HUCRE[I.id].ozel==='jga'?72:HUCRE[I.id].ozel==='bariyer'?56:HUCRE[I.id].ozel?36:['PDT','IIK','ICK','KCK','MTK'].includes(HUCRE[I.id].seg)?52:44);HS.y.mx=130;hucreSec(0);ilacEtki();hucrePanel();oku(HUCRE[I.id].ad+'. '+HUCRE[I.id].ozet)}else{EK='lobul';LS.bil=null;LS.mod='model';lobulKur('normal');lobulPanel()}nota([330,440,554],.08,'triangle',.1)}) }
 function istasyonaGit(id){ const I=DUNYA.istasyon.find(x=>x.id===id); if(!I)return; if(EK!=='dunya')return sahneKapat(),setTimeout(()=>istasyonAc(I),420); istasyonAc(I) }
 function patolojiAc(){ istasyonaGit('lob') }
-function sahneKapat(){ geciciSil();HS.boz=null;HS.sizinti=0; hs=sen=null;parla(()=>{EK='dunya';panelKapat();gorun($('#hud'),true);cv.focus({preventScroll:true})}) }
+function sahneKapat(){ geciciSil();zincirKapat();{const ye=$('#yerim');if(ye)ye.hidden=true} HS.boz=null;HS.sizinti=0; hs=sen=null;parla(()=>{EK='dunya';panelKapat();gorun($('#hud'),true);cv.focus({preventScroll:true})}) }
 function panelYaz(ad,h){ panel.dataset.a=ad;delete panel.dataset.s;document.body.classList.remove('kuc');panel.innerHTML='<button id="kucult" aria-label="Paneli küçült">⌄</button><button id="kapat" aria-label="Kapat">✕</button>'+h;gorun(panel,true);document.body.classList.add('pan');gorun($('#tubsoru'),false);if(EK==='dunya')gorun($('#menu'),false),gorun($('#sivi'),ad==='ilac'&&W>1100?false:false) }
 function panelKapat(){ delete panel.dataset.s;gorun(panel,false);document.body.classList.remove('pan');panel.dataset.a='';panel.innerHTML='';gorun($('#menu'),true);gorun($('#sivi'),true);if(tubSoru)gorun($('#tubsoru'),true);cv.focus({preventScroll:true}) }
 
 /* İlaçların hücredeki karşılığı: doğrudan tutulan, dolaylı azalan, hücre içine çekilen */
-function ilacEtki(){ const e={},ek={}; const v=[...DURUM.ilac];for(const i of v){const x=ILAC[i];for(const p of x.art||[])e[p]={f:1.8,not:'aktivite arttı'}}for(const i of v){const x=ILAC[i];for(const p of x.dol||[])if(!e[p]?.hap)e[p]={f:.28,not:i==='suYuku'?'stimülasyon yok':'indirekt azalma'};for(const p of x.ic||[])e[p]={f:.02,ic:1,not:'membrandan internalize'}}for(const i of v)for(const p of ILAC[i].blok||[])e[p]={f:0,hap:ILAC[i].ad,not:'inhibe edildi'};
-  if(DURUM.ilac.has('tolvaptan')||DURUM.ilac.has('suYuku')){ek.camp=0;ek.avp=0}else{ek.camp=.4;ek.avp=1} ek.eksi=DURUM.ilac.has('amilorid')?.15:DURUM.ilac.has('spironolakton')?.35:DURUM.ilac.has('aldosteron')?1:.8; if(e.AQP2)e.AQP3={f:.25,not:''}; hucreEtki(e,ek) }
+function ilacHesap(haric){ const e={},ek={},v=[...DURUM.ilac].filter(i=>i!==haric),var_=i=>v.includes(i);
+  for(const i of v){const x=ILAC[i];for(const p of x.art||[])e[p]={f:1.8,not:'aktivite arttı'}}
+  for(const i of v){const x=ILAC[i];for(const p of x.dol||[])if(!e[p]?.hap)e[p]={f:.28,not:i==='suYuku'?'stimülasyon yok':'indirekt azalma'};for(const p of x.ic||[])e[p]={f:.02,ic:1,not:'membrandan internalize'}}
+  for(const i of v)for(const p of ILAC[i].blok||[])e[p]={f:0,hap:ILAC[i].ad,not:'inhibe edildi'};
+  if(var_('aldosteron')&&e.MR)e.MR={f:1.8,hap:'Aldosteron',yon:'k',tur:'hormon',cek:1,not:'aldosteron bağlandı'};
+  if(var_('tolvaptan')||var_('suYuku')){ek.camp=0;ek.avp=0}else{ek.camp=.4;ek.avp=1}
+  ek.eksi=HS.id==='tal'?(var_('furosemid')?.06:.8):var_('amilorid')?.15:var_('spironolakton')?.35:var_('aldosteron')?1:.8; if(e.AQP2)e.AQP3={f:.25,not:''}; return {e,ek} }
+/* zi: az önce verilen ilaç. Bu hücrede zinciri varsa etkiler hep birden değil, adım adım gelir */
+function ilacEtki(zi){ zincirKapat(); const z=zi&&DURUM.ilac.has(zi)&&ZILAC[zi]&&ZILAC[zi].startsWith(HS.id+'|')&&ZINCIR[ZILAC[zi]]; if(!z){const {e,ek}=ilacHesap();return hucreEtki(e,ek)}
+  const {e,ek}=ilacHesap(zi),x=ILAC[zi]; for(const p of x.blok||[])e[p]={f:1,hap:x.ad}; if(zi==='aldosteron')e.MR={f:1,hap:'Aldosteron',yon:'k',tur:'hormon'}; zincirBasla(x.ad,z,e,ek); oku(x.ad+'. '+z.a.map(zincirMetin).join(' ')) }
 function ilacDegis(i){ DURUM.ilac.has(i)?DURUM.ilac.delete(i):DURUM.ilac.add(i);profilHesapla();ilacBant();if(typeof pompaIlac==='function')pompaIlac(i);nota(DURUM.ilac.has(i)?[440,330]:[330,440],.07,'triangle',.08) }
 
 /* ---------- Hücre paneli ---------- */
 /* Bozukluğu ya da ilacı modelde gösterir; aynı hücrede ikincil etkilenenleri de */
-function bozGoster(p,y,ad,ne){ geciciSil(); const az=y==='az',e={},ters=p==='CASR'; for(const b of ters?['NKCC2','ROMK']:BAG[p]||[])e[b]=(az!==ters)?{f:.28,ic:b.startsWith('AQP2')?1:0,not:b.startsWith('AQP2')?'membrandan internalize':'sekonder azalma'}:{f:1.7,not:'sekonder artış'}; e[p]={f:az?.04:1.9,not:az?'defektif':'aşırı aktif',ic:az&&p.startsWith('AQP2')?1:0}; HS.boz={ad,ne,p}; oku(ad+'. '+ne); if(HS.id==='jga')hemoKlik(ad); const ek={eksi:.8,avp:p.startsWith('V2R')&&!az?0:1,camp:p.startsWith('V2R')?(az?0:.9):.4}; if(p==='ENaC'||p==='MR')ek.eksi=az?.12:1; if(HS.id==='bar')HS.sizinti=az?.8:0; hucreEtki(e,ek);nota(az?[330,262]:[392,523],.09,'triangle',.07) }
-function ilacGoster(p,q){ geciciSil(); const ad=q[0].split(',')[0],n=q[1],e={},dol=/dolaylı/.test(n),art=/artır|uyar|aktive|stimüle|sağlar|translokasyon|yükselt|düzelt|korur|vazokonstriksiyon/.test(n),kap=/inhib|bloke|nötralize|toksik|por oluştur|bağlanır|durdur|kompetisyon|antagoniz|hasar/.test(n)&&!art&&!dol; e[p]=art?{f:1.8,hap:ad,not:dol?'indirekt artış':'aktivite arttı'}:kap?{f:/kısmi|kompetisyon/.test(n)?.3:0,hap:ad,not:/kompetisyon/.test(n)?'kompetitif inhibisyon':/kısmi/.test(n)?'kısmi inhibisyon':'inhibe edildi'}:/buradan/.test(n)?{f:1.3,hap:ad,not:'giriş yolu'}:{f:.28,hap:ad,not:dol?'indirekt azalma':'aktivite azaldı',ic:p.startsWith('AQP2')?1:0}; if(kap)for(const b of BAG[p]||[])e[b]={f:.28,not:'sekonder azalma',ic:b.startsWith('AQP2')?1:0}; HS.boz={ad:q[0],ne:n,p}; oku(q[0]+'. '+n); if(HS.id==='jga')hemoKlik(q[0]); const ek={eksi:p==='ENaC'||p==='MR'?(kap?.12:art?1:.8):.8,avp:kap&&p.startsWith('V2R')?0:1,camp:kap&&p.startsWith('V2R')?0:.4}; hucreEtki(e,ek);nota([440,349],.08,'triangle',.07) }
-function bozSil(){ if(!HS.boz)return;HS.boz=null;HS.sizinti=0;ilacEtki() }
+function bozGoster(p,y,ad,ne){ geciciSil();zincirKapat(); const az=y==='az',e={},ters=p==='CASR',z=zincirBul(HS.id,p,ad);
+  if(!z)for(const b of ters?['NKCC2','ROMK']:BAG[p]||[])e[b]=(az!==ters)?{f:.28,ic:b.startsWith('AQP2')?1:0,not:b.startsWith('AQP2')?'membrandan internalize':'sekonder azalma'}:{f:1.7,not:'sekonder artış'};
+  e[p]={f:az?.04:1.9,not:az?'defektif':'aşırı aktif',ic:az&&p.startsWith('AQP2')?1:0}; HS.boz={ad,ne,p}; if(HS.id==='jga')hemoKlik(ad);
+  const ek={eksi:.8,avp:p.startsWith('V2R')&&!az?0:1,camp:p.startsWith('V2R')?(az?0:.9):.4}; if(p==='ENaC'||p==='MR')ek.eksi=az?.12:1; if(HS.id==='tal'&&!z&&((az&&['NKCC2','ROMK','CLCKB','NKA'].includes(p))||(!az&&ters)))ek.eksi=.08; if(HS.id==='bar')HS.sizinti=az?.8:0;
+  if(z){ if(z.h)e[z.h[0]]={...(e[z.h[0]]||{f:1}),hap:z.h[1],yon:z.h[2],tur:'hormon'}; zincirBasla(ad,z,e,ek);oku(ad+'. '+z.a.map(zincirMetin).join(' ')) } else { hucreEtki(e,ek);oku(ad+'. '+ne) }
+  nota(az?[330,262]:[392,523],.09,'triangle',.07) }
+/* İlaç satırı: ilaç gerçek tarafından gelir (lümen ya da kan) ve bu hücredeki asıl hedefine gider; tıklanan yapı dolaylı etkileniyorsa öyle işaretlenir */
+function ilacGoster(p,q){ geciciSil();zincirKapat(); const ad=q[0].split(',')[0],n=q[1],e={},dol=/dolaylı/.test(n),art=/artır|uyar|aktive|stimüle|sağlar|translokasyon|yükselt|düzelt|korur|vazokonstriksiyon/.test(n),kap=/inhib|bloke|nötralize|toksik|por oluştur|bağlanır|durdur|kompetisyon|antagoniz|hasar/.test(n)&&!art&&!dol;
+  const ozel=HUCRE[HS.id].ozel,yl=ozel?{}:ilacYol(q[0],p),asil=yl.asil,z=ozel?null:zincirBul(HS.id,p,q[0]),hor=/aldosteron|vazopressin|parathormon|anjiyotensin|natriüretik|kalsitriol|prostaglandin/i.test(q[0])?'hormon':'';
+  if(asil){ e[asil]=z?{f:1,hap:ad,yon:yl.yon,tur:hor}:yl.etki==='blok'?{f:0,hap:ad,yon:yl.yon,not:'inhibe edildi'}:yl.etki==='uyar'?{f:1.8,hap:ad,yon:yl.yon,tur:hor,not:'uyarıldı',cek:asil==='MR'?1:0}:yl.etki==='azalt'?{f:.25,hap:ad,yon:yl.yon,not:'uyaran azaldı'}:{f:1.3,hap:ad,yon:yl.yon,not:'giriş yolu'};
+    if(!z){e[p]=art?{f:1.8,not:'indirekt artış'}:{f:.28,not:'indirekt azalma',ic:p.startsWith('AQP2')?1:0}; if(yl.etki==='blok')for(const b of BAG[asil]||[])if(!e[b])e[b]={f:.28,not:'sekonder azalma',ic:b.startsWith('AQP2')?1:0}} }
+  else { e[p]=yl.yon==='lumen'?{f:.45,hap:ad,not:p.startsWith('AQP1')?'su lümende tutuluyor':'indirekt azalma'}:art?{f:1.8,hap:ad,not:dol?'indirekt artış':'aktivite arttı'}:kap?{f:/kısmi|kompetisyon/.test(n)?.3:0,hap:ad,not:/kompetisyon/.test(n)?'kompetitif inhibisyon':/kısmi/.test(n)?'kısmi inhibisyon':'inhibe edildi'}:/buradan/.test(n)?{f:1.3,hap:ad,not:'giriş yolu'}:{f:.28,hap:ad,not:dol?'indirekt azalma':'aktivite azaldı',ic:p.startsWith('AQP2')?1:0};
+    e[p].yon=yl.yon||undefined;e[p].tur=hor; if(z)e[p]={f:1,hap:ad,yon:e[p].yon,tur:hor}; else if(kap)for(const b of BAG[p]||[])e[b]={f:.28,not:'sekonder azalma',ic:b.startsWith('AQP2')?1:0} }
+  HS.boz={ad:q[0],ne:n,p}; if(HS.id==='jga')hemoKlik(q[0]);
+  const M=asil||p,V=M.startsWith('V2R'),bl=asil?yl.etki==='blok':kap,uy=asil?yl.etki==='uyar':art,ek={eksi:z?(HS.id==='esas'||HS.id==='tal'?.8:0):M==='ENaC'||M==='MR'?(bl?.12:uy?1:.8):HS.id==='tal'&&bl&&(M==='NKCC2'||M==='ROMK')?.06:.8,avp:bl&&V&&!z?0:1,camp:z?.4:bl&&V?0:uy&&V?.9:.4};
+  if(z){zincirBasla(q[0],z,e,ek);oku(q[0]+'. '+z.a.map(zincirMetin).join(' '))}else{hucreEtki(e,ek);oku(q[0]+'. '+n)} nota([440,349],.08,'triangle',.07) }
+function bozSil(){ if(!HS.boz&&!ZN)return;HS.boz=null;HS.sizinti=0;ilacEtki() }
 const secim=i=>{bozSil();hucreSec(i);hucrePanel();const q=HUCRE[HS.id].p[i];if(q)okuGec(q.ad+'. '+q.is)};
-function kapiKart(p){ const x=HAST[HS.id]?.[p.id]||{},sat=(l,y)=>l.map((q,i)=>`<button class="hs" aria-pressed="${HS.boz?.ad===q[0]}" ${y==='ilac'?`data-ilg="${i}"`:`data-boz="${y}|${i}"`}><b>${kac(q[0])}</b><span>${kac(q[1])}</span></button>`).join(''); return `<div class="kart"><h3>${kac(p.ad)} <small>${PAD[p.tip]}</small></h3><p>${kac(p.is)}</p>${p.duz?`<p class="sol">${kac(p.duz)}</p>`:''}</div>${x.az?.length?`<div class="blok az"><h4>${kac(x.azB||(HS.id==='bar'?'Hasarlandığında':'Fonksiyon kaybında'))}</h4>${sat(x.az,'az')}</div>`:''}${x.cok?.length?`<div class="blok cok"><h4>${kac(x.cokB||'Fonksiyon artışında')}</h4>${sat(x.cok,'cok')}</div>`:''}${x.ilac?.length?`<div class="blok ilc"><h4>Bu hedefe etki eden ilaçlar</h4>${sat(x.ilac,'ilac')}</div>`:''}${p.inci?`<div class="kart inci2">${kac(p.inci)}</div>`:''}` }
+function kapiKart(p){ const x=HAST[HS.id]?.[p.id]||{},sat=(l,y)=>l.map((q,i)=>`<button class="hs" aria-pressed="${HS.boz?.ad===q[0]}" ${y==='ilac'?`data-ilg="${i}"`:`data-boz="${y}|${i}"`}><b>${kac(q[0])}</b><span>${kac(q[1])}</span></button>`).join(''); return `<div class="kart"><h3>${kac(p.ad)} <small>${PAD[p.tip]}</small></h3>${ACIK[p.id]&&HUCRE[HS.id]&&!HUCRE[HS.id].ozel?`<p class="acik">Açık adı: ${kac(ACIK[p.id])}</p>`:''}<p>${kac(p.is)}</p>${p.duz?`<p class="sol">${kac(p.duz)}</p>`:''}</div>${x.az?.length?`<div class="blok az"><h4>${kac(x.azB||(HS.id==='bar'?'Hasarlandığında':'Fonksiyon kaybında'))}</h4>${sat(x.az,'az')}</div>`:''}${x.cok?.length?`<div class="blok cok"><h4>${kac(x.cokB||'Fonksiyon artışında')}</h4>${sat(x.cok,'cok')}</div>`:''}${x.ilac?.length?`<div class="blok ilc"><h4>Bu hedefe etki eden ilaçlar</h4>${sat(x.ilac,'ilac')}</div>`:''}${p.inci?`<div class="kart inci2">${kac(p.inci)}</div>`:''}` }
 const kalanSoru=t=>SORU.map((q,i)=>i).filter(i=>SORU[i].t==='bul'&&SORU[i].h===HS.id&&!KY.soru[SORU[i].k]&&(!t||SORU[i].tur===t));
 const alan=(b,x)=>x?`<span>${b}</span><div>${kac(x)}</div>`:'';
 function hucrePanel(){ const h=HUCRE[HS.id],p=h.p[HS.sec]; if(!p)return; if(sen)return senPanel(); const il=Object.keys(ILAC).filter(i=>{const x=ILAC[i],s=[...(x.blok||[]),...(x.ic||[]),...(x.art||[])];return h.p.some(q=>s.includes(q.id))}), se=Object.keys(SENARYO).filter(s=>SENARYO[s].h===HS.id), kalan=kalanSoru().length;
   let t=`<h2>${kac(h.ad)}</h2><p class="sol">${kac(h.ozet)}</p>`;
   if(hs){ const q=SORU[hs.i];t+=`<div class="soru"><h3>${kac(q.s)}</h3>`; if(!hs.bit)t+=`<p>Modele tıklayın ya da <kbd>←</kbd> <kbd>→</kbd> ile seçin.</p><div class="sat3"><button class="dug ana" data-y="yanit">Bu: ${kac(p.ad)}</button><button class="dug" data-y="gec"><kbd>X</kbd> Geç</button></div>`; else t+=`<div class="sonuc"><b>${hs.d?'Doğru.':'Doğrusu: '+kac(h.p.filter(x=>q.d.includes(x.id)).map(x=>x.ad).join(' ya da '))+'.'}</b> ${kac(q.a)}</div><div class="sat3">${q.sen?`<button class="dug ana" data-sen="${q.sen}">Canlandırmayı izle</button>`:''}<button class="dug" data-y="devam">${kalanSoru(hs.tur).length?'Sonraki soru':'Kapat'}</button></div>`; t+='</div>' }
-  if(HS.boz&&!hs)t+=`<div class="goster"><b>Modelde: ${kac(HS.boz.ad)}</b> ${kac(HS.boz.ne)}<button class="dug" data-y="bozsil">Normale dön</button></div>`;
+  if(HS.boz&&!hs)t+=`<div class="goster"><b>Modelde: ${kac(HS.boz.ad)}</b> ${ZN?zincirPanel():kac(HS.boz.ne)}<button class="dug" data-y="bozsil">Normale dön</button></div>`; else if(ZN&&!hs)t+=`<div class="goster"><b>Modelde: ${kac(ZN.bas)}</b> ${zincirPanel()}</div>`;
+  { const ye=$('#yerim'),sg=SEG.find(s=>s.id===h.seg); if(ye){ye.textContent=h.ad+(sg&&!h.ozel?' · '+sg.ad:'');ye.hidden=false} }
   if(HS.id==='jga'&&!hs)t+=hemoKonsol();
   if(HS.id==='bar'&&!hs)t+=bariyerPanel();
   if(!hs||hs.bit)t+=kapiKart(p);
@@ -2914,13 +3511,31 @@ function hucreYanit(){ if(hs.bit)return hucreSoru(); const q=SORU[hs.i],d=q.d.in
 let geciciIlac=null; function geciciSil(){ if(geciciIlac){DURUM.ilac.delete(geciciIlac);geciciIlac=null;profilHesapla();ilacBant();if(EK==='hucre')ilacEtki()} }
 
 /* Canlandırma: aynı açıdan önce ve sonra */
-function senaryoAc(id){ geciciSil();HS.boz=null; hs=null;sen={id,a:0};HS.akis=1;senAdim() }
+function senaryoAc(id){ geciciSil();zincirKapat();HS.boz=null; hs=null;sen={id,a:0};HS.akis=1;senAdim() }
 function senAdim(){ const S=SENARYO[sen.id],a=S.adim[sen.a],e={};for(const p of HUCRE[HS.id].p)e[p.id]={f:1};for(const p of a.yav||[])e[p]={f:.16,not:'aktivite azaldı'};for(const p of a.kap||[])e[p]={f:0};if(a.ic!==undefined)e.AQP2={...e.AQP2,f:a.ic?0:1,ic:a.ic};for(const p of a.hap||[])e[p]={f:0,hap:ILAC[sen.id].ad,not:'inhibe edildi'};hucreEtki(e,{eksi:a.eksi??.8,avp:a.avp||0,camp:a.camp||0});hucreSec(HUCRE[HS.id].p.findIndex(p=>p.id===a.o));senPanel() }
 function senPanel(){ const S=SENARYO[sen.id],n=S.adim.length;panelYaz('hucre',`<h2>${S.ad}</h2><div class="adim"><div class="ilr">${S.adim.map((_,i)=>`<i class="${i<=sen.a?'d':''}"></i>`).join('')}</div>${kac(S.adim[sen.a].m)}</div><div class="sec"><button class="dug" data-y="sgeri" ${sen.a?'':'disabled'}>← Geri</button><button class="dug ana" data-y="sileri">${sen.a<n-1?'İleri →':'Bitir'}</button></div><p class="not">Kamera açısı değişmez; ilaçtan önceki ve sonraki hâli karşılaştırın. <kbd>Enter</kbd> ile ilerleyin.</p>`) }
 function senaryoIleri(){ if(sen.a<SENARYO[sen.id].adim.length-1){sen.a++;senAdim();nota([520],.05,'sine',.06)}else{const a='sen'+sen.id;if(!KY.ist.includes(a)){KY.ist.push(a);puan(50)}if(!DURUM.ilac.has(sen.id))ilacDegis(sen.id);sen=null;ilacEtki();hucrePanel()} }
 
 /* ---------- Mikroskop ve patoloji panelleri ---------- */
-function kesitPanel(id,d){ const k=KESIT[id];panelYaz('kesit',`<h2>${k.ad}</h2><canvas id="kes" width="440" height="440"></canvas><div class="sec">${k.g.map(x=>`<button class="dug" aria-pressed="${x===d}" data-kes="${id}|${x}">${KDURUM[x].ad}</button>`).join('')}</div>${d==='norm'?`<div class="kart"><h3>Nasıl tanınır?</h3><p>${kac(k.y)}</p></div>`:`<div class="kart"><h3>${KDURUM[d].ad}</h3><p>${kac(KDURUM[d].y)}</p></div>`}<p class="not">Bilgisayarda üretilmiş şematik görünüm; gerçek preparat fotoğrafı değildir.</p>`);$('#kes').getContext('2d').drawImage(kesitCiz(id,d,440),0,0) }
+/* Mikroskop durağı: o bölgenin ışık mikroskobu kesitinde nasıl tanınacağını gösterir. Görüntüdeki numaralar altta açıklanır. */
+const KESET={ lumen:{_:'Lümen',PKT:'Lümen: dar, fırçamsı kenarla dolu',IIK:'Lümen: boş ve açık',DKT:'Lümen: geniş ve temiz'},
+  firca:{_:'Fırçamsı kenar: PAS pozitif, yalnız proksimal tübülde bulunur'},
+  epitel:{_:'Epitel',PKT:'Epitel: geniş, asidofilik, hücre sınırları belirsiz',PDT:'Epitel: proksimal kıvrımlıdan alçak',IIK:'Tek katlı yassı epitel: çok ince',KCK:'Alçak küboidal epitel; bazal çizgilenme, fırçamsı kenar yok',DKT:'Soluk küboidal epitel; fırçamsı kenar yok',KTK:'Açık renkli esas hücre; hücre sınırları net',MTK:'Soluk, silindirik epitel; hücre sınırları net'},
+  koyu:{_:'Koyu hücre: mitokondriden zengin interkale hücre'},
+  cek:{_:'Çekirdek',IIK:'Çekirdek: lümene doğru kabarır',KCK:'Çekirdek: lümene yakın',DKT:'Çekirdek: kesitte proksimalden daha çok sayılır'},
+  bm:{_:'Tübül bazal membranı'},
+  kap:{_:'Peritübüler kapiller: içinde eritrosit',IIK:'Vasa rekta: ince kola benzer, ama içinde eritrosit vardır',KCK:'Vasa rekta: içinde eritrosit',MTK:'Vasa rekta: içinde eritrosit'} };
+const KESLEZ={ atn:[['lez','Lümende döküntü ve granüler silendir'],['lez2','Yassılaşmış epitel, fırçamsı kenar kaybı'],['bm','Yer yer çıplak kalan bazal membran']],
+  ain:[['inf','İnterstisyumda ödem ve iltihap hücreleri (lenfosit, eozinofil)'],['tub','Tübülit: lenfosit epitelin içinde'],['epitel','Tübül epiteli']],
+  silendir:[['lez','Sert, kırık çizgili silendir'],['lez2','Silendirin çevresinde hücre tepkisi'],['epitel','Tübül epiteli']],
+  kron:[['atro','Atrofik, küçülmüş tübül'],['bm','Kalınlaşmış, kıvrımlı bazal membran'],['fib','Genişlemiş fibrotik interstisyum'],['lez','Silendirle dolu tübül: tiroidizasyon']] };
+function kesitPanel(id,d){ const k=KESIT[id],c=kesitCiz(id,d,440),E=c.ek||{};
+  const L=(d==='norm'?['lumen','firca','epitel','koyu','cek','bm','kap'].map(a=>[a,(KESET[a][id]||KESET[a]._)]):KESLEZ[d]||[]).filter(([a])=>E[a]);
+  panelYaz('kesit',`<h2>${k.ad}</h2><p class="sol">Işık mikroskobunda nasıl tanınır? Bu durak, bu bölgenin biyopsi kesitindeki görünümünü gösterir; numaralar altta açıklanır.</p><canvas id="kes" width="440" height="440"></canvas><ol class="kesl">${L.map(([a,t])=>`<li>${kac(t)}</li>`).join('')}</ol><div class="sec">${k.g.map(x=>`<button class="dug" aria-pressed="${x===d}" data-kes="${id}|${x}">${KDURUM[x].ad}</button>`).join('')}</div>${d==='norm'?`<div class="kart"><h3>Ayırt ettiren özellikler</h3><p>${kac(k.y)}</p></div>`:`<div class="kart"><h3>${KDURUM[d].ad}</h3><p>${kac(KDURUM[d].y)}</p></div>`}<p class="not">Bilgisayarda üretilmiş şematik görünüm; gerçek preparat fotoğrafı değildir.</p>`);
+  const g=$('#kes').getContext('2d');g.drawImage(c,0,0);g.font='700 17px Saira,sans-serif';g.textAlign='center';g.textBaseline='middle';
+  const dar=d==='norm'&&E.R&&E.R<62;   /* ince tübülde iğneler üst üste binmesin: dışarı alınır, çizgiyle bağlanır */
+  L.forEach(([a],i)=>{let [x,y]=E[a];const b=dar?11:13; if(dar&&['epitel','cek','bm','firca','koyu'].includes(a)){const dx=x-E.c[0],dy=y-E.c[1],u=Math.hypot(dx,dy)||1,X=E.c[0]+dx/u*(E.R+21),Y=E.c[1]+dy/u*(E.R+21);g.lineWidth=2.5;g.strokeStyle='#2b0f1e';g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.beginPath();g.arc(x,y,3,0,7);g.fillStyle='#2b0f1e';g.fill();x=X;y=Y}
+    g.beginPath();g.arc(x,y,b,0,7);g.fillStyle='#fff8e6';g.fill();g.lineWidth=3;g.strokeStyle='#2b0f1e';g.stroke();g.fillStyle='#2b0f1e';g.font='700 '+(dar?15:17)+'px Saira,sans-serif';g.fillText(i+1,x,y+1)}) }
 const MOD={model:'Renkli model',isik:'Işık (PAS)',if:'İmmünfloresan',em:'Elektron'};
 function lobulPanel(){ const b=BIYOPSI[LS.id],q=LS.bil; let t=`<h2>${q&&!q.bit?'Biyopsi bilmecesi':kac(b.ad)}</h2><div class="sec">${Object.keys(MOD).map((m,i)=>`<button class="dug" aria-pressed="${LS.mod===m}" data-mod="${m}"><kbd>${i+1}</kbd> ${MOD[m]}</button>`).join('')}</div>`;
   if(LS.mod==='if'){abHazir();t+=abPanel()}
@@ -2938,7 +3553,7 @@ function menuAc(a){ O.oto=null;TUS.clear(); if(a==='ses')return konusDegis(); if
   if(a==='jga')return istasyonaGit('jga');
   if(a==='hasta')return panelYaz('hasta',hastaPanel());
   if(a==='yardim')panelYaz('yardim',`<h2>Tuşlar</h2><div class="sat2" style="grid-template-columns:128px minmax(0,1fr);gap:10px 14px">${[['W A S D / oklar','İleri, geri, yana'],['Boşluk, C','Yukarı, aşağı'],['Shift','Hızlan'],['R','Tübülde geri dön'],['O','Otopilot: sonraki istasyona git'],['E','Hücreye gir, çık'],['M','Harita ve hızlı gidiş'],['I','İlaç çantası'],['G','Vakalar'],['L','Defter'],['1, 2, 3','Soruyu yanıtla'],['X','Soruyu geç'],['N','Ses efektleri'],['V','Sesli anlatım'],['H','Hasta seç (ATN, nefrotik)'],['P','Patoloji laboratuvarı'],['1, 2, 3, 4','Patolojide görünüm seç'],['Yukarı, aşağı','İmmünfloresanda antikor değiştir'],['Sol, sağ','Patolojide önceki, sonraki tanı'],['J','Jukstaglomerüler aparat'],['L','Defter'],['B','Bariyerde elektron mikroskobu'],['Oklar (glomerülde)','Yukarı aşağı bak'],['Fare','Sürükleyerek etrafa bak']].map(([a,b])=>`<span><kbd>${a}</kbd></span><div>${b}</div>`).join('')}</div><h3>Sesli anlatım</h3><div class="sec"><button class="dug" aria-pressed="${!!KON.ac}" data-y="konus"><kbd>V</kbd> ${KON.ac?'Açık':'Kapalı'}</button><button class="dug" data-y="sesdene">Sesi dinle</button></div>${SKAYIT.dizin?`<div class="sec"><button class="dug" aria-pressed="${!!SKAYIT.ac}" data-skay="1">Stüdyo kaydı</button><button class="dug" aria-pressed="${!SKAYIT.ac}" data-skay="0">Tarayıcının sesi</button></div><p class="sol">Stüdyo kaydı internet ister; bağlantı yoksa tarayıcının sesi kullanılır.</p>${SKAYIT.ac?hizDug():''}`:''}${SKAYIT.dizin&&SKAYIT.ac?'':KON.l.length>0?`<p class="sol">Ses: bilgisayarınızda kurulu Türkçe sesler. “Natural” ya da “Google” yazanlar belirgin daha iyidir.</p><div class="sec">${KON.l.map((v,i)=>`<button class="dug" aria-pressed="${KON.ses===v}" data-sesi="${i}">${kac(v.name.replace(/^(Microsoft|Google) /,''))}</button>`).join('')}</div>${hizDug()}`:`<p class="sol">${konusVar()?'Bu bilgisayarda Türkçe konuşma sesi kurulu değil. Windows’ta Ayarlar, Saat ve Dil, Konuşma bölümünden Türkçe ses eklenebilir; eklendikten sonra tarayıcıyı yeniden başlatın.':'Bu tarayıcıda konuşma motoru yok.'}</p>`}<h3>Şekil yazıları</h3><div class="sec">${[['1','Normal'],['1.3','Büyük'],['1.6','Daha büyük'],['1.9','En büyük']].map(([v,ad])=>`<button class="dug" aria-pressed="${Math.abs(ETB-(+v))<.01}" data-etb="${v}">${ad}</button>`).join('')}</div><p class="sol">Modeldeki etiketlerin boyutu. Telefonda büyük seçilir.</p><h3>Görüntü kalitesi</h3><div class="sec">${['oto',0,1,2,3].map(m=>`<button class="dug" aria-pressed="${KAL.mod===m}" data-kal="${m}">${m==='oto'?'Otomatik':SEV[m].ad}</button>`).join('')}</div><p class="sol" id="kalbil">Şu an: ${SEV[KAL.s].ad}, ${Math.round(W*PR)} × ${Math.round(H*PR)} nokta${KAL.f?', saniyede '+Math.round(KAL.f)+' kare':''}.</p><p class="not">Eğitim amaçlı, basitleştirilmiş bir modeldir. Klinik karar için kullanılmaz.</p>`) }
-function idrarPanel(){ const L=YOL.L,su=yuk('su',L),gf=(typeof HST!=='undefined'&&HASTA[HST.id].gfh)||1,v=125*gf*su/100,na=140*yuk('na',L)/su,k=4*yuk('k',L)/su,o=yuk('osm',L);puan(30);panelYaz('idrar',`<h2>Papillaya ulaştınız: idrar oldunuz</h2><table class="lab"><tr><td>İdrar akımı</td><td>${say(v)} mL/dk</td></tr><tr><td>Ozmolalite</td><td>${Math.round(o/10)*10} mOsm/kg</td></tr><tr><td>Sodyum</td><td>${Math.round(na)} mmol/L</td></tr><tr><td>Potasyum</td><td>${Math.round(k)} mmol/L</td></tr><tr><td>Süzülen sodyumun atılan bölümü</td><td>%${say(yuk('na',L))}</td></tr>${yuk('alb',L)>1?`<tr><td>İdrar proteini</td><td>${say(12*yuk('alb',L)/100)} g/gün (nefrotik düzey)</td></tr>`:''}${gf<1?`<tr><td>Süzme hızı</td><td>${Math.round(125*gf)} mL/dk (düşmüş)</td></tr>`:''}<tr><td>Üre</td><td>${Math.round(5*yuk('ure',L)/su/10)*10} mmol/L · günde ${Math.round(9*gf*yuk('ure',L)/10)*10} mmol (${say(9*gf*yuk('ure',L)*.06)} g)</td></tr><tr><td>Süzülen ürenin atılan bölümü</td><td>%${say(yuk('ure',L))}</td></tr><tr><td>Üremik toksinler (indoksil sülfat, p-krezil sülfat, hippurat)</td><td>proksimalde OAT1/OAT3 ile salgılandı; atılan miktar süzülenin birkaç katı</td></tr><tr><td>pH</td><td>${yuk('ph',L).toFixed(1).replace('.',',')}</td></tr></table><p class="sol">Üre süzüntünün yaklaşık yarısı proksimalde geri alınır, medullada lümene geri döner (üre geri dönüşümü) ve iç medüller toplayıcı kanalda UT-A1 ile yeniden alınır; bu döngü medulla gradyanını besler. Proteine bağlı üremik toksinler ise süzülmekten çok proksimal tübülde salgılanır, bu yüzden diyalizle de güç temizlenir.</p><p>${DURUM.ilac.size?kac([...DURUM.ilac].map(i=>ILAC[i].ad+': '+ILAC[i].ozet).join(' ')):'Vazopressin etkin, su geri alındı, idrar yoğun. Şimdi tolvaptan ya da furosemid verip aynı yolu yeniden gidin; sonucu karşılaştırın.'}</p><div class="sec"><button class="dug ana" data-m="ilac">İlaç çantası</button><button class="dug" data-git="GLO">Glomerüle dön</button></div><p class="not">Doruk etkiye göre yaklaşık öğretim değerleri.</p>`) }
+function idrarPanel(){ const L=YOL.L,su=yuk('su',L),gf=(typeof HST!=='undefined'&&HASTA[HST.id].gfh)||1,v=125*gf*su/100,na=140*yuk('na',L)/su,k=4*yuk('k',L)/su,o=yuk('osm',L);puan(30);panelYaz('idrar',`<h2>Papillaya ulaştınız: idrar oldunuz</h2><p class="sol">Önünüzde küçük kaliks ve böbrek pelvisi var. İdrar buradan üreteropelvik bileşkeyi geçip üreterle mesaneye gider; bileşimi artık değişmez. Yolculuk burada biter.</p><table class="lab"><tr><td>İdrar akımı</td><td>${say(v)} mL/dk</td></tr><tr><td>Ozmolalite</td><td>${Math.round(o/10)*10} mOsm/kg</td></tr><tr><td>Sodyum</td><td>${Math.round(na)} mmol/L</td></tr><tr><td>Potasyum</td><td>${Math.round(k)} mmol/L</td></tr><tr><td>Süzülen sodyumun atılan bölümü</td><td>%${say(yuk('na',L))}</td></tr>${yuk('alb',L)>1?`<tr><td>İdrar proteini</td><td>${say(12*yuk('alb',L)/100)} g/gün (nefrotik düzey)</td></tr>`:''}${gf<1?`<tr><td>Süzme hızı</td><td>${Math.round(125*gf)} mL/dk (düşmüş)</td></tr>`:''}<tr><td>Üre</td><td>${Math.round(5*yuk('ure',L)/su/10)*10} mmol/L · günde ${Math.round(9*gf*yuk('ure',L)/10)*10} mmol (${say(9*gf*yuk('ure',L)*.06)} g)</td></tr><tr><td>Süzülen ürenin atılan bölümü</td><td>%${say(yuk('ure',L))}</td></tr><tr><td>Üremik toksinler (indoksil sülfat, p-krezil sülfat, hippurat)</td><td>proksimalde OAT1/OAT3 ile salgılandı; atılan miktar süzülenin birkaç katı</td></tr><tr><td>pH</td><td>${yuk('ph',L).toFixed(1).replace('.',',')}</td></tr></table><p class="sol">Üre süzüntünün yaklaşık yarısı proksimalde geri alınır, medullada lümene geri döner (üre geri dönüşümü) ve iç medüller toplayıcı kanalda UT-A1 ile yeniden alınır; bu döngü medulla gradyanını besler. Proteine bağlı üremik toksinler ise süzülmekten çok proksimal tübülde salgılanır, bu yüzden diyalizle de güç temizlenir.</p><p>${DURUM.ilac.size?kac([...DURUM.ilac].map(i=>ILAC[i].ad+': '+ILAC[i].ozet).join(' ')):'Vazopressin etkin, su geri alındı, idrar yoğun. Şimdi tolvaptan ya da furosemid verip aynı yolu yeniden gidin; sonucu karşılaştırın.'}</p><div class="sec"><button class="dug ana" data-m="ilac">İlaç çantası</button><button class="dug" data-git="GLO">Glomerüle dön</button></div><p class="not">Doruk etkiye göre yaklaşık öğretim değerleri.</p>`) }
 
 /* ---------- Vakalar ---------- */
 const labT=l=>`<table class="lab">${Object.entries(l).map(([a,b])=>`<tr><td>${kac(a)}</td><td>${kac(b)}</td></tr>`).join('')}</table>`;
@@ -2971,7 +3586,7 @@ function haritaGuncelle(dt){ const t=1-Math.exp(-dt*3);if(EK==='giris')HY.A+=dt*
 panel.addEventListener('input',e=>{ if(e.target.id==='hmap'){HK.map=+e.target.value;HK.sen=null;hemoYaz()} });
 $('#menu').addEventListener('click',e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(m)menuAc(m)}); $('#istem').addEventListener('click',()=>yakin&&istasyonAc(yakin)); $('#har-kapat').addEventListener('click',haritaKapat); $('#haretiket').addEventListener('click',e=>{const g=e.target.closest('[data-git]')?.dataset.git;if(g)git(g)});
 panel.addEventListener('click',e=>{ const b=e.target.closest('button');if(!b)return;const d=b.dataset; if(b.id==='kucult'){const k=document.body.classList.toggle('kuc');b.textContent=k?'⌃':'⌄';b.setAttribute('aria-label',k?'Paneli büyüt':'Paneli küçült');return} if(b.id==='kapat')return EK==='dunya'?panelKapat():sahneKapat();
-  if(d.ilac){HS.boz=null;ilacDegis(d.ilac);if(EK==='hucre'){ilacEtki();const x=ILAC[d.ilac],hd=[...(x.blok||[]),...(x.ic||[]),...(x.art||[])],k=HUCRE[HS.id].p.findIndex(p=>hd.includes(p.id));if(DURUM.ilac.has(d.ilac)&&k>=0)hucreSec(k);hucrePanel()}else menuAc('ilac')}
+  if(d.ilac){HS.boz=null;ilacDegis(d.ilac);if(EK==='hucre'){ilacEtki(d.ilac);const x=ILAC[d.ilac],hd=[...(x.blok||[]),...(x.ic||[]),...(x.art||[])],k=HUCRE[HS.id].p.findIndex(p=>hd.includes(p.id));if(DURUM.ilac.has(d.ilac)&&k>=0)hucreSec(k);hucrePanel()}else menuAc('ilac')}
   if(d.sesi!==undefined){const v=KON.l[+d.sesi];if(v){KON.ad=v.name;KON.ses=v;sesKaydet();KON.ac=1;oku(SESDENE)}return menuAc('yardim')}
   if(d.skay!==undefined){SKAYIT.ac=+d.skay;try{localStorage.setItem('nefron-seferi-kayit',d.skay)}catch(e){}KON.ac=1;oku(SESDENE);return menuAc('yardim')}
   if(d.seshiz!==undefined){KON.hiz=+d.seshiz;sesKaydet();KON.ac=1;oku(SESDENE);return menuAc('yardim')}
@@ -2992,7 +3607,7 @@ $('#b-basla').addEventListener('click',basla);$('#b-harita').addEventListener('c
 
 /* ---------- Döngü ---------- */
 let son=0,fk=0,ft=0; function kare(z){ const dt=Math.min(.05,(z-son)/1000||.016);son=z;ZAMAN.value+=dt; adimAt(dt); ft+=(z-(kare.z||z))/1000;kare.z=z;fk++;if(ft>2.5){if(document.hasFocus()&&!document.hidden)kaliteOlc(fk/ft);ft=fk=0} if(!window.DUR)requestAnimationFrame(kare) }
-function adimAt(dt){ if(JG.gos&&!(EK==='hucre'&&HS.id==='jga'))jgGostergeKapat(); if(EK==='dunya'){dunyaGuncelle(dt);if(EK==='dunya')ciz(sahne,kam)}else if(EK==='hucre'){hucreGuncelle(dt);ciz(HS.s,HS.y.k)}else if(EK==='lobul'){LS.y.g(dt);lobulEtiket();ciz(LS.s,LS.y.k)}else if(HAR.seg){haritaGuncelle(dt);ciz(harSahne,HY.k)} if(ses)ses.f.frequency.value=180+Math.abs(O.hs)*9 }
+function adimAt(dt){ if(JG.gos&&!(EK==='hucre'&&HS.id==='jga'))jgGostergeKapat(); if(EK==='dunya'){dunyaGuncelle(dt);if(EK==='dunya')ciz(sahne,kam)}else if(EK==='hucre'){zincirAdim(dt);hucreGuncelle(dt);ciz(HS.s,HS.y.k)}else if(EK==='lobul'){LS.y.g(dt);lobulEtiket();ciz(LS.s,LS.y.k)}else if(HAR.seg){haritaGuncelle(dt);ciz(harSahne,HY.k)} if(ses)ses.f.frequency.value=180+Math.abs(O.hs)*9 }
 addEventListener('resize',boyut);
 (async()=>{ if((navigator.hardwareConcurrency||4)<=2&&!window.TAM)KALITE=0; boyut(); for(const x of[sahne,harSahne])x.environment=ortam();puanYaz(); try{await Promise.race([document.fonts.load('600 44px Saira'),new Promise(r=>setTimeout(r,2500))])}catch(e){} await dunyaKur((p,t)=>{$('#yukle i').style.width=p*100+'%';$('#yukle span').textContent=t}); haritaKur();$('#yukle i').style.width='100%';gorun($('#yukle'),false);gorun($('#baslat'),true);if(window.claude?.hot?.ready)window.claude.hot.ready(()=>{}); requestAnimationFrame(kare) })();
 
