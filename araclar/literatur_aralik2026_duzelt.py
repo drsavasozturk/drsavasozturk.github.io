@@ -15,7 +15,7 @@ SZC = ('Sodyum zirkonyum siklosilikat ruhsatlı (' + TL + '). SUT 4.2.9.F: diyal
        'altında polistiren sülfonata rağmen K ≥ 6,0 mmol/L ile şiddetli hiperkalemide, nefroloji uzmanlı 3 aylık sağlık kurulu raporuyla ödenir.')
 ERISIM = {  # makale no -> metin
     39: f'Daratumumab ruhsatlı ({TL}); FSGS\'de kullanım endikasyon dışıdır.',
-    40: f'Obinutuzumab ruhsatlı ({TL}); SGK yatan hastada raporla öder. Eylül 2026\'da lupus nefriti onaylı endikasyonları arasında değildi.',
+    40: f'Obinutuzumab ruhsatlı ({TL}); SGK yatan hastada raporla öder. Ulaşılabilen TİTCK KÜB\'ünde (tarihsiz arşiv kopyası) endikasyonlar KLL ve foliküler lenfoma; lupus nefriti yer almıyor. Kullanmadan önce güncel KÜB\'e bakılmalı.',
     41: f'Finerenon ruhsatlı ({TL}); SGK bedelini ödemez. Membranöz nefropatide kullanım endikasyon dışıdır.',
     50: f'Semaglutid ve tirzepatid ruhsatlı ({TL}); SGK geri ödemesi yok, ücretini hasta öder.',
     60: SZC, 66: SZC, 71: SZC}
@@ -39,7 +39,7 @@ for i, s in enumerate(secs):
     m = ABF.search(s); metin = gorunur(s)
     og = [o.strip() for o in m.group(2).split(' · ')] if m else []
     kalan = [o for o in og if any(k.strip() in metin for k in re.match(r'<b>([^<]+)</b>', o).group(1).split('/'))]
-    for k, a in (('TİTCK', 'Türkiye İlaç ve Tıbbi Cihaz Kurumu'), ('SGK', 'Sosyal Güvenlik Kurumu'), ('SUT', 'Sağlık Uygulama Tebliği')):
+    for k, a in (('TİTCK', 'Türkiye İlaç ve Tıbbi Cihaz Kurumu'), ('SGK', 'Sosyal Güvenlik Kurumu'), ('SUT', 'Sağlık Uygulama Tebliği'), ('KÜB', 'Kısa ürün bilgisi')):
         if k in metin and not any(o.startswith(f'<b>{k}</b>') for o in kalan): kalan.append(f'<b>{k}</b> {a}')
     s = ABF.sub(lambda m: m.group(1) + ' · '.join(kalan) + m.group(3), s)
     secs[i] = s; yapilan.append(no)
