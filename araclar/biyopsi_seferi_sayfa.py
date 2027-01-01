@@ -36,7 +36,7 @@ KAPI_CSS = ('<style>#dkapi{position:fixed;inset:0;z-index:2147483000;background:
 KAPI = ('<div id="dkapi" role="dialog" aria-modal="true" aria-labelledby="dkh"><div class="dk"><h3 id="dkh">⚠ Önemli uyarı</h3>'
  '<div class="dku"><b>Yapay zekâ uyarısı.</b> Bu ders ve oyun <b>yapay zekâ (YZ) araçlarının desteğiyle</b> hazırlanmıştır. '
  '<b>YZ hata yapabilir;</b> metinler, çizimler, hastalık, skorlama ve tedavi bilgileri eksik, hatalı ya da '
- 'güncelliğini yitirmiş olabilir. Mikroskop görüntüleri bilgisayarda üretilmiş, basitleştirilmiş şemalardır; gerçek hasta görüntüsü değildir. İçerik yalnız eğitim amaçlıdır; hekim '
+ 'güncelliğini yitirmiş olabilir. Mikroskop görüntüleri bilgisayarda üretilmiş, basitleştirilmiş şemalardır. Yalnız “Vaka soruları” bölümünde gerçek malzeme vardır: Dr. Özgür Akın Oto’nun kimlik bilgisi alınmadan yeniden yazılmış patoloji raporları ve kendi mikroskop fotoğrafları. İçerik yalnız eğitim amaçlıdır; hekim '
  'değerlendirmesinin, tanı ve tedavi kararlarının yerine geçmez. Bilgiler kullanılmadan önce güncel kılavuzlar ve kaynak metinlerle '
  'doğrulanmalıdır. Bilgilerin kullanımından doğan sorumluluk kullanıcıya aittir.</div>'
  '<label><input type="checkbox" id="dk1" autocomplete="off"> Sağlık meslek mensubuyum (hekim, eczacı, diş hekimi ya da hemşire) ya da tıp öğrencisiyim; bu sayfayı mesleki ve eğitim amacıyla kullanıyorum.</label>'
